@@ -181,7 +181,7 @@ View **A**. You do not build it, you copy a ready one, so it costs no model toke
 3. With the plugin for Claude, either edition, type `a` in a chat: Claude finds your copy and gives you the link. Open it from there: the page stands beside that chat, and its buttons reach it.
 
 - **What it shows** — your songs with filters and search, playlists, albums, workspaces, voices, Custom Models, images and
-  videos, credits and prices; a Create form, the genres and the whole SunoForge menu. English, Russian or Ukrainian.
+  videos, credits and prices; a Create form, the genres and the whole SunoForge menu. English, Ukrainian, German, Russian, French or Spanish.
 - **What it makes by itself** — a song, a cover, an extension, speech or a sound. The first press shows a card with what will
   be sent and the price; your second press, on that card, sends it once.
 - **What goes to the chat** — every button with a code, and "By feel", "Replace a part", "Mix", stems, MIDI and publishing.
