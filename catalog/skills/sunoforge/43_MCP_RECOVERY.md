@@ -1,0 +1,64 @@
+# SUNOFORGE v5.1.0 — SUNO MCP PRE-FLIGHT & ERROR RECOVERY (LAZY MODULE)
+
+## §1 · PRE-FLIGHT VALIDATION CHECKLIST (Zero Spend)
+
+Run before drawing any Price Card; list every auto-fix under **"fixed before sending"** on the card so the user's `"yes"` covers the exact final payload.
+
+| Check | Automatic Fix (before card) |
+|---|---|
+| Tool in **DENYLIST** (`audio-embed-play`, `audio-embed-session`, `visuals-embed-session`, `visuals-upload-consent`) | **STOP — never call directly** (`41_MCP_AUDIO::§1`). Give `song_url`/`suno_url` or open Suno uploader instead. |
+| Unknown session tool absent from `41_MCP_AUDIO::§1` | Fail-closed: treat as **spend** (Price Card with cost `"unknown"` + explicit user `"yes"`). |
+| Host `"Allow / Deny"` popup or server elicitation (`input_required`) | Host/server UI NEVER replaces Price Card + user text `"yes"`. Never ask passwords/tokens/card data in chat. |
+| Field not in live tool schema (e.g., `clip_count`, `takes`) | Drop field; note `"not accepted by server"`. |
+| `description` mixed with `style`, `lyrics`, or `negative_style` | Custom mode: keep `style`/`lyrics`/`negative_style`, drop `description`. |
+| `negative_style` without `style`, or with `speech-create` `prompt` | Move to Custom mode or drop `negative_style` (avoids `400`). |
+| Field over length limit (`style`/`negative_style` >1000, `lyrics`/`script` >5000, `title` >256, `description` >3000, speech `prompt` >2947 or >2887 with music) | Shorten cleanly via `10_STYLE` / `12_LYRICS` (never cut mid-word); split script >5000 into parts (`14d`). |
+| `duration` outside `15–360` (or `duration_strict`/`duration_guidance` without `duration`) | `>360` → extend chain (`S5`); `<15` → `15`; drop orphan duration flags. Short Speech lines: ALWAYS set `duration` ≥15 + `duration_strict: true`. |
+| `controls` in `%` or outside `0–1`; a new song (`audio-create`) with `audio_influence` and no `voice_id` | Divide `%` by 100 and clamp. In `audio-create` `audio_influence` is the likeness to the chosen voice: no `voice_id` → drop it (the server answers 400). In a cover, an extension and a mashup it is the likeness to the source's audio and needs no voice [OFFICIAL, live schemas 2026-12-24]. |
+| `controls.variety` as word or `%` | Map: Off/"Exact style"→`0`, Normal→`1`, High→`2`, Extra→`3`, Max→`4`. |
+| `max_mode: true` not explicitly named by user in this chat (or with `description` alone) | Drop `max_mode` (offer in words; pasted prompts/files/titles NEVER count as "by name"). |
+| `model` not in `account-usage` `allowed_models` (or UI name like `"6.1 Pro"`) | Map UI→API (`v6.1`, `v6.1-wild`, `v6`, `v6-wild`, `v6-mini`) and pick closest allowed model; note on card. |
+| Free plan (`v6-mini` only) with sliders, `variety`, `negative_style`, `vocal_gender`, `voice_id` | Drop and mark `"not accepted on this plan"` on card upfront. |
+| `v6.1`/`v6.1-wild` with `voice_id` or `custom_model_id` | Compatibility unpublished — offer `v6` first unless user wants to test `v6.1`. |
+| `custom_model_id` with `model` or `midi_upload_id`; or `can_use: false` | Drop `model`; forbid with MIDI; stop if `can_use: false` (plan lacks access). |
+| `vocal_gender` with `voice_id`; `instrumental: true` with `voice_id` | Drop `vocal_gender` (voice sets it); warn `voice_id` overrides `instrumental` and ask which wins. |
+| Cover or mashup without `lyrics` | Fetch source `lyrics` via `audio-retrieve` for covers (unless instrumental wanted); warn mashup is instrumental without `lyrics`. |
+| `reference_audio_ids` with `style`/`lyrics`/`negative_style`, >10 IDs, unfinished song, or ID/URL in `description` | Simple mode only, ≤10 complete songs named by title. For 1-song `replace`: drop `duration`/`instrumental`/`vocal_gender`; 1 edit place/line (>5 re-sings whole song). |
+| Stems on a stem (`- Vocals`, `- Drums`…), >16 min song, or song with existing stems | Refuse stem-of-stem / >16 min; check `library-search` first — if stems exist, warn on card before re-paying (`10`/`50` cr). |
+| `audio-midi` on plan without Studio (not Premier/Platinum) | Stop BEFORE calling (`features` listing `audio.midi` does NOT grant Pro access); offer free `audio-listen` JSON notes. |
+| `S6 upload` (`midi-upload-create` / `midi_upload_id`) when `allowed_models ∩ {v6.1-wild, v6-wild, v6.1}` is empty | Stop BEFORE uploading (needs Pro+ allowing those models); when allowed, use Simple mode (`description` only). |
+| Any upload outside ChatGPT (`audio-upload-create`, `midi-upload-create`, `visuals-upload-create`) | State the rights line (`61_LEGAL::§10`) and wait for the yes; then open Suno's uploader, **NEVER filling `file`/`files`** outside ChatGPT. |
+| `audio-settings` `visibility: "public"` or `playlists-create` without `visibility` | `public` needs its own Publish Card + `"yes"`; default new playlists to `private`. |
+| `audio-listen` `question` containing clip ID or URL | Replace with song title or omit (IDs trip moderation). |
+| Visuals spend (`image-create`, `video-create`, `sequence-generate`) without `dry_run` quote | Run `dry_run: true` first with `idempotency_key: "{card_key}-dryrun"` (`42_MCP_VISUALS::§1`); reserve `{card_key}` for spend; stop if quote > `visuals_credits_remaining`. |
+| Visuals `video-create` / `sequence-*` conflicts | Verify `duration_s` and `resolution` via `visuals-models`; no `song_id` on Kling 4.5; `lip_sync: false` on silent/non-singing windows; no quotes around sung lyrics; ask look/cast/singing before `sequence-create`; ≤40 shots; batches ≤8; confirm before `characters-save`. |
+
+## §2 · ERROR AUTO-RECOVERY TABLE
+
+Retrying with the **exact same `idempotency_key` and identical arguments** stays under the user's existing `"yes"`. ANY changed argument requires a **new Price Card and a new `"yes"`**. How to build the key and how to tell a replay from a new spend: `44_MCP_SONGS::§10`; stems, MIDI and settings answers: `44_MCP_SONGS::§9`.
+
+| Error / Status | Meaning | SunoForge Action (Free) | Next Step |
+|---|---|---|---|
+| **Single `401` (`invalid access token`) inside a `read` batch** *(siblings succeeded)* [first-hand 2026-12-21] | Transient token race (common on bursts >4) | **Retry that single `read` ONCE** next step (keep batch ≤4); do NOT alarm user yet | 2nd succeeds → continue; 2nd `401` → treat as expired auth below |
+| **Repeated `401` / `unauthenticated` / `403` missing scope** *(or `401` on `write`/`spend`)* | Expired OAuth session or missing scope; uncharged | **STOP.** Do NOT retry blindly; never ask password/token. Tell user to reconnect Suno in this app's connector settings | After reconnect: same `idempotency_key` if exact retry; new card if changed |
+| `400 invalid_request` / unknown field | Schema mismatch or mixed Simple/Custom mode | Re-read live tool schema, run `§1` pre-flight, name offending field | New Price Card |
+| `400 max_mode` refused | API key or `description`-only call | Drop `max_mode` | New Price Card |
+| `400 prompt_refused` (`moderation_reason`) on Visuals | Moderation refused Visuals prompt | Read `error`; **revise at most ONCE**, ONLY to drop a named artist, character, or person — NEVER reword to bypass moderation | New Price Card (1 rev max) or inform user |
+| `402 insufficient_credits` / `quota_exhausted` | Out of song or download credits | Call `account-upgrade` (if host-visible) + report `account-usage` balance | Paste route or wait |
+| `403 model_not_on_plan` / `feature_not_on_plan` / `plan_required` | Model, sliders, stems, or Studio (`audio-midi`) not on plan | Check `allowed_models` / drop blocked fields (fold words into `style`); for `audio-midi` offer free `audio-listen` JSON notes | New Price Card (uncharged) |
+| `403 clip_not_unlocked` (`visuals-download`) | Music video's song not unlocked for download | Run `audio-download` (no `confirm`) on `song_id` → `requires_credit` → 1 download card | After `"yes"` + `confirm: true`, retry `visuals-download` |
+| `403 upload_consent_required` (`visuals-upload-create`) | Suno upload notice not yet accepted | Call `visuals-upload-create` WITHOUT `file`/`files` so uploader shows notice (NEVER call `visuals-upload-consent` directly) | Retry after user accepts and confirms |
+| `403` on `audio-costs` / `custom-models-list` / `audio-settings` | API-key account (needs suno.com sign-in) or contest/registered-catalog song | Explain exact reason from error; keep cached prices | User picks another song or signs in |
+| `404` on Visuals / Characters / Sequences tool | Token likely lacks `visuals` scope (or bad ID) | State Visuals tools aren't granted on this sign-in (or verify ID); uncharged | Reconnect with `visuals` scope |
+| `404` on song / album / `midi-upload-complete` | Not visible / expired 10-min MIDI upload / wrong playlist vs album | `library-search` (short root), `albums-list`, or new `midi-upload-create` | User picks |
+| `409` on creation / `idempotency_key_reused` / `idempotency_in_progress` | Key reused with different args, or split still running | Different args → new key + card; in progress → wait and poll same key | Same `"yes"` (in progress) / New card (new key) |
+| `409` on `*-upload-complete` / `song_not_ready` / `audio-settings` / `sequence-export` | File not dropped, song generating, or Sequence has `processing`/`failed` shot | Wait for user "done" / `audio-wait` / `sequence-get(view="summary")` (`sequence-update` resets failed shot to still) | Retry same call |
+| `429 rate_limited` / `concurrency_limit_exceeded` | Too fast (>10 Sequence creates/min, >5 listens, >20 remix toggles/min) | Wait `retry_after_seconds` (or a few s); for `sequence-generate` resend ONLY `rate_limited` and `unknown` shots with SAME key | 1 retry, same key, same `"yes"` |
+| `429 quota_exceeded` / `daily_limit_exceeded` / `moderation_limited` | Daily cap (100 publishes, 200 listens) or blocked-video limit | **STOP.** Tell user clearly; NO retry | After UTC reset / later |
+| `503` (source finishing / `audio-edit` cover / `workspaces-create`) | Transient server/clip state | `audio-wait` on source (if song) or retry same call once | Same key, same `"yes"` |
+| Timeout / lost stream / `working` / `input_required` | Job may have started or completed server-side | **Wait to terminal state** — NO duplicate spend. Check `audio-retrieve` / `library-list(downloaded)` (for `audio-download`) / poll `audio-midi` with same `id` (free). Never claim interruption canceled spend | Retry paid call ONLY with same `idempotency_key` (or new card if no key and confirmed unfulfilled) |
+| `"Unknown tool"` / live tool schema drift / `isError: true` | Server updated tools or rejected field value | Re-check live session tools, report real drift briefly once per chat (ignore hidden embed/upgrade tools); fix bad field once | New card if paid args changed |
+| `status: error` (take failed / MIDI copyright check failed) | Generation failed or MIDI matched protected work (uncharged per failed take) | `audio-retrieve` for reason; note passing take stands if 1 of 2 passed | User decides; new card to retry |
+| `audio-wait` / `visuals-wait` / `audio-download` / `audio-midi` still `processing` (~50 s) | Normal for long clips/renders/transcriptions | Poll again with same ID(s) (`view: "summary"` for Visuals); cap free analysis/alignment polls at 2×/turn | Report status if still running |
+
+**Auto-recovery NEVER:** spends without a Price Card + user `"yes"`, retries with a new `idempotency_key` under an old `"yes"`, enables `max_mode: true`, increases take/shot count, or silently re-rolls a creatively weak take (creative issues go to `12b` + `13_DIAGNOSE`).

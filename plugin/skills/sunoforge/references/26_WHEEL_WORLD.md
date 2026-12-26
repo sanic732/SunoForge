@@ -1,0 +1,509 @@
+# 🎡 SUNOFORGE v5.1.0 — GENRE WHEEL, PART 2: CLUBS AND THE MAP OF THE WORLD
+
+> Second half of the Wheel; the first half is `25_WHEEL_ATLAS.md`. Source: Suno's public Genre Wheel (suno.com/labs/genre-wheel), all 939 genres as read on 2026-12-21, names and words unchanged; the families are ours. A Labs page changes: re-check before calling it current.
+> **Here:** House, disco, dance §2 (481–524) · Techno, trance, rave §3 (525–556) · Bass music: dubstep, drum and bass, garage §4 (557–576) · Synthwave, retro, experimental electronic §5 (577–610) · France, Germany, Italy, Celtic, Nordic §6 (611–658) · Russia, Ukraine, Eastern Europe §7 (659–680) · Latin America and Spain §8 (681–728) · Brazil and Portugal §9 (729–750) · Africa §10 (751–785) · Caribbean and reggae §11 (786–809) · Arabic, Turkish, Persian, Balkan §12 (810–834) · India and South Asia §13 (835–864) · Southeast Asia §14 (865–882) · Japan, Korea, China §15 (883–939).
+
+## §1 · HOW TO USE A LINE
+
+Exactly as in 25_WHEEL_ATLAS::§1: the words after the colon are Suno's, the name is not a prompt word, and time, place, mood, voice, room, BPM and key are still yours to add. Numbers run on through both files.
+
+## §2 · HOUSE, DISCO, DANCE — 44
+
+- 481 Afrodub House: Tribal House, dub techno, djembe
+- 482 Bassline Tech: Tech House, bass house, groovy
+- 483 Bassphonk: bass house, brazilian phonk, distorted 808 bass
+- 484 Blue-Hour House: Melodic House, melodic deep house, 122 bpm, progressive house
+- 485 Bootleg Dance: edm, dj remix, crowd chants, four-on-the-floor kick
+- 486 Chantstyle: edm, hardstyle, explosive drops, temple bells
+- 487 Chorus Indie-Dance: Disco House, clean chorus guitar, glossy analog bass, muted rhythm guitar
+- 488 Disco-Clash: Dance-Punk, electroclash, disco, new wave
+- 489 Diva Piano House: Chicago House, piano house, soulful house, bright piano stabs
+- 490 Dub-Lounge: Deep House, dub techno, lounge, soulful
+- 491 Eastern Deep House: deep house, melodic deep house, bamboo flute, vocal trance
+- 492 Euroclub Pop: Dance, eurodance, dance pop, deep house
+- 493 G-Bounce: Slap House, uk garage, rap
+- 494 Glam Slaphouse: deep house, slap house, electropop, 124 bpm
+- 495 Glitz EDM: edm, glossy, sidechained pads, vocal chops
+- 496 Gloss Nu-Disco: Dance-Pop, nu-disco, glassy arpeggiators, elastic synth bass
+- 497 Hazehouse: deep house, minimal techno, sidechained synth swells, euphoric chorus wash
+- 498 Heartland EDM: progressive house, organic percussion, acoustic guitar
+- 499 Italo Eurodisco: Eurodisco, italo disco, major key
+- 500 Lagoon Bolero: Tropical, hawaiian klänge, bongos, bolero
+- 501 Mainstage Pop: edm, 128 bpm, remix, k-pop
+- 502 Mainstage Prog: Progressive House, big room, emotional male vocals
+- 503 Marquee House: Electro House, bright piano chords, dance-pop
+- 504 Mirrorball Disco: Disco Pop, shimmering strings, handclaps, disco
+- 505 Mirrorball Funk: Disco Funk, 70s disco, slap bass
+- 506 Neo-Hiphouse: house, slap house, 124 bpm, guitar
+- 507 Neon Boogie: disco, city pop, vaporwave
+- 508 Noir Progressive: progressive house, melodic techno, experimental
+- 509 Nomad House: tribal house, tribal percussion, frame drums, mystical
+- 510 Pixel Eurobeat: Electronic Dance, eurobeat, chiptune, vocaloid
+- 511 Pumphouse: tech house, afro house, sidechain pumping, deep house
+- 512 Riviera Deep: Tropical House, melodic deep house, rounded sub bass
+- 513 Saxhouse: Soulful House, jazzy, saxophone
+- 514 Shamanic Rave: tribal house, tribal percussion, didgeridoo, throat singing
+- 515 Sidechain Disco: french house, instrumental, disco
+- 516 Siren Tech: tech house, sidechained synth swells, whispered doubles
+- 517 Skyline Trance: EDM, future bass, progressive house, ethereal
+- 518 Supersaw House: progressive house, sidechained pads, edm, dance
+- 519 Swingtech: House, tech house, electro swing, funky
+- 520 Symphotrance: edm, orchestral strings, sidechain pumping, hardstyle
+- 521 Tapedeck Deep: melodic deep house, warm rhodes, krautrock, spring reverb
+- 522 Tropidrop: edm, tropical house, tropical percussion, risers
+- 523 Verano Club: dance, latin pop, beach, energetic female vocals
+- 524 Yacht Disco: Disco, city pop, kayōkyoku, yacht rock
+
+## §3 · TECHNO, TRANCE, RAVE — 32
+
+- 525 90s Eurorave: Eurodance, 90s eurodance, bright piano stabs, male rap verses
+- 526 Aether Trance: Trance, dream trance, shimmering arpeggios, 138 bpm
+- 527 Afterglow Progressive: Melodic Techno, deep techno, progressive house
+- 528 Breaktek: techno, dub techno, breakbeat, drum machine
+- 529 Cartoon Rave: Bubblegum Pop, happy hardcore, eurodance, polka
+- 530 Concerto Techno: techno, violin, melodic techno, instrumental
+- 531 Cyber Darkpsy: Dark Psytrance, forest psytrance, robotic
+- 532 Cyberpulse: Cyberpunk, hardstyle, high-energy
+- 533 Diva Techno: Uplifting Trance, progressive trance, euphoric
+- 534 Euphoric Hardstyle: hardstyle, euphoric hardstyle, reverse bass, rawstyle
+- 535 Eurocandy: bubblegum dance, eurodance, bouncy synth bass
+- 536 Eurotrance: trance, eurodance, eurobeat, hard trance
+- 537 Gloss Prog: Progressive Trance, glossy, rolling offbeat bass, reverse swells
+- 538 Hammerstyle: Hardstyle, gabber, reverse bass
+- 539 Hands-Up Hardstyle: hardstyle, 150 bpm, crowd chants
+- 540 Hands-Up Rave: 90s Eurodance, happy hardcore, hands up
+- 541 Holo-Tech: Minimal Techno, three-dimensional sound, vibrant drops
+- 542 Hyperrave: Happy Hardcore, hyperpop, vocaloid
+- 543 Hypnotech: Techno, minimal techno, dub techno, deep house
+- 544 Mainstage Big Room: big room, big room house, hardstyle, risers
+- 545 Mainstage Bounce: big room, electro house, melbourne bounce
+- 546 Melodic Psytrance: progressive trance, melodic techno, progressive psytrance, hypnotic arpeggios
+- 547 Microdub: Dub Techno, minimal dub, idm
+- 548 ParaPara Rave: Eurobeat, super eurobeat, hi-nrg, bubblegum dance
+- 549 Piano Euro: eurodance, bright piano stabs, rubbery synth bass, dj remix
+- 550 Psytribal: dark techno, psybient, tribal percussion, mystical
+- 551 Retro Prog-House: melodic techno, glassy arpeggiators, 124 bpm
+- 552 Schranzcore: Hard Techno, schranz, gabber
+- 553 Slap-Techno: techno, slap house, club rap, four-on-the-floor kick
+- 554 Sylvan Psy: Forest Psytrance, dark psytrance, tribal house
+- 555 Symphostyle: euphoric hardstyle, orchestral strings, reverse bass
+- 556 Warehouse Acid: Acid Techno, hard techno, industrial techno
+
+## §4 · BASS MUSIC: DUBSTEP, DRUM AND BASS, GARAGE — 20
+
+- 557 Aeroliquid: Liquid DnB, liquid drum and bass, airy pads, crisp breakbeats
+- 558 Cinebass: dubstep, brass stabs, metallic impacts, hardstyle
+- 559 Cratebreaks: Breakbeat, dusty vinyl crackle, trip-hop
+- 560 Crystep: Future Bass, melodic dubstep, chillstep
+- 561 Cyberstep: dubstep, distorted synth bass, glitch percussion, bounce drop
+- 562 Deep 2-Step: UK Garage, 2-step, filtered pads, warm sub bass
+- 563 Deep Rollers: Liquid Drum and Bass, rolling breakbeats, deep sub-bass, soulful
+- 564 Emostep: dubstep, bounce drop, vocaloid, emo
+- 565 Gabberstep: Hardcore, riddim, breakcore
+- 566 Jersey 2-Step: Jersey Club, uk garage, k-pop
+- 567 Mainstage Melodub: Melodic Dubstep, chillstep, euphoric
+- 568 Neurobreak: Breakcore, neurofunk, dark drum and bass
+- 569 Neurojungle: Jungle, chopped amen breaks, neurofunk, 174 bpm
+- 570 Noir Dubstep: dubstep, 140 bpm, sidechain pumping, distorted 808s
+- 571 Reese Roller: drum and bass, sub-heavy reese bass, 174 bpm, jungle
+- 572 Riffstep: dubstep, distorted synth bass, bounce drop, electric guitar
+- 573 Riotbeat: Big Beat, alternative dance, rebellious
+- 574 Shamanic Bass: world fusion, tribal, didgeridoo, 50hz ring modulation
+- 575 Soul Jungle: Drum and Bass, liquid funk, jungle, soul
+- 576 Tearout Brostep: Dubstep, aggressive dubstep, brostep, metallic growls
+
+## §5 · SYNTHWAVE, RETRO, EXPERIMENTAL ELECTRONIC — 34
+
+- 577 Anthem Outrun: synthwave, dark synthwave, sidechain pumping, electronic
+- 578 Breakclash: experimental, jungle, turntablism, glitch
+- 579 Bristol Haze: Trip-Hop, dark trip-hop, dusty breakbeats, vinyl crackle
+- 580 Cartridge Pop: Chiptune, bone-dry mix, retro, playful
+- 581 Chamber Darkwave: Darkwave, dark pop, gothic
+- 582 Chambertronica: folktronica, neoclassical chamber, nylon guitar arpeggios
+- 583 Chipchorale: chiptune, tenor, pulse wave bass, alto
+- 584 Cosmic Vapor: Dark Synthwave, vaporwave, soundtrack, glossy
+- 585 Cybertekk: industrial techno, cyberpunk, metallic percussion
+- 586 Glitchloid: hyperpop, vocaloid, glitch
+- 587 Hexcore: industrial, industrial trap, horrorcore, distorted 808s
+- 588 Hissgaze: Experimental, tape hiss, noise rock, lo-fi
+- 589 Industrial Darksynth: Industrial, darksynth, cyberpunk, ebm
+- 590 Iron Glitch-Hop: industrial hip-hop, glitch hop, vinyl scratches
+- 591 Iron Liturgy: industrial, ritual, choral, harsh
+- 592 Laserpop: Dreamwave, 80s pop, 80s synthwave, shimmering arpeggios
+- 593 Lullawave: Vaporwave, chiptune, music box
+- 594 Minimal Wave: coldwave, minimal synth, mechanical
+- 595 Neon Industrial: synthwave, gated snare, industrial rock
+- 596 Neonwave: Synthwave, retrowave, vaporwave
+- 597 Overworld 8-Bit: 8-Bit Chiptune, pentatonic scale, marimba, seamless loop
+- 598 Pixel Industrial: 8-Bit, metallic clangs, wall of sound, breakbeat
+- 599 Pixelhaze: Glitch Pop, minimal wave, hypnagogic pop, lo-fi
+- 600 Plunderglitch: Glitch Hop, beatbox, surreal
+- 601 Ritual Cyberfolk: experimental, tribal, mystical, industrial
+- 602 Silkroad House: electronic, shamisen, oud, tribal
+- 603 Siren Bass: electronic, vocaloid, emo, heartfelt
+- 604 Skyline House: Electronic, progressive house, synthpop, synth-driven
+- 605 Spectral Glitch: IDM, granular synthesis, witch house
+- 606 Speedglitch: Hyperpop, glitchcore, breakcore, rubbery sub bass
+- 607 Subnoise: Noise, dark ambient, slow
+- 608 Tripsoul: trip hop, vinyl crackle, soul
+- 609 VHS Outrun: Retrowave, gated reverb drums, instrumental
+- 610 Witchwave: Witch House, atmospheric phonk, dark ambient
+
+## §6 · FRANCE, GERMANY, ITALY, CELTIC, NORDIC — 48
+
+- 611 Ballermann Pop: Schlager, disco polo, celebratory
+- 612 Banlieue Noir: french rap, rap français, sombre, dark piano
+- 613 Bard Blues: Chanson, acoustic blues, harmonica
+- 614 Bloghaus: french house, sidechain pumping, gated snare
+- 615 Boreal Celtic: Celtic, medieval, bagpipes
+- 616 Cathedral Doom: Neue Deutsche Härte, doom metal, pipe organ, cathedral reverb
+- 617 Celtic Balladry: celtic folk, irish folk, bodhrán, low whistle
+- 618 Celtic Fable: celtic folk, celtic harp, tin whistle, mystical
+- 619 Celtic Minstrel: Folk, celtic, bagpipes, fingerstyle
+- 620 Chanson Trap: French Rap, french melodic rap, cinematic strings, emotional storytelling
+- 621 Ciné-Variété: french pop ballad, cinematic strings, slow build
+- 622 Cité Trap: french rap, rap français, afro trap, chanson
+- 623 Deck Shanty: Shanty, concertina, low fiddle, stomping boots
+- 624 Discofox: discofox, accordion-driven, disco polo
+- 625 Euro-Chopper Rap: trap rap, deutschrap, french rap, dark piano melody
+- 626 Euro-Drill: drill, flûte, trompette
+- 627 Euro-Heartland: rock ballad, heartland rock, deutschrock
+- 628 Eurobap: conscious rap, french rap, boom-bap, raw unedited vocals
+- 629 Euroschlager: eurodance, disco polo, schlager
+- 630 French Touch: french house, disco house, sidechain pumping
+- 631 Gaelic Pastoral: celtic, fingerpicked acoustic guitar, celtic harp, low whistle
+- 632 Italo-NRG: Italo Disco, hi-nrg, eurobeat
+- 633 Kino-Rap: conscious rap, atmospheric strings, german rap
+- 634 Manouche Swing: Manouche Jazz, instrumental, acoustic guitar
+- 635 Mittelalter Härte: gothic metal, neue deutsche härte, medieval, gothic rock
+- 636 Mythfolk: celtic, tagelharpa, celtic harp, frame drums
+- 637 Nightdrive Italo: Synth-Pop, italo disco, hi-nrg, nightdrive
+- 638 Oompah Schlager: volkstümlicher schlager, accordion, tuba bass, brass band
+- 639 Parlor Chanson: french chanson, warm upright bass, fingerpicked acoustic guitar
+- 640 Pub Trad: Irish Folk, celtic, tin whistle
+- 641 Rap Mélodique: french melodic rap, afro trap, autotune
+- 642 Retro Discofox: disco, discofox, 80s
+- 643 Riviera Pop-Rap: pop, reggaeton, latin pop, chanson
+- 644 Robofunk: French House, electro-funk, vocoder, chiptune
+- 645 Rêverie Pop: 80s Synth-Pop, voix douce et sensuelle, atmosphérique, new wave
+- 646 Seine 808: french rap, french drill, french melodic rap, subtle autotune
+- 647 Skaldic Warfolk: Nordic Folk, tagelharpa, throat singing
+- 648 Synth Deutschrap: deutschrap, 90 bpm, deep 808 bass
+- 649 Tanzmetall: industrial metal, neue deutsche härte, ebm, mechanical drums
+- 650 Tavern Bardcore: Sea Shanty, medieval folk, lute
+- 651 Tavern Ceilidh: Celtic Folk, bodhrán, tin whistle, mandolin
+- 652 Tavern Punk: Celtic Punk, folk punk, bagpipes
+- 653 Tavern Shanty: Medieval, sea shanty, medieval folk, pirate
+- 654 Torch Poprock: pop rock, slow rock, frauenstimme
+- 655 Valse Musette: French Chanson, waltz, upright bass pizzicato
+- 656 Vesper Ballade: ballade, chanson, gospel
+- 657 Volksschlager: Volksmusik, schlager, levenslied
+- 658 Widescreen Variété: cinematic pop ballad, french pop ballad, cinematic strings
+
+## §7 · RUSSIA, UKRAINE, EASTERN EUROPE — 22
+
+- 659 Analog Ostrock: classic rock, russian rock, analog tape saturation, deutschrock
+- 660 Bard Rap: rap, russian rap, vinyl crackle, acoustic guitar
+- 661 Black Sea Elegy: folk, classical guitar, fado, melancholic
+- 662 Coldwave Post-Punk: Coldwave, soviet post-punk, jangle pop
+- 663 Danube Nocturne: russian chanson, strong piano, gregorian chants
+- 664 Disco Bayan: disco polo, four-on-the-floor kick, accordion riffs, clipped brass stabs
+- 665 Doomer Post-Punk: Gothic Rock, post-punk, russian post-punk
+- 666 Doomerwave: Post-Punk, soviet post-punk, coldwave, shoegaze
+- 667 Electro-Estrada: ballad, romance, electronic, emotional
+- 668 Kabak Chanson: russian chanson, accordion, synthesizer
+- 669 Kino-808: dark rap, russian rap, heavy 808 bass
+- 670 Kvartirnik Acoustic: Russkiy Shanson, storytelling, muted kick, acoustic guitar
+- 671 Meadhall Rock: hard rock, folk rock, russian rock, driving drums
+- 672 Oompah Chanson: Polka, accordion, russian chanson
+- 673 Phonk House: phonk, brazilian phonk, hardbass, house
+- 674 Rok-Ballada: russian rock, rock ballad, studio mastered
+- 675 Russian Bluesrock: russian rock, traditional guitar, blues
+- 676 Russian Chanson: russian chanson, accordion, acoustic guitar, tape saturation
+- 677 Slavic Art-Rock: rock ballad, atmospheric electric guitars, live drums, russian rock
+- 678 Slavic Ballad: russian pop ballad, intimate female lead vocal, polished organic production
+- 679 Slavtrap: dark trap, russian rap, dry snare, vinyl crackle
+- 680 Synth Estrada: electropop, 80s, ballad
+
+## §8 · LATIN AMERICA AND SPAIN — 48
+
+- 681 Afrotón: Latin, reggaeton, afrobeat, urban music
+- 682 AOR Balada: soft rock, balada, pop rock
+- 683 Bachata Sensual: bachata, güira, sensual
+- 684 Balada Eléctrica: pop rock, balada romántica, rock pop, rock alternativo
+- 685 Balada Femenina: balada pop, voz femenina, pop rock
+- 686 Balada Romántica: balada romántica, violín, brushed snare
+- 687 Banda Norteña: regional mexicano, banda sinaloense, bajo sexto, tambora
+- 688 Banda Sinaloense: banda sinaloense, tuba, clarinets
+- 689 Bolero: bolero, nylon-string guitar, warm upright bass
+- 690 Bolero Cantinero: ranchera, bolero, romantic
+- 691 Bolero Ranchero: bolero, guitarrón, vihuela
+- 692 Canción Melódica: Romantic Latin Pop Ballad, emotional male vocals, gentle 6/8 sway
+- 693 Cantaora Pop: Flamenco Pop, female voices, afro house
+- 694 Congatón: Latin Pop, nylon-string guitar, reggaeton, crisp congas
+- 695 Corrido Bélico: corrido tumbado, bajo profundo, tololoche, steady midtempo sway
+- 696 Cumbia Villera: cumbia villera, cumbia sonidera, rap
+- 697 Dembow Urbano: Reggaeton, urbano, dembow
+- 698 Dembow Íntimo: reggaeton, bachata, rounded sub bass, intimate verses
+- 699 Disco Soukous: Latin Disco House, soukous, buoyant bass
+- 700 Diva Ranchera: Ranchera, vihuela, mariachi, guitarrón
+- 701 Eurobalada: balada, voz de hombre, soft rock
+- 702 Flamenco Callejero: Rumba, rumba flamenca, cajón, passionate male vocals
+- 703 Mambo Brava: Salsa, cowbell, brass stabs, trombone
+- 704 Merengue: merengue, güira, tambora
+- 705 Movida Pop: rock pop, rock alternativo, bajo
+- 706 Neobalada: latin pop, balada pop, pop latino, polished
+- 707 Norteño Sierreño: Norteño, sierreño, corrido tumbado
+- 708 Perreo Duro: Reggaetón, perreo, dembow, trap
+- 709 Perreo Oscuro: reggaeton, latin urban, dry snare, 96 bpm
+- 710 Pop Íntimo: latin pop ballad, romantic latin pop ballad, expressive female vocals, gentle 6/8 sway
+- 711 Requinto Puro: Corridos Tumbados, requinto, dry, cinematic
+- 712 Romantetón: pop latino, reggaeton, catchy chorus
+- 713 Rumba Atlántica: flamenco, rumba, semba
+- 714 Rumba Flamenca: flamenco, flamenco pop, rumba, palmas
+- 715 Rumba Mestiza: Flamenco, rumba, tribal percussion
+- 716 Salsa Dura: salsa, trompetas, timbales
+- 717 Shatta Dembow: Dominican Dembow, shatta, riddim
+- 718 Tambora Femenina: Banda, bajo sexto, banda sinaloense, corrido
+- 719 Tango Canción: Tango, tango argentino, bandoneon, bolero
+- 720 Teteo Dembow: Dembow, dembow dominicano, perreo, rap
+- 721 Tololoche Corrido: Corrido, corrido norteño, bajo sexto, tololoche bass
+- 722 Trap Maleanteo: latin trap, trap latino, reggaeton
+- 723 Trap Nocturno: Latin Trap, atmospheric synths, deep 808 bass
+- 724 Trap Tumbado: Corrido Tumbado, corridos tumbados, guitarra, trap
+- 725 Tropichata: Bachata, cumbia peruana, salsa, cumbia
+- 726 Tropitón: reggaeton, bright brass stabs, güiro, congas
+- 727 Urbano Romántico: latin trap, reggaeton, romantic
+- 728 Vallenato Romántico: vallenato, guacharaca, nylon-string guitar
+
+## §9 · BRAZIL AND PORTUGAL — 22
+
+- 729 Baile Trap: funk carioca, brazilian phonk, funk, brazilian funk
+- 730 Balada Gospel: Balada, louvor, balada romántica, gospel
+- 731 Bossa Intimista: MPB, bossa nova, pandeiro, violão
+- 732 Bossa Nova: bossa nova, samba, mpb
+- 733 Boteco Acústico: Sertanejo, sertanejo raiz, animado, acústico
+- 734 Carioca Bass: Baile Funk, funk carioca, bass boosted
+- 735 Forró Feminejo: Forró, sertanejo, voz feminina
+- 736 Forró Piseiro: forró, xote, piseiro
+- 737 Louvor Atmosférico: louvor, adoração, pads atmosféricos
+- 738 Louvor Congregacional: louvor, adoração, gospel
+- 739 Luso Plugg: trap soul, brazilian trap, pluggnb, crisp syncopated hi-hats
+- 740 Modão Raiz: Sertanejo Romântico, sertanejo raiz, viola caipira, warm accordion
+- 741 Nylon Bossa: Bossa Nova Jazz, bossa nova, nylon guitar, instrumental
+- 742 Pagode de Roda: Pagode, samba, cavaquinho
+- 743 Pagode Romântico: pagode, pagode romântico, tantã, cavaquinho
+- 744 Paulista Mandelão: Brazilian Funk, dry claps, clipped kick, deep rounded sub-bass
+- 745 Piseiro: piseiro, arrocha, eletrônico
+- 746 Roda de Samba: Samba, pagode, cavaquinho, cuíca
+- 747 Selva Folk: folk, mpb, violino, acoustic
+- 748 Sertanejo Universitário: sertanejo universitário, arrocha, subtle accordion
+- 749 Sofrência: sertanejo romântico, romântico, voz masculina
+- 750 Tamborzão Seco: Funk Carioca, dry claps, pandeiro, funk brasileiro
+
+## §10 · AFRICA — 35
+
+- 751 3-Step Amapiano: Afro House, amapiano, gqom, tribal drums
+- 752 808 Highlife: afrobeats, talking drums, brass stabs, deep 808 bass
+- 753 Afro Quiet Storm: afro-r&b, shakers, sensual
+- 754 Afro-Flamenco: afrobeat, kizomba, flamenco urbano
+- 755 Afro-Zouk: afrobeat, afrobeats, chanson, reggaeton
+- 756 Afrobounce: afrobeats, bright marimba plucks, muted guitar chops
+- 757 Afropiano: amapiano, afrobeat, angola
+- 758 Amapiano: amapiano, log drum, 113 bpm
+- 759 Amapraise: Afro-Gospel, amapiano, worship
+- 760 Coupé-Rumba: congolese rumba, basse ronde, clear french diction
+- 761 Deep-Soul Afrobeat: afrobeats, amapiano, soulful
+- 762 Djembe House: afro house, djembe, crowd chants
+- 763 Décalé Bounce: Coupé-Décalé, bright synth stabs, bright guitar chops, rubbery bass
+- 764 French Afrotrap: r&b, afrobeat, drill
+- 765 Global Afropop: Afrobeat, afro fusion, amapiano, world
+- 766 Highlife Bounce: Afropop, clean highlife guitar, rounded electric bass, crisp hand percussion
+- 767 Jubilee Afrosoul: afro pop, joyful, afrobeat, amapiano
+- 768 Jubilee Highlife: afro-pop, talking drums, bright piano, joyful
+- 769 Kinshasa Rumba: congolese rumba, basse ronde, warm analog tape saturation
+- 770 Kizomba: kizomba, afro-pop, soft hand percussion
+- 771 Kizomba Soul: kizomba, zouk, r&b, afrobeat
+- 772 Kizomba Sway: Congolese Rumba, kizomba, unhurried swaying groove
+- 773 Kuduro Stomp: afrobeat, heavy drums, xylophone
+- 774 Kwaya Hymnal: african gospel, gospel worship, gentle african percussion
+- 775 Lo-Fi Alté: Afro R&B, soft lo-fi drums, lush vocal stacks, warm rhodes keys
+- 776 Mzansi Deep: amapiano, south african amapiano, afro house, crisp shakers
+- 777 Naija Bounce: afrobeats, rubbery bass, bright marimba plucks, panned ad-libs
+- 778 Naija Pop: Afrobeats, afro-fusion, bright palm-muted guitar, rim clicks
+- 779 Neo-Highlife: highlife, bright highlife guitar, talking drum, shekere
+- 780 Nylon Afropop: afro-pop, nylon guitar plucks, syncopated kick
+- 781 Palmwine Soul: Afro Soul, earthy, talking drums
+- 782 Pop Urbaine: afrotrap, french urban pop, deep 808 bass
+- 783 Semba Folk: afro-pop, semba, bright acoustic guitar, nylon-string guitar
+- 784 Township Logdrum: amapiano, south african amapiano, rolling log drums, crisp shakers
+- 785 Zouglou Chanson: soukous, chanson, praise, celebratory
+
+## §11 · CARIBBEAN AND REGGAE — 24
+
+- 786 Afrohall: dancehall, afrobeats, bright marimba plucks
+- 787 Bashment Bounce: Dancehall, riddim, skanking guitar chops
+- 788 Bassweight Dub: dub, dub reggae, deep sub bass, dubstep
+- 789 Bongo Zouk: zouk, bongo flava, kompa
+- 790 Boulevard Ska: ska, reggae rock, bubbling hammond organ
+- 791 Calypso-Soukous: Calypso, mambo, drum machine
+- 792 Chanson Zouk: zouk love, kizomba, chanson
+- 793 Fiesta Ska: Ska, ska punk, trombone, walking bass
+- 794 Ghost Dub: Dub Reggae, pulsing sub bass, ambient
+- 795 Island Electroriddim: island reggae, reggae fusion, electronic
+- 796 Jawaiian Pop: Reggae Pop, hawaiian, ukulele
+- 797 Kingston Roots: roots reggae, skanking guitar chops, tape delay throws
+- 798 Kingston Velvet: reggae, dancehall, lovers rock, r&b
+- 799 Kompa Zouk: Zouk, kompa, zouk love, sensual
+- 800 One-Drop Boom-Bap: reggae rap, organ bubbles, crisp snare
+- 801 Pasifika Sway: island reggae, soft organ bubbles, rounded melodic bass, relaxed one-drop groove
+- 802 Psychedelic Dubwise: Dub, dub techno, psychedelic
+- 803 Raggadub: Reggae, roots reggae, reggae fusion, raggamuffin
+- 804 Rimclick One-Drop: roots reggae, rim-click snare, bubble organ, clean offbeat guitar chops
+- 805 Riot Riddim: Reggae Rock, punchy live drums, hard rock
+- 806 Roots Rocksteady: Roots Reggae, rocksteady, jamaican reggae, groovy
+- 807 Skacore: Ska Punk, walking electric bass, organ bubbles
+- 808 Tropiskank Pop: reggae fusion, reggae pop, tropical percussion, afrobeat
+- 809 Zouk Love: zouk, zouk love, kizomba, rumba
+
+## §12 · ARABIC, TURKISH, PERSIAN, BALKAN — 25
+
+- 810 Anatolian Arabesk: arabesk, duygusal, oud
+- 811 Balkan Arabesk: turkish pop, zurna, accordion
+- 812 Bosphorus Pop: arabic pop, turkish pop, oud, qanun
+- 813 Bosphorus Slowpop: turkish pop, emotional female vocal, modern
+- 814 Choral Nasheed: Islamic Nasheed, a cappella, nasheed, spiritual
+- 815 Daf Folk: nasheed, frame drum, folk
+- 816 Darbuka Club: arabic pop, darbuka, manele
+- 817 Darbuka Dancepop: turkish pop, darbuka, catchy chorus
+- 818 Darbuka Pop: manele, darbuka, zurna
+- 819 Desert Tarab: folk, oud, ney, spiritual
+- 820 Dhol-Arabesk: arabic pop, heavy drums, dhol
+- 821 Hafla Pop: arabic pop, joyful, darbuka, catchy chorus
+- 822 Hookah Bass: deep house, darbuka, cinematic strings, deep 808 bass
+- 823 Kasbah House: Organic House, ney flute, darbuka
+- 824 Maqam Croon: arabic pop, soft emotional vocal, nylon-string guitar
+- 825 Maqam Devotional: world fusion, oud, ney flute, melismas
+- 826 Maqam Score: Film Score, qanun, fusion
+- 827 Neo-Arabesk: arabesk, oud, ney, emotional
+- 828 Ottoman Folk: Arabesk, türk halk müziği, balkan folk
+- 829 Persiwave: Persian Pop, rounded synth bass, atmospheric synths
+- 830 Qanun Pop: arabic pop, qanun flourishes, nylon-string guitar, riq
+- 831 Silk Road Bass: cinematic trap, oud, darbuka, punchy trap drums
+- 832 Silk Road Serenade: romantic pop ballad, persian pop, atmospheric synth pads
+- 833 Symphonic Arabesk: turkish arabesk, turkish arabesque, bağlama, kanun
+- 834 Tavern Polka: Klezmer, accordion, polka
+
+## §13 · INDIA AND SOUTH ASIA — 30
+
+- 835 Ambient Raga: Indian Classical, film score, ambient
+- 836 Bamboo Lilt: devotional, bamboo flute, guzheng, smooth legato phrasing
+- 837 Bansuri Folk: folk-pop, bamboo flute, dotara, acoustic guitar
+- 838 Bhakti Geet: devotional, sitar, tabla, flute
+- 839 Bhangra Riddim: Punjabi, dancehall, bhangra
+- 840 Bhangratronica: bhangra, punjabi, dance
+- 841 Chamber Ghazal: cinematic ballad, beatless, duduk, gentle dynamics
+- 842 Deccan Mass: anthem, temple bells, cinematic brass, thavil
+- 843 Desi Boom Bap: hip hop, boom bap, conscious rap, emotional storytelling
+- 844 Desi Softpop: bollywood, ambient pads, nepali
+- 845 Dholtronic: indian pop, punjabi, dholak, electronic
+- 846 Dhyana Bhakti: devotional bhajan, tanpura drone, meditative
+- 847 Filmi Serenade: bollywood romantic ballad, lush strings, gentle tabla
+- 848 Filmi Waltz: bollywood romantic ballad, slow 6/8 sway, soft piano intro
+- 849 Ghazal-Pop: Bollywood, tabla, harmonium
+- 850 Hindustani Kirtan: Devotional, sitar, tabla
+- 851 Indie Ghazal: acoustic ballad, world song, slow unhurried pulse
+- 852 Ishq Lo-Fi: romantic ballad, clear hindi diction, lofi, ambient pads
+- 853 Jagran Bhajan: Bhajan, manjira, dholak, temple bells
+- 854 Mela Groove: folk, harmonium, nagara, riq
+- 855 Monsoon Acoustic: acoustic pop, nepali, bossa nova, acoustic
+- 856 Nagada Club: bollywood, dholak, darbuka, nagada
+- 857 Nagara Brass: indian pop, nagara, bright brass accents, shehnai
+- 858 Puja Bhajan: bhajan, manjira, temple bells
+- 859 Punjabi Lo-Fi: melodic rap, punjabi, vinyl crackle, heartbreak
+- 860 Qawwali: qawwali, sufi, hand claps
+- 861 Raga Devotional: devotional, sufi, temple bells, tanpura drone
+- 862 Raga Playback: indian classical, sarangi, soft tabla
+- 863 Tasha Rave: devotional, tasha, temple bells, beat drop
+- 864 Utsav Dancepop: folk-pop, handclaps, bright brass accents, buoyant bass
+
+## §14 · SOUTHEAST ASIA — 18
+
+- 865 Budots Remix: electronic dance, dj remix, dangdut, dj scratches
+- 866 Cinematic V-Pop: vietnamese pop ballad, cinematic strings, erhu
+- 867 Dangdut Koplo: dangdut koplo, kendang, suling
+- 868 Funkot Koplo: Dangdut, dangdut remix, dj dangdut, full bass
+- 869 Galau R&B: pop ballad, rnb, chill
+- 870 Isaan Dangdut: dangdut, thai country, suling
+- 871 Jakarta Ballad: Indonesian Pop Ballad, slow 6/8 sway, nylon-string guitar
+- 872 Jakarta Britpop: Indonesian Pop Rock, clear indonesian diction, alternative pop rock, clean electric guitar arpeggios
+- 873 Jiwang Slowrock: Slow Rock, emotional male vocal, 90s
+- 874 Ketipung Koplo: dangdut koplo, ketipung, bright electric guitar
+- 875 Manila Ballad: r&b ballad, pop ballad, nylon-string guitar
+- 876 Monsoon Ballad: ballad, thai country, dangdut, slow rock
+- 877 Nhạc Vàng: bolero, đàn tranh, bamboo flute
+- 878 Nusantara Slow Rock: rock ballad, indonesian pop ballad, slow rock, clean electric guitar
+- 879 Pop Melayu: pop rock, slow rock, emotional male vocal
+- 880 Saigon 808: vietnamese pop ballad, deep 808 bass, guzheng
+- 881 Sinetron Ballad: indonesian pop ballad, biola, slow rock, ballad
+- 882 Slow Rock Melayu: pop melayu, slow rock, clean electric guitar arpeggios
+
+## §15 · JAPAN, KOREA, CHINA — 57
+
+- 883 7080 Gayo: korean ballad, husky, haegeum
+- 884 Anipiano: anime, koto, new age, j-pop
+- 885 Anirock: Anime, j-rock, anime opening, epic
+- 886 Anison Overdrive: j-rock, anime opening, japanese
+- 887 Anison Reverie: j-pop, anime, japanese, j-pop ballad
+- 888 Arcade Kawaii: Kawaii Future Bass, chiptune, hyperpop
+- 889 Bossfight Artcore: J-Core, artcore, speedcore
+- 890 Bubblecrush: k-pop, girl group, upbeat
+- 891 Cafe Chillpop: Chinese Pop, mellow bass, relaxing
+- 892 Choreopop: K-Pop Dance-Pop, elastic sub-bass, glossy synth stabs
+- 893 Daydream Idol: K-Pop, k-pop girl group, cute, dreamy
+- 894 Denpa Idol: j-pop, kawaii, sparkling synths, fast tempo
+- 895 Enka-Trot: Enka, trot, tremolo electric guitar
+- 896 Ginza Futurefunk: City Pop, disco beat, 120bpm, japanese city pop
+- 897 Hallyu Electro: k-pop, k-pop dance-pop, boy group, bright synths
+- 898 Hallyu Mist: k-pop, lofi, chill, pop, guitar
+- 899 Hallyu Softpop: Ballad, sentimental, k-pop, pop
+- 900 Hallyu Velvet: k-pop, korean, girl group
+- 901 Heartthrob Ballad: Pop Ballad, cinematic pop ballad, boy band, k-pop
+- 902 Heroine Pop-Rock: pop rock, frauenstimme, anime
+- 903 Idol Disco: k-pop, boy band, dance-pop, funk
+- 904 Idol Swing: k-pop, electro swing, girl group
+- 905 J-Strum: Japanese Pop, acoustic pop, mid-tempo, light drums
+- 906 Jeongtong Trot: Korean Trot, enka, accordion
+- 907 K-Ballad: korean ballad, korean emotional ballad, warm cello, acoustic guitar
+- 908 K-Bubblegum: k-pop, k-pop dance-pop, sparkling synths, bubblegum pop
+- 909 K-Rave: k-pop, rubbery bass, hyperpop, phonk
+- 910 K-Tropica: pop, tropical, dancehall, k-pop
+- 911 Kawaii Shred: kawaii metal, hyperpop, j-rock
+- 912 Kawaii Vocapop: J-Pop, vocaloid, kawaii
+- 913 Kawaiitronica: Vocaloid, synthesized vocaloid soprano, kawaii future bass
+- 914 Kissa Bap: Japanese Hip-Hop, korean hip-hop, jazz rap
+- 915 Kissaten Indie: Japanese Alternative Pop, japanese indie pop, warm electric piano, bittersweet
+- 916 KTV Torch: pop ballad, korean trot, enka, emotional female vocal
+- 917 Mirrorball Kayō: Japanese City Pop, bright synth brass, sparkling electric piano, clean chorus guitar
+- 918 Moe Glitchbass: Moe Dubstep, kawaii future bass, kawaii edm, glitch hop
+- 919 Pacific AOR: 1980s Japanese City Pop, yacht rock, melodic fretless bass, clean chorus guitar
+- 920 Pan-Asian Torch: pop ballad, cinematic strings, k-pop ballad, indonesian pop ballad
+- 921 Parade Trot: March, trot, enka, jazz, big band
+- 922 R&B Crush: k-pop, girl crush, girl group, r&b
+- 923 Seishun Alt-Rock: J-Rock, pop punk, youthful, driving bass
+- 924 Seoul Bounce: k-pop, k-pop girl group, jersey club, metallic percussion
+- 925 Seoul Nocturne: Korean Ballad, slow 6/8 sway, warm tape saturation
+- 926 Setsunai Ballad: J-Pop Ballad, japanese pop ballad, soft strings, bittersweet
+- 927 Shimokita-Kei: Japanese Alternative Rock, distorted electric guitars, punchy live drums, minor key
+- 928 Shōnen Metal: metal, math rock, djent, anime
+- 929 Sympho-Kei: Visual Kei, orchestral strings, heroic
+- 930 Teahouse Ballad: Acoustic Pop Ballad, chinese pop, gentle 6/8 sway
+- 931 Tokyo Dreamwave: 80s Japanese City Pop, vaporwave, dream pop, synthwave
+- 932 Tokyo Guitar-Pop: Japanese Pop Rock, japanese indie pop, clean electric guitar, warm melodic bass
+- 933 Tokyo Melocore: Japanese Rock, melodic hardcore, punk rock, fast
+- 934 Tropicute: Kids, tropical, music box, synthesized vocaloid soprano
+- 935 Trot Revue: Trot, brass stabs, dulcimer
+- 936 Vocafuture: Glitchcore, vocaloid, kawaii future bass, clear sound
+- 937 Wagakki Noir: j-rock, shakuhachi, shamisen, dramatic
+- 938 Widescreen Gayo: korean ballad, soft strings, hopeful, mandopop
+- 939 Xiaoqingxin: acoustic pop, minimal arrangement, gentle understated vocals, chinese pop

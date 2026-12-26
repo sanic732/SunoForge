@@ -1,12 +1,12 @@
 # Quick start — from nothing, in ten minutes
 
-> **Note on packages.** Version 5.0.5 ships four: the Claude plugin (`sunoforge.plugin`), the Gemini skill
-> (`SunoForge_v5.0.5_Skill_for_Gemini.zip`), the ChatGPT plugin (`SunoForge_v5.0.5_Plugin_for_ChatGPT.zip`) and the prompt
-> with RAG markup, the file edition (`SunoForge_v5.0.5_Prompt_RAG.zip`: plain Markdown files for a Gemini notebook, NotebookLM,
-> a Project or a chat that takes attachments). The Skill package for Claude and the Antigravity and Grok plugins are built separately and are
-> still to come. Where this page names a `v4.0` file,
-> that is the working package you can download today, from the
-> [4.0 release](https://github.com/sanic732/SunoForge/releases/tag/v4.0).
+> **Packages.** Version 5.1.0 is out for Claude: the full plugin on the
+> [5.1.0 release page](https://github.com/sanic732/SunoForge/releases/tag/v5.1.0)
+> (`SunoForge_v5.1.0_Claude_Plugin_Full.zip`) and its shorter text edition in the folder `catalog/` of this repository. The Gemini skill
+> (`SunoForge_v5.0.5_Skill_for_Gemini.zip`), the ChatGPT plugin (`SunoForge_v5.0.5_Plugin_for_ChatGPT.zip`) and the prompt archive
+> with RAG markup (`SunoForge_v5.0.5_Prompt_RAG.zip`: Markdown files for a notebook, a Project or any chat that takes attachments)
+> are at 5.0.5 for now, on the [5.0.5 release page](https://github.com/sanic732/SunoForge/releases/tag/v5.0.5), and
+> do not have what is new in 5.1.0. Their 5.1.0 builds come later.
 
 For people who have never used a music generator. If you have, what changed from version to version is in
 [CHANGELOG.md](CHANGELOG.md).
@@ -15,10 +15,10 @@ For people who have never used a music generator. If you have, what changed from
 
 ## What this actually is
 
-SunoForge is not an application. It is a body of text you hand to a chat
+At heart SunoForge is a body of text you hand to a chat
 assistant, after which it works as a music producer: you describe an idea in
 plain words, it returns a finished prompt to paste into Suno or another
-generator.
+generator. The full Claude plugin adds screens with buttons, and a page of your own can show your Suno account.
 
 Why the middle layer? Because music generators respond less to *what* you say
 than to *how* you say it. "A sad song with a guitar" and "late-1960s Laurel
@@ -31,7 +31,7 @@ the second one for you.
 ## Step 1. Pick an assistant
 
 Anything with a long context window (200K tokens or more): **Claude**, **Gemini**,
-**ChatGPT**, **Grok**, or **Antigravity** if you work in code.
+**ChatGPT**, or another chat that takes files, **Grok** among them.
 
 The shortest path is the **ready-made Gem**, where everything is preloaded:
 [SunoForge Gem](https://gemini.google.com/gem/17bBfa7ucT2IjbKVLxPjz7NRuy8LSixdE?usp=sharing).
@@ -41,20 +41,18 @@ That lets you skip steps 2 and 3. The Gem is refreshed separately from the relea
 
 Every host, step by step, is in [INSTALL.md](INSTALL.md). In short:
 
-- **Claude** — the plugin or the Skill, `SunoForge_v4.0_Skills_for_Claude.zip`; or the
-  thirteen files from the `claude/` folder of `SunoForge_v4.0_Prompt.zip` in a Project.
-  Details in [CLAUDE.md](CLAUDE.md).
-- **Gemini** — the skill, `SunoForge_v5.0.5_Skill_for_Gemini.zip`, on the Skills page.
+- **Claude** — the plugin: **Customize → Plugins → Add → Add marketplace** → `sanic732/SunoForge`, or the file
+  `SunoForge_v5.1.0_Claude_Plugin_Full.zip` (**Add → Upload plugin**). If your sidebar shows **Plugins** and no **Customize**, start
+  there. Details in [CLAUDE.md](CLAUDE.md).
+- **Gemini** — the skill, `SunoForge_v5.0.5_Skill_for_Gemini.zip` (version 5.0.5): unpack it and upload the folder `sunoforge` on the Skills page.
   Details in [GEMINI.md](GEMINI.md).
-- **ChatGPT** — the plugin, `SunoForge_v5.0.5_Plugin_for_ChatGPT.zip`: Plugins → Add → Upload plugin archive
+- **ChatGPT** — the plugin, `SunoForge_v5.0.5_Plugin_for_ChatGPT.zip` (version 5.0.5): Plugins → Add → Upload plugin archive
   ([INSTALL.md](INSTALL.md)).
-- **Antigravity** — its plugin is not out yet; until then it runs from the
-  Markdown files of `SunoForge_v5.0.5_Prompt_RAG.zip` ([INSTALL.md](INSTALL.md)).
-- **A Gemini notebook, NotebookLM, Grok, any other chat** — the prompt with RAG markup (file edition),
-  `SunoForge_v5.0.5_Prompt_RAG.zip`: its files as a notebook's sources, in a project or attached to the chat,
+- **A Gemini notebook, NotebookLM, grok.com, any other chat** — the Markdown files of
+  `SunoForge_v5.0.5_Prompt_RAG.zip` (version 5.0.5): as a notebook's sources, in a project or attached to the chat,
   `_preloader.md` first; then type `SunoForge`.
 - **If you cannot attach files** — paste the contents as the first message,
-  starting with `CORE_00_ENTRY.md`, which is the entry point.
+  starting with `_preloader.md`, which is the entry point.
 
 ## Step 3. Language
 
@@ -64,14 +62,19 @@ pin one language, type `set lang en` or `set lang ru`; `set lang auto` goes back
 The prompts themselves stay English regardless — the generators understand it
 best.
 
-## Step 4. Type "start"
+## Step 4. Type "SunoForge"
 
 ```
-start
+SunoForge
 ```
 
-A sixteen-entry menu appears. You do not need to read all of it. The word `compact` shows the short menu, `menu` the
+A fifteen-entry menu appears: a screen with buttons in Claude where the app can draw one, text elsewhere.
+You do not need to read all of it. The word `compact` shows the short menu, `menu` the
 whole one again.
+
+A tap on a button is confirmed in the app: on a phone Claude asks to allow the message, on a computer it fills the
+message box and you press Send. The answer comes at the bottom of the chat, and in the screen view it ends with the next steps
+and Menu.
 
 ## Step 5. Just describe what you want
 
@@ -91,7 +94,7 @@ Copy, paste, generate.
 
 ---
 
-## More in the menu: [14], [15], [16]
+## More in the menu: [14], [15]
 
 **`[14] SPEECH` — a voice-over with its own music.** Suno Speech (beta) makes a
 spoken piece and its soundtrack in one take: a bedtime story over soft piano, an
@@ -106,35 +109,44 @@ Which languages Speech supports is not published — try a short take first.
 
 **`[15] MY SUNO` — your songs from the chat.** If your assistant shows a
 music-generation MCP server that you added — Suno's own (beta), ElevenLabs' hosted MCP or your own —
-SunoForge can send the prompt for you and work with your songs there. It always asks first: a card shows what will be
-sent and that it spends your credits, and nothing happens until you say yes. The song
-lands where that service keeps it — on Suno, in your library.
+SunoForge can send the prompt for you and work with your songs there. Looking through them is free and runs when you ask. Before it
+spends credits, uploads a file or makes a song public, a card shows what will be sent and what it costs, and SunoForge waits for your yes. The song
+lands where that service keeps it — on Suno, in your library. With Suno it also reaches your albums, your Custom
+Models, and images and clips for a song.
 
 - `send` — send the last prompt (it still asks first)
 - `mcp-info` — connections: which generation servers your assistant sees, which are off
   and how to enable them; it connects nothing itself
 
+**The page SunoForge (beta).** Open the [ready sample](https://claude.ai/artifact/JSLHxxEQCLg5qH9hahstph), press **Duplicate**, allow your copy to use Suno,
+and with the Claude plugin type `a`: the page stands beside the chat, and a press there is answered in it. It needs Suno
+as a connector of claude.ai ([INSTALL.md](INSTALL.md#the-page-sunoforge-beta)).
+
 Without a server nothing changes: you copy the prompt as before. Setting up Suno's:
 [SUNO_MCP.md](SUNO_MCP.md). Suno lets accounts into this beta through an early-access
 form on suno.com/mcp.
 
-**`[16] LAB` (beta) — a melody of your own.** Hum or play one melody line and attach the recording: you get its
-notes, and from the notes a MIDI file to give to Suno. The Claude plugin also has on-screen keys. It needs a chat
-that can run code; where there is none, SunoForge says so.
+**A melody of your own.** With Suno connected, `S6` in My Suno makes a song from your own MIDI file, and `S7` uploads a
+recording, a hummed line too, for a cover or an extension built on it.
 
 **The first run.** After the menu SunoForge asks one question, once: which generators you
 use. The menu always shows every entry. `config` asks again and also sets the view and
 prices on the card. `save` keeps a Style or a persona you liked; `library` lists them and
 `library <name>` puts one into the next prompt.
 
-**Building.** `[2]` Studio, `[5b]` custom persona, `[9]` recipes and `[14]` Speech open
-a form — a widget on the desktop app, multiple-choice questions elsewhere, a numbered
-text otherwise: one choice per field, **Build** sends them, the result is a blueprint.
+**Sliders and the Genre Wheel.** In the screens of the full Claude plugin `2g` opens Weirdness, Style influence and
+Variety as sliders that move; they also come under a recipe you picked. `9e` opens the Genre Wheel: spin it and it lands on one
+of Suno's 939 genres, or open one of the 26 families.
+
+**Building.** `[2]` By hand, `[5b]` custom persona, `[9]` recipes and `[14]` Speech open
+a form — a screen with the full Claude plugin where the app can draw it, questions or a numbered
+text elsewhere: one choice per field, **Build** sends them, the result is a blueprint.
 Any result can be kept with `save`.
 
 Commands are words without a slash: `send`, `mcp-info`, `config`, `menu`, `self-check`; with the Claude
 plugin `/sunoforge` opens the menu. The line at the foot of every answer switches the view:
-W screens with buttons, T text, B questions with options.
+T text and B questions with options; in Claude also W, screens with buttons, where a chat starts if the app can
+draw them; and `a` opens A, the page SunoForge.
 
 ---
 
@@ -193,7 +205,7 @@ three shots and pick.
 | A menu entry is missing | The menu is always whole since 5.0: update the plugin or the files |
 | Not sure which version is installed | Type `self-check` |
 
-The full version is `CORE_03_DIAGNOSE.md`, which is also menu entry `[12]`.
+The full version is `13_DIAGNOSE.md` (`CORE_03_DIAGNOSE.md` in the 5.0.5 editions), which is also menu entry `[12]`.
 
 ---
 

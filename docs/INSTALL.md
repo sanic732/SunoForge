@@ -1,71 +1,118 @@
-# Installing SunoForge v5.0
+# Installing SunoForge v5.1
 
-> **Note on packages.** Version 5.0.5 ships four: the Claude plugin (`sunoforge.plugin`), the Gemini skill
-> (`SunoForge_v5.0.5_Skill_for_Gemini.zip`), the ChatGPT plugin (`SunoForge_v5.0.5_Plugin_for_ChatGPT.zip`) and the prompt
-> with RAG markup, the file edition (`SunoForge_v5.0.5_Prompt_RAG.zip`: plain Markdown files for a Gemini notebook, NotebookLM,
-> a Project or a chat that takes attachments). The Skill package for Claude and the Antigravity and Grok plugins are built separately and are
-> still to come. Where this page names a `v4.0` file,
-> that is the working package you can download today, from the
-> [4.0 release](https://github.com/sanic732/SunoForge/releases/tag/v4.0).
+> **Packages.** Version 5.1.0 is out for Claude: the full plugin on the
+> [5.1.0 release page](https://github.com/sanic732/SunoForge/releases/tag/v5.1.0)
+> (`SunoForge_v5.1.0_Claude_Plugin_Full.zip`) and its shorter text edition in the folder `catalog/` of this repository. The Gemini skill
+> (`SunoForge_v5.0.5_Skill_for_Gemini.zip`), the ChatGPT plugin (`SunoForge_v5.0.5_Plugin_for_ChatGPT.zip`) and the prompt archive
+> with RAG markup (`SunoForge_v5.0.5_Prompt_RAG.zip`: Markdown files for a notebook, a Project or any chat that takes attachments)
+> are at 5.0.5 for now, on the [5.0.5 release page](https://github.com/sanic732/SunoForge/releases/tag/v5.0.5), and
+> do not have what is new in 5.1.0. Their 5.1.0 builds come later.
 
 One page for every assistant: which file to take, the steps, and how to check that it
-works. Version 5.0.5 ships four: the Claude plugin, the Gemini skill, the ChatGPT plugin and the prompt with RAG markup (file edition). The
-packages for the other hosts — the Skill for Claude and the Antigravity and Grok
-plugins — are built separately and are still to come; until they are out, their 4.0 versions still
-work. Connecting a music-generation MCP server — Suno's own or
+works. Connecting a music-generation MCP server — Suno's own or
 yours — is optional; Suno's has its own page: [SUNO_MCP.md](SUNO_MCP.md).
 
 ---
 
 ## Which file to take
 
-| Host | File from the release page | Way |
+Files named `v5.1.0` are on the [5.1.0 release page](https://github.com/sanic732/SunoForge/releases/tag/v5.1.0), files named
+`v5.0.5` on the [5.0.5 release page](https://github.com/sanic732/SunoForge/releases/tag/v5.0.5).
+
+| Host | File | Way |
 |---|---|---|
-| Claude — chat on the web, Claude Desktop, Cowork | `sunoforge.plugin` or the marketplace `sanic732/SunoForge` · `SunoForge_v4.0_Skills_for_Claude.zip` · `SunoForge_v4.0_Prompt.zip` (`claude/`) | plugin (paid plans) · Skill · Project |
+| Claude — chat on the web, Claude Desktop, Cowork | the marketplace `sanic732/SunoForge` or `SunoForge_v5.1.0_Claude_Plugin_Full.zip` · `SunoForge_v5.0.5_Prompt_RAG.zip` | plugin (any plan; in Cowork a paid one) · Project |
+| Claude, the shorter text edition | the folder `catalog/` of this repository | made for Claude's plugin directory; no archive on the release page |
 | Claude Code | the marketplace `sanic732/SunoForge` | plugin |
 | Claude Code, optional: your own music MCP server | added like any MCP server; the plugin starts none | `claude mcp add` |
-| Claude, optional Suno link | nothing extra: Suno's MCP server is added like any other — [SUNO_MCP.md](SUNO_MCP.md) | connector · `claude mcp add` |
+| Claude, optional Suno link | nothing extra: Suno's MCP server is added like any other — [SUNO_MCP.md](SUNO_MCP.md) | connector · `claude mcp add` (Claude Code only; the page SunoForge needs the connector) |
 | Gemini | `SunoForge_v5.0.5_Skill_for_Gemini.zip` · `SunoForge_v5.0.5_Prompt_RAG.zip` | skill · files in a chat or a notebook |
 | ChatGPT | `SunoForge_v5.0.5_Plugin_for_ChatGPT.zip` · `SunoForge_v5.0.5_Prompt_RAG.zip` | plugin from an archive · Project or custom GPT |
 | grok.com | `SunoForge_v5.0.5_Prompt_RAG.zip` | Project |
-| A Gemini notebook, NotebookLM | `SunoForge_v5.0.5_Prompt_RAG.zip` — Prompt with RAG markup (file edition) | the files as the notebook's sources; tried in a Gemini notebook, not yet in NotebookLM |
+| A Gemini notebook, NotebookLM | `SunoForge_v5.0.5_Prompt_RAG.zip` | the files as the notebook's sources; tried in a Gemini notebook, not yet in NotebookLM |
 | anything else with a long context | `SunoForge_v5.0.5_Prompt_RAG.zip` | files attached or pasted |
 
-Claude gets the Claude Edition (XML); every other host gets the Markdown edition.
+The ready screens and the song editor are only in the full Claude plugin; the text edition draws its
+menus as light screens of buttons where the chat can show them. The page SunoForge is not in any archive: you copy it from
+a ready sample ([below](#the-page-sunoforge-beta)). Plugins for Grok and Antigravity are not out yet.
 Take one way per host: two copies of the `sunoforge` skill in one place compete.
 
-**Check, on any host.** Type `SunoForge` (or `start`, `menu`): the menu shows entries
-`[1]`–`[16]`. Commands are words typed without a slash — `menu`, `set lang ru`, `send`,
+**Check, on any host.** Type `SunoForge`: the menu shows entries
+`[1]`–`[15]`; the 5.0.5 editions also have `[16]`. Commands are words typed without a slash — `menu`, `set lang ru`, `send`,
 `mcp-info`, `config`; with the Claude plugin `/sunoforge` opens the menu too. On the first
 run SunoForge asks one question after the menu — which generators you use; `config` asks
-again and also sets the view (M menu · T text · B buttons), prices on the card and loading.
+again and also sets the view, prices on the card and loading. The views are T text and B questions; the text
+edition for Claude adds W, light screens of buttons; the full Claude plugin has W, ready screens in the chat. A, the page
+SunoForge, opens in both when you type `a`. A chat starts in text; in the two Claude editions of 5.1.0 it starts with the screen where the app can draw one.
 
 ---
 
 ## Claude — chat on the web, Claude Desktop, Cowork
 
-**Plugin** (paid plans). **Customize** → **Plugins** → **Add** → **Add marketplace** →
+**Plugin** (any plan, Free included; Cowork itself needs a paid one). **Customize** → **Plugins** → **Add** → **Add marketplace** →
 `sanic732/SunoForge` → install **SunoForge**. In Cowork, open the Cowork tab first, then
 Customize. Without GitHub: **Customize** → **Plugins** → **Add** → **Upload plugin** →
-`sunoforge.plugin`; a plugin added as a file does not update itself.
+`SunoForge_v5.1.0_Claude_Plugin_Full.zip`; a plugin added as a file does not update itself. The text edition, the folder
+`catalog/`, has no archive on the release page; the two editions share the name, so keep only one of them. If your sidebar shows
+**Plugins** and no **Customize**, start from **Plugins**.
 
-**Skill.** **Settings → Capabilities** → turn on Code execution. **Customize →
-Skills** → **+** → **Create skill** → **Upload a skill** →
-`SunoForge_v4.0_Skills_for_Claude.zip`.
+**Project** (any plan). Upload the `.md` files of `SunoForge_v5.0.5_Prompt_RAG.zip` (version 5.0.5) to **Project knowledge**; one line of
+instructions: `Read _preloader.md first and follow it.`
 
-**Project.** Upload the thirteen files from `claude/` to **Project knowledge**; one line of
-instructions: `Read CORE_00_ENTRY.md first and follow it.`
+**The mobile app.** Install on the web or in Claude Desktop. Claude's documentation says that a plugin on your account works
+in the mobile app too: its skills, commands and connectors. Tried on a phone on 24 December 2026: the menu screen
+drew in the chat.
 
-**The mobile app.** Install on the web or in Claude Desktop. Whether the phone app
-picks up the account's skills, plugins and connectors is not confirmed yet.
+**Check.** In a new chat: `SunoForge` → the menu `[1]`–`[15]`.
 
-**Check.** In a new chat: `start` → the menu `[1]`–`[16]`.
-
-**Suno, optional.** **Customize** → **Connectors** → **Add custom connector** →
-`https://api.suno.com/mcp` → sign in to Suno. The plugin does not bundle Suno's server.
+**Suno, optional.** **Customize** (or **Plugins**) → **Connectors** → **Add** → **Add custom connector** →
+`https://api.suno.com/mcp` → sign in to Suno. On Team and Enterprise plans an Owner adds the connector. The plugin does
+not bundle Suno's server.
 A music MCP server of your own is added the same way, as a connector.
 
 More: [CLAUDE.md](CLAUDE.md).
+
+---
+
+## The page SunoForge (beta)
+
+A page of your own with your Suno account on it, standing beside the chat as a remote. It is not in the plugin and nothing
+publishes it: you copy a ready sample, so it costs no model tokens and no Suno credits.
+
+1. **Connect Suno to your claude.ai account** as a connector named `Suno` (the steps are in the section above). A server added
+   only with `claude mcp add` in Claude Code is local: the page cannot call it.
+2. **Copy the page.** Open the [sample](https://claude.ai/artifact/JSLHxxEQCLg5qH9hahstph), press **Duplicate** (ru «Дублировать»), open your copy and press
+   **Allow** (ru «Разрешить») when Claude asks to use Suno. Claude asks once more before the first press that writes into a
+   chat. Only you see your copy.
+3. **Connect it to a chat.** With the plugin, either edition, type `a` (the full plugin also takes `set ui app`): Claude finds the pages titled `SunoForge`
+   that are yours, gives the link and watches the copy, so that a press there is answered in this chat. In a session where
+   Claude cannot watch artifacts, the page copies codes and you paste them.
+4. **As an app, optional.** This needs the Claude desktop app, where the feature is in beta; it is not available on the web or
+   on a phone. Open your copy there and press **Install as an app on this computer**: it gets its own window and icon.
+5. **The shortcut, optional.** In the app's window switch on Alt+Shift+S and allow it. It brings the window
+   forward while the app is open, minimized too; it does not start a closed app. A tray icon is offered as a trial.
+   Claude's help says that an app with a tray icon keeps running after you close its window; on Windows, stop it with
+   **Exit** in the icon's menu. Both are off until you press their button and allow them; once allowed, they switch on by
+   themselves each time the app starts. You can withdraw a permission under **Permissions** in the app's settings.
+
+**What a press does.** It makes a song, a cover, an extension, speech or a sound itself, after a card with the price and a
+second press; everything else with a code goes to the chat. Listening is in the chat or on suno.com.
+
+**Update.** A copy does not update itself: open the sample again, press Duplicate, delete the old copy if you like. Drafts do
+not move to the new one.
+
+**Remove.** The plugin, the app and the page are removed separately:
+
+- the installed app: in Claude Desktop, **File** → **Apps** → select SunoForge → **Uninstall** (on Windows, **File** is under the
+  menu button ☰). This removes the permissions you allowed and leaves the page;
+- the page: your copy stays in your Claude account until you delete it in Claude, among your artifacts;
+- drafts: kept in the browser or app window where you wrote them, until you clear the form or that browser's data. Claude also
+  caches Suno's answers to the page there.
+
+**Checked first-hand on 25 December 2026:** Duplicate on a second account, the copy showed that account's own Suno; a press
+reached the chat and Suno's player opened there. Installing as an app and the shortcut were tried on 24 December 2026 in the
+Claude desktop app on Windows with the earlier page. On 26 December 2026: a copy on Free plans
+of Claude and Suno in a phone's browser. Not tried: creating from the page, macOS, Linux.
 
 ---
 
@@ -91,7 +138,8 @@ claude mcp add --transport http suno https://api.suno.com/mcp
 
 In `/mcp`, pick `suno` and sign in to Suno; until you do, it shows "needs
 authentication". Suno's beta currently refuses sign-in for accounts not admitted, on
-every host.
+every host. A server added this way works in Claude Code only. For [the page SunoForge](#the-page-sunoforge-beta) add
+Suno as a connector of your claude.ai account.
 
 Optional, a music-generation MCP server of your own: add it like any MCP server
 (`claude mcp add --transport http <name> <url>`, then `/mcp` to sign in). The plugin starts no server.
@@ -103,18 +151,18 @@ a confirmation card; without it, it offers the paste route and `mcp-info`.
 **Update.** `claude plugin update sunoforge@sunoforge`. Auto-update is off by default
 for third-party marketplaces.
 `claude plugin uninstall sunoforge@sunoforge` also removes the plugin's data folder —
-your settings and library — unless you add `--keep-data`.
+your settings and library — unless you add `--keep-data`. Your copy of the page SunoForge stays in your Claude account.
 
 **Settings.** `/plugin` → SunoForge → configure, or in the desktop app the plugin's
 **Settings** tab: a folder for your settings and library (it survives an uninstall) and
-the language (auto, en, ru, uk, de, es, fr, it, pt-BR, id). They are kept on that computer; the web and phone apps
+the language (auto, en, ru, uk, de, es, fr, it, pt-BR, id; the text edition takes any language name or code). They are kept on that computer; the web and phone apps
 and Cowork have neither — there `set lang` and a Project file do the same.
 
 ---
 
 ## Gemini
 
-**Skill.** Unpack `SunoForge_v5.0.5_Skill_for_Gemini.zip`. The **Skills** page →
+**Skill.** Unpack `SunoForge_v5.0.5_Skill_for_Gemini.zip` from the [5.0.5 release page](https://github.com/sanic732/SunoForge/releases/tag/v5.0.5). The **Skills** page →
 **Upload** → choose the whole `sunoforge` folder → **Create**. The folder name must stay
 `sunoforge`. An older SunoForge skill is deleted first: they share the name.
 
@@ -123,12 +171,10 @@ and Cowork have neither — there `set lang` and a Project file do the same.
 browser's language set to English and a connection from the US. In a chat call both:
 `@Suno @sunoforge`.
 
-**Without the Skill.** From `gemini/`: the five `CORE_*` files and `DATA.zip`, into a
-chat or a Gem's knowledge. Google moves Gems to skills from November 2026 and carries
-only supported files; an archive in a Gem's knowledge is likely to be lost — upload the
-Skill instead.
+**Without the skill.** The files of `SunoForge_v5.0.5_Prompt_RAG.zip` in a chat or as the sources of a Gemini notebook,
+`_preloader.md` first.
 
-**Check.** Type `/` and pick `sunoforge`, or write `menu`.
+**Check.** Type `/` and pick `sunoforge`, or write `SunoForge`.
 
 More: [GEMINI.md](GEMINI.md).
 
@@ -136,7 +182,7 @@ More: [GEMINI.md](GEMINI.md).
 
 ## ChatGPT — the plugin
 
-`SunoForge_v5.0.5_Plugin_for_ChatGPT.zip` from the release page. Done this way in the ChatGPT app on 20 November 2026:
+`SunoForge_v5.0.5_Plugin_for_ChatGPT.zip` from the [5.0.5 release page](https://github.com/sanic732/SunoForge/releases/tag/v5.0.5). Done this way in the ChatGPT app on 20 November 2026:
 
 1. ChatGPT → **Plugins** in the left sidebar → **Add** → **Upload plugin archive** → choose the zip. The
    SunoForge page opens: install the plugin.
@@ -155,25 +201,23 @@ on 20 November 2026; the skill shows there as `$sunoforge`.
 
 ---
 
-## Antigravity — the plugin
+## Antigravity
 
-This plugin is not built yet, so there is nothing to upload for it. Until it is out, Antigravity runs
-SunoForge from the Markdown files: take `SunoForge_v5.0.5_Prompt_RAG.zip` from the release page and use its
-`.md` files as files in the project, `_preloader.md` first. Suno's MCP server is added by hand:
-[SUNO_MCP.md](SUNO_MCP.md).
+Its plugin is not out yet. Until it is, Antigravity runs SunoForge from the Markdown files: take
+`SunoForge_v5.0.5_Prompt_RAG.zip` from the [5.0.5 release page](https://github.com/sanic732/SunoForge/releases/tag/v5.0.5) and use its
+`.md` files as files in the project, `_preloader.md` first. Suno's MCP server is added by hand: [SUNO_MCP.md](SUNO_MCP.md).
 
 ---
 
 ## ChatGPT and grok.com — a Project or a custom GPT
 
 **Project or custom GPT** (ChatGPT), **Project** (grok.com) — on any plan that has them.
-Upload the `.md` files of `SunoForge_v5.0.5_Prompt_RAG.zip` (the prompt with RAG markup: eighteen files;
-`_preloader.md` is its entry and already says what the lines below say)
+Upload the `.md` files of `SunoForge_v5.0.5_Prompt_RAG.zip` (eighteen files; `_preloader.md` is their entry)
 and paste into the instructions:
 
 ```
-You are SunoForge. Before your first answer, read CORE_00_ENTRY.md in full and follow
-it; then read only the files the task needs, as CORE_00 §0 says. Answer in the
+You are SunoForge. Before your first answer, read _preloader.md in full and follow
+it; then read only the files the task needs. Answer in the
 language of the user's own words.
 ```
 
@@ -183,9 +227,8 @@ language of the user's own words.
 
 ## Anything else
 
-Any assistant with a long context window (200K tokens or more), Antigravity included
-without its plugin: attach the thirteen files from `gemini/`, or paste them as
-the first message, starting with `CORE_00_ENTRY.md`.
+Any assistant with a long context window (200K tokens or more): attach the files of
+`SunoForge_v5.0.5_Prompt_RAG.zip`, or paste them as the first messages, starting with `_preloader.md`.
 
 ---
 
@@ -197,7 +240,7 @@ persona, recipe or blueprint — `save`, `library`). The first hit of this order
 folder set in the plugin's Settings (Claude Code and the desktop app; it survives an
 uninstall), the plugin's data folder (it survives updates, goes away with an uninstall
 unless `claude plugin uninstall --keep-data`), `.sunoforge/` in the working folder
-(Cowork, a standalone Skill), a Project file `sunoforge-settings.md` /
+(Cowork), a Project file `sunoforge-settings.md` /
 `sunoforge-library.md` (claude.ai chat and the phone app have no disk: SunoForge prints
 the file as a block for the Project). A folder set in Settings that is still empty gets
 the old files copied in once, and SunoForge says so. `config` writes the settings where a
@@ -212,7 +255,7 @@ instructions.
 
 - **The server.** Suno's official MCP server, `https://api.suno.com/mcp`, beta since
   28 October 2026. Sign-in is OAuth with your Suno account; no API key.
-- **What it costs you.** It spends your Suno credits, and the songs go to your Suno
+- **What it costs you.** Reading your account is free. Generation spends your Suno credits, and the songs go to your Suno
   library. SunoForge offers to send and waits for your yes before every call that
   spends credits; without Suno connected, you copy the prompt into Suno as before.
 - **Access.** Suno admits accounts through the early-access form on suno.com/mcp. "Connecting
@@ -221,8 +264,8 @@ instructions.
   It is not a SunoForge problem.
 - **Scopes the server asks for.** `api:v0`, `credits:spend`, `download`, `library:read`,
   `library:search`, `library:write`, `offline_access`, `profile:read`.
-- **Tools and fields.** As this edition saw them on 29 October 2026, on Free and Pro
-  accounts: `DATA_SUNO_LIVE_2026-10.md`. SunoForge still reads the tools the session
+- **Tools and fields.** As of 21 December 2026: `41_MCP_AUDIO.md` for songs, `42_MCP_VISUALS.md` for images and
+  video. SunoForge still reads the tools the session
   shows, maps the blueprint onto them and says what could not be passed.
 - **Other hosts.** Suno's setup page also covers ChatGPT (a custom MCP server created as a
   plugin) and Gemini (a custom connector, then mention @Suno). SunoForge ran against Suno on
@@ -230,7 +273,3 @@ instructions.
 
 `mcp-info` lists which generation servers the session sees, which are off and how this
 host enables them — it connects nothing itself. Everything else: [SUNO_MCP.md](SUNO_MCP.md).
-
-## What comes next
-
-- The Grok plugin, on the same pattern as the ChatGPT and Antigravity ones.

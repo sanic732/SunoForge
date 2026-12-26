@@ -16,15 +16,15 @@ under MIT stay under MIT.
 The licence covers **the system itself** — the text of the instructions. It says
 nothing about rights in the music you produce with it: those are set by the
 terms of whichever platform you generate on. See
-`DATA_LEGAL_2026-10.md` (in `claude/` and `gemini/`), or the `/legal` command.
+`61_LEGAL.md`, or the word `legal`.
 
 ---
 
 ## No third-party code ships here
 
 SunoForge is a body of text instructions. The distribution contains no
-libraries and no borrowed source code. Its screens (`widgets/`) are the
-author's own HTML.
+libraries and no borrowed source code. Its screens (`widgets/`)
+are the author's own.
 
 ## Quoted material
 
@@ -36,16 +36,12 @@ covered by SunoForge's licence.
 
 - **Google** — the Lyria prompt guide and "Generate music with Lyria" on
   ai.google.dev. Their text is licensed under Creative Commons Attribution 4.0
-  and their code samples under Apache 2.0; `DATA_GOOGLE` uses lists, example
+  and their code samples under Apache 2.0; `50_GOOGLE_LYRIA.md` uses lists, example
   prompts and sentences from them word for word or shortened, credited at the
   top of that file.
-- **Suno, ElevenLabs, MiniMax, Stability AI, Spotify, Believe, the European
+- **Suno, ElevenLabs, Spotify, Believe, the European
   Commission, Variety, Music Business Worldwide** — short quotes, each with its
   page named beside it.
-
-Checked on 2026-11-05: every file was compared word for word with the saved
-copies of the v4.0 source pages (below). Each run of twelve or more words that
-matches one of them sits inside a sourced block.
 
 ---
 
@@ -74,13 +70,11 @@ The confidence levels used throughout the files correspond to source type.
 - **Google Cloud Blog, "Ultimate prompting guide for Lyria 3 models"**,
   8 April 2026, by Katie Nguyen and Hussain Chinoy. The first vendor-written
   prompting document this system used (v3.0). Used as a source of fact; its
-  wording is not reproduced — checked on 2026-11-05 against the saved copy: no
-  run of eight words in common.
+  wording is not reproduced.
 - **Google's Lyria prompt guide** (ai.google.dev, edition of 2026-09-17) and
   **ElevenLabs' music best practices** — the vendor prompting documents of
   v4.0 and later; quoted with their sources (see Quoted material).
-- Model cards, help centres and release notes from Suno, Google, ElevenLabs,
-  Stability AI and MiniMax.
+- Model cards, help centres and release notes from Suno, Google and ElevenLabs.
 
 **`[COMMUNITY]` — independent testing, guides and reviews.** Collected and
 cross-checked; where sources disagree, the disagreement is shown rather than
@@ -95,16 +89,16 @@ repair someone else's prompt containing it.
 ## Notices
 
 **Trademarks.** Suno, Google, Gemini, Lyria, Flow Music, ElevenLabs,
-ElevenMusic, Stability AI, Stable Audio, MiniMax, Udio, Spotify, YouTube and
+ElevenMusic, Udio, Spotify, YouTube and
 other names belong to their respective owners. This project is **unaffiliated**
 with, unendorsed by and unsupported by any of them.
 
-**Not legal advice.** `DATA_LEGAL` is a factual summary of publicly reported
+**Not legal advice.** `61_LEGAL.md` is a factual summary of publicly reported
 positions, not counsel. For anything with money or a client attached, read the
 current terms yourself and take professional advice.
 
-**Shelf life.** The dated `DATA_*` files describe the state of things on
-29 October 2026. This field changes monthly. A quarter later, treat every figure
+**Shelf life.** The platform facts describe the state of things on the date each
+file names, December 2026 for the newest. This field changes monthly. A quarter later, treat every figure
 here as a hypothesis rather than a fact.
 
 **Liability.** The system offers guidance on composing prompts. The generated
@@ -113,21 +107,9 @@ responsibility.
 
 ---
 
-## Build
-
-Material for v3.0 was gathered and cross-checked using **Perplexity Deep
-Research** — three independent passes on the same questions, whose mutual
-disagreements directly motivated the decision to introduce confidence marking —
-and the **P2P** meta-prompt system.
-
----
-
 ## Sources for v4.0 (checked 2026-09-30)
 
-Primary pages read directly on 2026-09-30. The author keeps private copies of them
-(the page and its extracted text, 38 pages) to re-check quotes; they are not
-distributed, and no v3.0 or v4.0 package contained them. The same holds for the
-saved copy of the Google Cloud Blog guide used in v3.0:
+Primary pages read directly on 2026-09-30:
 - Suno — help center: v6 FAQ, Current Models, What's new in v6, How long will my song be,
   How to change models, Stem separation, Custom Models, Voices FAQ, Creating a Voice,
   Download limits FAQ; suno.com/pricing; suno.com/release-notes; suno.com/blog/introducing-v6;
@@ -147,16 +129,11 @@ saved copy of the Google Cloud Blog guide used in v3.0:
   Digital Music News, Billboard (via secondary)
 - Claude Help Center (Upload files) via the local documentation mirror
 
-Research prompts and reports: three Deep Research passes (Suno A+B; Google, other
-platforms, hosts C–E; music generation from Claude Code), then checked against the
-primary pages above. One report claim (an attribution requirement on Suno's Free plan)
-was refuted by the current terms and not used.
-
 ---
 
 ## Sources for v5.0 (checked 2026-10-28 and 2026-10-29)
 
-Primary pages read directly; no copies were kept, only notes:
+Primary pages read directly:
 - Suno — suno.com/mcp (the Suno MCP page, setup per host, early-access form); help
   center, category "Suno MCP (Beta)"; suno.com/release-notes (Speech 2026-10-01, Albums
   2026-10-05, Studio 2026-10-08, Collaboration 2026-10-15, iOS 2026-10-23, Suno MCP
@@ -171,3 +148,13 @@ Primary pages read directly; no copies were kept, only notes:
 Used as `[COMMUNITY]`:
 - HookGenius, Suno v6 guide (Variety measurements, Max Mode notes)
 
+---
+
+## Sources for v5.1 (checked by 2026-12-21)
+
+- Suno — the MCP server's own tool list and descriptions on a live account; the public page
+  suno.com/labs/genre-wheel (Suno's v6.1 Genre Wheel): genre, instrument and mix terms were
+  taken from it, and in the full Claude plugin all 939 genre names with the style tags Suno shows for each; preview
+  audio, colours, coordinates and layout are not reproduced
+- Google — the Lyria prompt guide and the Lyria 4 model, migration and API pages in the
+  AI Studio docs; blog.google on Lyria 4 (2026-12-15)

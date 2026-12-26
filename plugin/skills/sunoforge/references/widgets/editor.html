@@ -1,12 +1,12 @@
-<!-- SunoForge v5.0 · Create and song editor widget template · DATA_SUNO_LIVE §7 CREATE AND EDITOR (S12)
+<!-- SunoForge v5.1.0 · Create and song editor widget template · 44_MCP_SONGS §4 CREATE AND EDITOR (S12)
 One screen laid out like Suno's own Create page: the modes on top, then the tabs Part · Lyrics · Styles · More.
-WITHOUT A SONG (S12 new, [2] with the widget): Simple · Song · Speech · Loop — a new song from scratch.
+WITHOUT A SONG (S12 new): Simple · Song · Speech · Loop — a new song from scratch.
 WITH A SONG (S12 #id8 …, a song sheet's Remix or Edit): Extend · Cover · Mashup · Replace a part · Lyrics only ·
 New from this one (Suno's "reuse prompt"). Fill it after audio-retrieve (stored lyrics, style, title, length);
 for Extend and Replace a part also audio-analysis (sections, beats) and audio-lyrics-alignment (word times) — all
 free. The widget never calls a tool and never spends: every button writes a message into the chat with sendPrompt;
 the card, the price and the yes come after, in the chat. No emoji, no fixed positioning, host colour variables only,
-nothing hidden by CSS before the script runs. Comments like this one are stripped before sending.
+nothing hidden by CSS before the script runs. The foot: "← Menu" (sends "menu · Menu") and the view pills. Comments like this one are stripped before sending.
 SLOT {{SONG}} — one JSON object, every "<" written as \u003c and every "&" as \u0026 (JSON escapes: a title or a line can never close the script):
   id     the full clip id, null without a song          title  the stored title, "" without a song
   dur    seconds, null without a song                    key · bpm · ts  from audio-analysis, else null
@@ -17,6 +17,11 @@ SLOT {{SONG}} — one JSON object, every "<" written as \u003c and every "&" as 
          every line (the part tools then work without words)
   style  the stored style ("" without a song)            own  1 = the user's own song, 0 = someone else's
   models the labels of account-usage allowed_models, the plan's default first; [] when unknown
+  cm     [["id","name"],…] the user's own Custom Models from custom-models-list, 8 at most; [] = the user has none;
+         left out = not asked yet (one chip then sends custom_model: pick). The choice goes into the message as
+         "custom_model: ~<first 8 of the id> · <name>" in place of "model:"
+  ws     [["id","name"],…] workspaces from workspaces-list when already read, 8 at most, else left out; sent as
+         "workspace: ~<first 8 of the id> · <name>", or "workspace: pick"
   live   1 when the Suno tools are in the session, 0 when not (the last button then asks for the paste-ready
          prompt instead of a card)                       credits  the balance from account-usage, else null
   map    1 when sec/db/ly were filled (or tried) for this song, 0 when not (a "Song map" button then asks for them)
@@ -48,14 +53,14 @@ English. -->
 .ed-sub{color:var(--text-secondary);font-size:12px}
 .ed-hb{display:flex;gap:6px;flex-wrap:wrap}
 .ed-hb i{font-size:16px;vertical-align:-2px}
-.ed-modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin:0 0 8px}
-.ed-modes button{text-align:left;padding:7px 9px}
-.ed-modes button.on{background:var(--bg-accent);border-color:var(--border-accent)}
+.ed-modes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.ed-modes button{flex:1 1 140px;text-align:left;padding:7px 9px}
+.ed-modes button.on{background:var(--bg-accent)!important;border-color:var(--border-accent)!important}
 .ed-modes .ed-tag{display:block;font-size:11px;color:var(--text-secondary)}
 .ed-hint{font-size:12px;color:var(--text-secondary);border:0.5px solid var(--border);border-radius:var(--radius);padding:7px 10px;margin:0 0 10px}
 .ed-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:4px;margin:0 0 8px}
 .ed-tabs button{padding:6px 4px;text-align:center;font-size:13px}
-.ed-tabs button.on{background:var(--bg-accent);border-color:var(--border-accent);font-weight:500}
+.ed-tabs button.on{background:var(--bg-accent)!important;border-color:var(--border-accent)!important;font-weight:500}
 .ed-tabs small{display:block;font-size:10px;font-family:var(--font-mono);color:var(--text-secondary);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ed-box{border:0.5px solid var(--border);border-radius:12px;padding:10px 12px;margin:0 0 10px}
 .ed-bh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px}
@@ -91,17 +96,17 @@ English. -->
 .ed-syl .long b{color:var(--text-warning,var(--text-accent))}
 .ed-keys{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:6px 0}
 .ed-keys button{padding:5px 0;font-size:12px;font-family:var(--font-mono)}
-.ed-keys button.on{background:var(--bg-accent);border-color:var(--border-accent)}
+.ed-keys button.on{background:var(--bg-accent)!important;border-color:var(--border-accent)!important}
 .ed-two{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
 .ed-app{font-size:11px;color:var(--text-secondary);margin:8px 0 0}
 .ed-go{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px}
-.ed-go .main{background:var(--bg-accent);border-color:var(--border-accent);font-weight:500}
+.ed-go .main{background:var(--bg-accent)!important;border-color:var(--border-accent)!important;font-weight:500}
 .ed-msg{font-size:12px;color:var(--text-secondary);margin:4px 0 0}
-.ed-buf{width:100%;height:0;opacity:0;border:0;padding:0;font-size:12px}
+.ed-buf{display:none;width:100%;height:0;opacity:0;border:0;padding:0;font-size:12px}
 .ed-ui{margin-top:14px;font-size:11px;color:var(--text-secondary);display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 .ed-ui button{font-size:11px!important;padding:1px 7px!important;border-radius:999px!important;background:transparent!important;color:var(--text-secondary)!important}
 .ed-ui button.on{color:var(--text-accent)!important;border-color:var(--border-accent)!important;background:var(--bg-accent)!important;font-weight:500}
-</style>
+@media(pointer:coarse){.ed{--ph:32px}.ed-chip{min-height:32px}}</style>
 
 <div class="ed" id="ed">
 <div class="ed-head">
@@ -185,20 +190,20 @@ English. -->
   <div id="m-sl" class="ed-two" style="margin-top:6px"></div>
   <div id="m-sln" class="ed-sub" data-t="suno_n">Suno sliders stay “auto” until moved; Variety 0 keeps your Style as written. Max Mode: ask for it in words (twice the credits).</div>
   <div id="m-title"><div class="ed-sub" style="margin-top:8px" data-t="title">Song title</div><input type="text" id="t-title"></div>
-  <div id="m-ws" class="ed-chips" style="margin-top:8px"><button class="ed-chip" id="m-wsb"><i class="ti ti-folder" aria-hidden="true"></i> <span data-t="ws">Save to a workspace</span></button></div>
+  <div id="m-ws"><div class="ed-sub" style="margin-top:8px" data-t="ws">Save to a workspace</div><div class="ed-chips" id="m-wss"></div></div>
   <p class="ed-app" id="m-app"></p>
 </section>
 
 <div class="ed-go"><button class="main" id="e-go"></button><button id="e-copy"><i class="ti ti-copy" aria-hidden="true"></i> <span data-t="copy">Copy</span></button></div>
 <p class="ed-msg" id="e-msg"></p>
 <textarea class="ed-buf" id="e-buf" readonly></textarea>
-<div class="ed-ui"><span data-t="view">View:</span><button data-ui="w" class="on" style="font-size:11px!important;line-height:1.5!important;padding:1px 9px!important;min-height:0!important;height:auto!important;width:auto!important;border:0.5px solid var(--border)!important;border-radius:99px!important;background:transparent!important;color:var(--text-secondary)!important;font-weight:400!important;color:var(--text-accent)!important;border-color:var(--border-accent)!important;background:var(--bg-accent)!important;font-weight:500!important">W screen</button><button data-ui="t" style="font-size:11px!important;line-height:1.5!important;padding:1px 9px!important;min-height:0!important;height:auto!important;width:auto!important;border:0.5px solid var(--border)!important;border-radius:99px!important;background:transparent!important;color:var(--text-secondary)!important;font-weight:400!important">T text</button><button data-ui="b" style="font-size:11px!important;line-height:1.5!important;padding:1px 9px!important;min-height:0!important;height:auto!important;width:auto!important;border:0.5px solid var(--border)!important;border-radius:99px!important;background:transparent!important;color:var(--text-secondary)!important;font-weight:400!important">B questions</button></div>
+<div class="ed-ui"><button data-ui="menu · Menu" style="font-size:11px!important;line-height:1.5!important;padding:1px 9px!important;min-height:var(--ph,0)!important;height:auto!important;width:auto!important;border:0.5px solid var(--border)!important;border-radius:99px!important;background:transparent!important;color:var(--text-secondary)!important;font-weight:400!important;color:var(--text-primary)!important;font-weight:500!important">← Menu</button><span data-t="view">View:</span><button data-ui="w" class="on" style="font-size:11px!important;line-height:1.5!important;padding:1px 9px!important;min-height:var(--ph,0)!important;height:auto!important;width:auto!important;border:0.5px solid var(--border)!important;border-radius:99px!important;background:transparent!important;color:var(--text-secondary)!important;font-weight:400!important;color:var(--text-accent)!important;border-color:var(--border-accent)!important;background:var(--bg-accent)!important;font-weight:500!important">W screen</button><button data-ui="t" style="font-size:11px!important;line-height:1.5!important;padding:1px 9px!important;min-height:var(--ph,0)!important;height:auto!important;width:auto!important;border:0.5px solid var(--border)!important;border-radius:99px!important;background:transparent!important;color:var(--text-secondary)!important;font-weight:400!important">T text</button><button data-ui="b" style="font-size:11px!important;line-height:1.5!important;padding:1px 9px!important;min-height:var(--ph,0)!important;height:auto!important;width:auto!important;border:0.5px solid var(--border)!important;border-radius:99px!important;background:transparent!important;color:var(--text-secondary)!important;font-weight:400!important">B questions</button><button data-ui="a" style="font-size:11px!important;line-height:1.5!important;padding:1px 9px!important;min-height:var(--ph,0)!important;height:auto!important;width:auto!important;border:0.5px solid var(--border)!important;border-radius:99px!important;background:transparent!important;color:var(--text-secondary)!important;font-weight:400!important">A remote</button></div>
 </div>
 
 <script type="application/json" id="sf-song">{{SONG}}</script>
 <script>
 (function(){
-var T={play:'Listen',view:'View:',from_two:'from two songs',an_s:'Analysis',an:'Analysis: tempo, key, sections, the words as sung',map:'Song map',create:'Create',credits:'credits',m_simple:'Simple',m_simple_n:'a description',m_new:'Song',m_new_n:'lyrics + styles',m_speech:'Speech',m_speech_n:'voice over music',m_loop:'Sound',m_loop_n:'one-shot or loop',m_extend:'Extend',m_extend_n:'from a point',m_cover:'Cover',m_cover_n:'the whole song',m_mashup:'Mashup',m_mashup_n:'with a 2nd song',m_replace:'Replace a part',m_replace_n:'words, a part, an instrument',m_text:'Lyrics only',m_text_n:'in the library',m_reuse:'New from this',m_reuse_n:'same prompt',h_simple:'Describe the song in a sentence; Suno writes the lyrics and the style itself.',h_new:'Lyrics and styles of your own, like Advanced in the Suno app.',h_speech:'A script read over music. Suno rewrites the Tone in every take: treat it as a wish.',h_loop:'Suno Sounds: two sound effects, one-shots or loops, at your BPM and key; 1 credit a sound (Pro and up).',isloop:'Loop',h_extend:'Continue from one point. The new part replaces everything after it; the take holds only the continuation, and S5 joins it into one song for free. The point is sent in seconds with milliseconds; how finely Suno cuts was not tested.',h_cover:'A cover sings the whole song again: through the connector no part can be chosen. The lyrics below go in; without them the cover comes out instrumental.',h_mashup:'Two songs blended into one. It sings only with lyrics. The second song is picked from your list after the button.',h_replace:'Suno redoes the chosen place and keeps the rest of the song’s own audio. One change per place: a line, a time range, a section, an instrument. More than 5 changed places re-sing the whole song as a cover. 10 credits, two takes.',h_text:'Changes the title and lyrics stored in your library. The sound stays the same.',h_reuse:'A new song from this one’s lyrics and styles, like "reuse prompt" in the Suno app.',t_part:'Part',t_more:'More',lyrics:'Lyrics',desc:'Description',script:'Script',styles:'Styles',tone:'Tone',sound:'Sound',part:'Part of the song',snap:'Snap to',s_bar:'bar',s_line:'line',s_free:'free',from:'From',to:'To',point:'Point',fine:'Fine ±2 s',nudge_n:'−1 / +1 — one bar · −.1 / +.1 — a tenth of a second · type m:ss.mmm for milliseconds',len:'length',kept:'kept',dropped:'replaced',ext_len:'Length of the new part',w_none:'No sung lines here.',instr:'Instrumental',undo:'Undo',restore:'Original',refill:'Lines of the chosen part',syl:'Syllables',ask:'Ask SunoForge',bpm:'BPM',key:'Key',k_any:'any',k_major:'major',k_minor:'minor',more:'More options',model:'Model',exclude:'Exclude styles',gender:'Vocal gender',auto:'auto',g_m:'male',g_f:'female',dur:'Duration',voice:'Voice',v_source:'as in the song',v_new:'no voice',v_mine:'one of my voices',bg:'Background music',suno_n:'Suno sliders stay "auto" until moved; Variety 0 keeps your Style as written. Max Mode: ask for it in words (twice the credits).',title:'Song title',ws:'Save to a workspace',app:'In the Suno app only: Personalize, Inspiration, image and video as input, recording audio, saved lyrics and styles.',copy:'Copy',copied:'Copied',copyhint:'Select the text below and copy it',go_card:'Build the card',go_text:'Save to Suno',go_prompt:'Ready prompt',sent:'Written into the chat. Nothing is sent to Suno and nothing is spent until the card and your yes.',ph_desc:'A song about…, mood, genre, who sings',ph_ext:'Lyrics for the new part. Empty: Suno writes them; Instrumental: none.',ph_sound:'What it should sound like: instruments, groove, texture',ph_script:'The text to be read',ph_tone:'Voice, pace, mood, setting',wd:'Weirdness',si:'Style influence',ai:'Audio influence',va:'Variety',vl:['0 Off','1 Normal','2 High','3 Extra','4 Max'],lt:['[Intro]','[Verse]','[Pre-Chorus]','[Chorus]','[Bridge]','[Outro]','[Spoken]','[Instrumental]'],la:[['rhyme','Tighten the rhymes'],['short','Shorten long lines'],['stress','Check the stresses'],['new','Write a new part']],sa:[['short','Shorter, under 400 characters'],['genre','Another genre, same song']],qa:{rhyme:'Lyrics: tighten the rhymes, keep the meaning and the number of lines',short:'Lyrics: shorten the long lines to fit the beat',stress:'Lyrics: check where the stresses fall against the beat','new':'Lyrics: write a new part in the same voice and meter',s_short:'Style: make it shorter, under 400 characters, keep the sound',s_genre:'Style: the same song in another genre — ask me which'},D:[['Darker','Brighter',['dark, brooding','moody, bittersweet','','bright, playful','joyful, euphoric']],['Calmer','More energy',['calm, laid-back','relaxed groove','','bouncy, energetic','high-energy, driving']],['Slower','Faster',[-0.2,-0.1,0,0.1,0.2]],['Live','Electronic',['live band, acoustic drums, real bass','organic instruments with light electronics','','glossy synths, punchy electronic drums','fully electronic, synth-driven']],['Sparser','Denser',['minimal, sparse arrangement','light arrangement','','layered arrangement','big, dense wall of sound']],['Rougher','Cleaner',['lo-fi, gritty, saturated','warm, slightly gritty','','clean, polished mix','crystal-clear hi-fi mix']]],type:'Type in the chat:'};
+var T={play:'Listen',view:'View:',from_two:'from two songs',an_s:'Analysis',an:'Analysis: tempo, key, sections, the words as sung',map:'Song map',create:'Create',credits:'credits',m_simple:'Simple',m_simple_n:'a description',m_new:'Song',m_new_n:'lyrics + styles',m_speech:'Speech',m_speech_n:'voice over music',m_loop:'Sound',m_loop_n:'one-shot or loop',m_extend:'Extend',m_extend_n:'from a point',m_cover:'Cover',m_cover_n:'the whole song',m_mashup:'Mashup',m_mashup_n:'with a 2nd song',m_replace:'Replace a part',m_replace_n:'words, a part, an instrument',m_text:'Lyrics only',m_text_n:'in the library',m_reuse:'New from this',m_reuse_n:'same prompt',h_simple:'Describe the song in a sentence; Suno writes the lyrics and the style itself.',h_new:'Lyrics and styles of your own, like Advanced in the Suno app.',h_speech:'A script read over music. Suno rewrites the Tone in every take: treat it as a wish.',h_loop:'Suno Sounds: two sound effects, one-shots or loops, at your BPM and key; 1 credit a sound (Pro and up).',isloop:'Loop',h_extend:'Continue from one point. The new part replaces everything after it; the take holds only the continuation, and S5 joins it into one song for free. The point is sent in seconds with milliseconds; how finely Suno cuts was not tested.',h_cover:'A cover sings the whole song again: through the connector no part can be chosen. The lyrics below go in; without them the cover comes out instrumental.',h_mashup:'Two songs blended into one. It sings only with lyrics. The second song is picked from your list after the button.',h_replace:'Suno redoes the chosen place and keeps the rest of the song’s own audio. One change per place: a line, a time range, a section, an instrument. More than 5 changed places re-sing the whole song as a cover. 10 credits, two takes.',h_text:'Changes the title and lyrics stored in your library. The sound stays the same.',h_reuse:'A new song from this one’s lyrics and styles, like "reuse prompt" in the Suno app.',t_part:'Part',ch:'chars',t_more:'More',lyrics:'Lyrics',desc:'Description',script:'Script',styles:'Styles',tone:'Tone',sound:'Sound',part:'Part of the song',snap:'Snap to',s_bar:'bar',s_line:'line',s_free:'free',from:'From',to:'To',point:'Point',fine:'Fine ±2 s',nudge_n:'−1 / +1 — one bar · −.1 / +.1 — a tenth of a second · type m:ss.mmm for milliseconds',len:'length',kept:'kept',dropped:'replaced',ext_len:'Length of the new part',w_none:'No sung lines here.',instr:'Instrumental',undo:'Undo',restore:'Original',refill:'Lines of the chosen part',syl:'Syllables',ask:'Ask SunoForge',bpm:'BPM',key:'Key',k_any:'any',k_major:'major',k_minor:'minor',more:'More options',model:'Model',exclude:'Exclude styles',gender:'Vocal gender',auto:'auto',g_m:'male',g_f:'female',dur:'Duration',voice:'Voice',v_source:'as in the song',v_new:'no voice',v_mine:'one of my voices',bg:'Background music',suno_n:'Suno sliders stay "auto" until moved; Variety 0 keeps your Style as written. Max Mode: ask for it in words (twice the credits).',title:'Song title',cm:'A Custom Model…',wp:'from the list…',ws:'Save to a workspace',app:'In the Suno app only: Personalize, Inspiration, image and video as input, recording audio, saved lyrics and styles.',copy:'Copy',copied:'Copied',copyhint:'Select the text below and copy it',go_card:'Build the card',go_text:'Save to Suno',go_prompt:'Ready prompt',sent:'Written into the chat. Nothing is sent to Suno and nothing is spent until the card and your yes.',ph_desc:'A song about…, mood, genre, who sings',ph_ext:'Lyrics for the new part. Empty: Suno writes them; Instrumental: none.',ph_sound:'What it should sound like: instruments, groove, texture',ph_script:'The text to be read',ph_tone:'Voice, pace, mood, setting',wd:'Weirdness',si:'Style influence',ai:'Audio influence',va:'Variety',vl:['0 Off','1 Normal','2 High','3 Extra','4 Max'],lt:['[Intro]','[Verse]','[Pre-Chorus]','[Chorus]','[Bridge]','[Outro]','[Spoken]','[Instrumental]'],la:[['rhyme','Tighten the rhymes'],['short','Shorten long lines'],['stress','Check the stresses'],['new','Write a new part']],sa:[['short','Shorter, under 400 characters'],['genre','Another genre, same song']],qa:{rhyme:'Lyrics: tighten the rhymes, keep the meaning and the number of lines',short:'Lyrics: shorten the long lines to fit the beat',stress:'Lyrics: check where the stresses fall against the beat','new':'Lyrics: write a new part in the same voice and meter',s_short:'Style: make it shorter, under 400 characters, keep the sound',s_genre:'Style: the same song in another genre — ask me which'},D:[['Darker','Brighter',['dark, brooding','moody, bittersweet','','bright, playful','joyful, euphoric']],['Calmer','More energy',['calm, laid-back','relaxed groove','','bouncy, energetic','high-energy, driving']],['Slower','Faster',[-0.2,-0.1,0,0.1,0.2]],['Live','Electronic',['live band, acoustic drums, real bass','organic instruments with light electronics','','glossy synths, punchy electronic drums','fully electronic, synth-driven']],['Sparser','Denser',['minimal, sparse arrangement','light arrangement','','layered arrangement','big, dense wall of sound']],['Rougher','Cleaner',['lo-fi, gritty, saturated','warm, slightly gritty','','clean, polished mix','crystal-clear hi-fi mix']]],type:'Type in the chat:'};
 var S=JSON.parse(document.getElementById('sf-song').textContent);
 function $(q){return document.getElementById(q);}
 function say(t){if(typeof sendPrompt==='function'){sendPrompt(t);return;}var p=$('ed-fb');if(!p){p=document.createElement('p');p.id='ed-fb';p.className='ed-msg';$('ed').appendChild(p);}p.textContent=T.type+' '+t;}
@@ -228,7 +233,7 @@ text:{tabs:['b-lyr','b-more'],lyr:'lyrics',max:5000,code:'S13',go:'go_text'}};
 var ML=SONG?['extend','cover','mashup','replace','text','new']:['simple','new','speech','loop'];
 function has(list,m){return list.indexOf(m)>=0;}
 var F={model:['simple','new','extend','cover','mashup'],ex:['new','speech','extend','cover','mashup'],g:['new','speech'],dur:['simple','new','speech'],voice:['new','speech','cover','extend'],bg:['speech'],sl:['new','extend','cover','mashup'],title:['simple','new','speech','loop','extend','mashup','text'],ws:['simple','new','speech','extend','cover','mashup'],ins:['simple','new','extend'],tags:['new','extend','cover','mashup','replace','text'],ask:['new','extend','cover','mashup','replace','text'],dims:['new','extend','cover','mashup'],tk:['new','loop','extend','cover','mashup']};
-var st={mode:'{{MODE}}',tab:'',a:D,b:D,snap:DB.length?'bar':'free',act:'a',voice:'source',g:'',dur:null,ws:false,model:(S.models&&S.models[0])||'',
+var st={mode:'{{MODE}}',tab:'',a:D,b:D,snap:DB.length?'bar':'free',act:'a',voice:'source',g:'',dur:null,ws:'',model:(S.models&&S.models[0])||'',
 ldirty:false,dims:[2,2,2,2,2,2],suno:{wd:null,si:null,ai:null,va:null},syl:false,key:'',mm:'any'};
 if(!has(ML,st.mode))st.mode=SONG?'extend':'new';
 var lu=[],su=[],txt={};
@@ -239,6 +244,8 @@ show('e-play',SONG);show('e-open',SONG&&/^https:\/\/suno\.com\//.test(S.url||'')
 $('e-an').title=T.an;
 var mh='';ML.forEach(function(m){var k=SONG&&m==='new'?'reuse':m;mh+='<button data-m="'+m+'"><span>'+esc(T['m_'+k])+'</span><span class="ed-tag">'+esc(T['m_'+k+'_n'])+'</span></button>';});$('e-modes').innerHTML=mh;
 var mo='';(S.models||[]).forEach(function(m){mo+='<button class="ed-chip" data-model="'+esc(m)+'">'+esc(m)+'</button>';});$('m-models').innerHTML=mo;
+function chips(box,at,list,p){function add(v,x){var b=document.createElement('button');b.className='ed-chip';b.setAttribute(at,v);b.textContent=x;$(box).appendChild(b);}(list||[]).forEach(function(c){var i=String(c[0]).replace(/[^\w-]/g,'').slice(0,8),n=label(c[1])||i;if(i)add('~'+i+' · '+n,n);});if(p)add('pick',p);}
+chips('m-models','data-model',S.cm,LIVE&&!S.cm&&T.cm);chips('m-wss','data-ws',S.ws,LIVE&&T.wp);
 if(SONG){$('ax-mid').textContent=fmtS(D/2);$('ax-end').textContent=fmtS(D);['r-a','r-b'].forEach(function(k){$(k).max=D;});$('t-title').placeholder=S.title;}
 var pal=['rgba(99,102,241,.22)','rgba(20,184,166,.22)','rgba(245,158,11,.26)','rgba(236,72,153,.2)','rgba(132,204,22,.22)','rgba(14,165,233,.22)'],lab=[];
 var h='';SEC.forEach(function(s){if(lab.indexOf(s[2])<0)lab.push(s[2]);var c=pal[lab.indexOf(s[2])%pal.length];h+='<div class="tl-sec" style="left:'+(s[0]/D*100)+'%;width:'+((s[1]-s[0])/D*100)+'%;background:'+c+'">'+esc(s[2])+'</div>';});
@@ -267,8 +274,8 @@ function wordsHtml(){var o=[];if(st.mode==='extend'){var bef=[],aft=[];LS.forEac
 o.push('<div class="cut"></div>');if(st.a>=D-0.05)o.push('<div class="out"><span></span><span>'+esc(T.w_none)+'</span></div>');aft.slice(0,4).forEach(function(r){o.push('<div class="out"><span>'+fmt(r[0])+'</span><span><s>'+esc(r[2])+'</s></span></div>');});return o.join('');}
 if(st.mode==='replace'){LS.forEach(function(r){if(r[0]<st.b&&(r[1]>st.a+0.05)&&r[0]>=st.a-1.5)o.push('<div><span>'+fmt(r[0])+'</span><span>'+esc(r[2])+'</span></div>');});return o.join('')||'<div class="out"><span></span><span>'+esc(T.w_none)+'</span></div>';}return '';}
 function tabs(){var tl=MODES[st.mode].tabs;if(tl.indexOf(st.tab)<0)st.tab=tl[0];['b-part','b-lyr','b-sty','b-more'].forEach(function(id){var b=document.querySelector('[data-tab="'+id+'"]');b.style.display=tl.indexOf(id)>=0?'':'none';b.classList.toggle('on',id===st.tab);show(id,id===st.tab);});
-$('tb-part').textContent=st.mode==='replace'?fmtS(st.a)+'–'+fmtS(st.b):fmt(st.a);$('tb-lyr').textContent=$('l-txt').value.length;$('tb-sty').textContent=finalStyle().length;
-$('tb-more').textContent=[has(F.model,st.mode)?st.model:'',st.dur!=null&&has(F.dur,st.mode)?st.dur+'s':''].filter(Boolean).join(' · ');}
+$('tb-part').textContent=st.mode==='replace'?fmtS(st.a)+'–'+fmtS(st.b):fmt(st.a);$('tb-lyr').textContent=$('l-txt').value.length+' '+T.ch;$('tb-sty').textContent=finalStyle().length+' '+T.ch;
+$('tb-more').textContent=[has(F.model,st.mode)?st.model.replace(/^~\S+ · /,'').replace(/^pick$/,T.cm):'',st.dur!=null&&has(F.dur,st.mode)?st.dur+'s':''].filter(Boolean).join(' · ');}
 function upd(){var M=MODES[st.mode],m=st.mode;
 document.querySelectorAll('#e-modes button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-m')===m);});
 $('e-hint').textContent=T['h_'+(SONG&&m==='new'?'reuse':m)];
@@ -285,14 +292,14 @@ show('l-refill',st.ldirty&&(m==='extend'||m==='replace'));
 $('l-txt').placeholder=m==='extend'?T.ph_ext:m==='simple'?T.ph_desc:m==='speech'?T.ph_script:'';
 $('s-txt').placeholder=m==='loop'?T.ph_sound:m==='speech'?T.ph_tone:'';
 show('s-tk',has(F.tk,m));show('s-loopl',m==='loop');show('s-dims',has(F.dims,m));show('s-ask',m!=='loop');
-show('m-model',has(F.model,m)&&(S.models||[]).length);show('m-ex',has(F.ex,m));show('m-g',has(F.g,m));show('m-dur',has(F.dur,m));show('m-voice',has(F.voice,m));show('m-bg',has(F.bg,m));
+show('m-model',has(F.model,m)&&$('m-models').firstChild);show('m-ex',has(F.ex,m));show('m-g',has(F.g,m));show('m-dur',has(F.dur,m));show('m-voice',has(F.voice,m));show('m-bg',has(F.bg,m));
 show('m-sl',has(F.sl,m));show('m-sln',has(F.sl,m));show('m-title',has(F.title,m));show('m-ws',has(F.ws,m)&&LIVE);
 $('v-src').textContent=SONG&&m!=='new'?T.v_source:T.v_new;
 document.querySelectorAll('[data-v]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===st.voice);});
 document.querySelectorAll('[data-g]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-g')===st.g);});
 document.querySelectorAll('[data-model]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-model')===st.model);});
 $('d-auto').classList.toggle('on',st.dur==null);$('d-v').textContent=st.dur==null?T.auto:st.dur+' s';
-$('m-wsb').classList.toggle('on',st.ws);
+document.querySelectorAll('[data-ws]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-ws')===st.ws);});
 $('m-app').textContent=T.app;
 $('e-go').disabled=m==='text'&&!S.own;$('e-go').textContent=!LIVE?T.go_prompt:T[M.go||'go_card'];
 lyrUpd();styUpd();tabs();}
@@ -321,10 +328,10 @@ document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('
 $('x-len').addEventListener('input',function(){$('x-v').textContent=this.value+' s';});
 document.querySelectorAll('[data-v]').forEach(function(b){b.addEventListener('click',function(){st.voice=b.getAttribute('data-v');upd();});});
 document.querySelectorAll('[data-g]').forEach(function(b){b.addEventListener('click',function(){st.g=b.getAttribute('data-g');upd();});});
-document.querySelectorAll('[data-model]').forEach(function(b){b.addEventListener('click',function(){st.model=b.getAttribute('data-model');upd();});});
+document.querySelectorAll('[data-model]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-model');st.model=st.model===v?(S.models||[])[0]||'':v;upd();});});
 $('d-auto').addEventListener('click',function(){st.dur=null;upd();});
 $('d-len').addEventListener('input',function(){st.dur=+this.value;$('d-v').textContent=st.dur+' s';$('d-auto').classList.remove('on');tabs();});
-$('m-wsb').addEventListener('click',function(){st.ws=!st.ws;upd();});
+document.querySelectorAll('[data-ws]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-ws');st.ws=st.ws===v?'':v;upd();});});
 $('t-title').addEventListener('input',function(){tabs();});
 document.querySelectorAll('[data-k]').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-k');st.key=st.key===k?'':k;if(st.key&&st.mm==='any')st.mm='minor';styUpd();tabs();});});
 document.querySelectorAll('[data-mm]').forEach(function(b){b.addEventListener('click',function(){st.mm=b.getAttribute('data-mm');if(st.mm==='any')st.key='';styUpd();tabs();});});
@@ -373,7 +380,7 @@ if(m==='extend'){L.push('continue_at: '+st.a.toFixed(3)+' ('+fmt(st.a)+')');L.pu
 if(m==='replace'){L.push('from: '+fmt(st.a)+' ('+st.a.toFixed(3)+' s)');L.push('to: '+fmt(st.b)+' ('+st.b.toFixed(3)+' s)');L.push('length: '+(st.b-st.a).toFixed(3)+' s');var ow=lyrFor('replace').split('\n').map(function(x){return x.trim();}).filter(Boolean);L.push('old_lyrics: '+(ow.join(' / ')||'—'));}
 if(m==='mashup')L.push('second: '+(S.second&&S.second.id?'#'+String(S.second.id).slice(0,8)+' · '+label(S.second.title):'pick'));
 if(S.src)L.push('source: '+String(S.src).replace(/[^\w#·+ \-]/g,' ').replace(/\s+/g,' ').trim().slice(0,80));
-if(has(F.model,m)&&st.model)L.push('model: '+st.model);
+if(has(F.model,m)&&st.model)L.push((/^(~|pick$)/.test(st.model)?'custom_model: ':'model: ')+st.model);
 if(has(F.title,m)&&ti)L.push('title: '+ti);
 if(has(F.ins,m))L.push('instrumental: '+($('l-ins').checked?'yes':'no'));
 if(m==='loop'){var bp=bpmIn();L.push('loop: '+($('s-loop').checked?'yes':'no'));L.push('tempo: '+(bp||'auto'));L.push('key: '+(st.key?st.key+' '+st.mm:'auto'));L.push('description: '+(finalStyle()||'—'));return L.join('\n');}
@@ -384,7 +391,7 @@ if(has(F.bg,m))L.push('backing_music: '+($('m-bgc').checked?'yes':'no'));
 if(M.sty)L.push('style: '+finalStyle());
 if(has(F.ex,m))L.push('negative_style: '+($('s-ex').value.trim()||'—'));
 if(has(F.sl,m))L.push('controls: '+ctl());
-if(has(F.ws,m)&&st.ws)L.push('workspace: pick');
+if(has(F.ws,m)&&st.ws)L.push('workspace: '+st.ws);
 if(M.lyr){L.push((m==='simple'?'description':m==='speech'?'script':m==='replace'?'new_lyrics':'lyrics')+':');L.push(ly||'—');}
 return L.join('\n');}
 function msg(){if(typeof sendPrompt==='function')$('e-msg').textContent=T.sent;}
@@ -396,7 +403,7 @@ document.querySelectorAll('[data-ui]').forEach(function(b){b.addEventListener('c
 $('e-an').addEventListener('click',function(){say('12b #'+id8+' ed · '+label(S.title));});
 $('e-map').addEventListener('click',function(){say('S12 #'+id8+' ed map '+st.mode+' · '+label(S.title));});
 function plain(){var m=st.mode,o=[];if(m==='replace')o.push(fmt(st.a)+' – '+fmt(st.b));if(m==='extend')o.push(fmt(st.a));if(MODES[m].sty){o.push('Style:\n'+finalStyle());var ex=$('s-ex').value.trim();if(ex)o.push('Exclude:\n'+ex);}if(MODES[m].lyr)o.push((m==='simple'?'Description':m==='speech'?'Script':'Lyrics')+':\n'+$('l-txt').value.trim());return o.join('\n\n');}
-$('e-copy').addEventListener('click',function(){var el=this,u=plain();function fb2(){var b=$('e-buf');b.value=u;b.style.height='120px';b.style.opacity='1';b.select();try{document.execCommand('copy');el.lastChild.textContent=T.copied;}catch(e){el.lastChild.textContent=T.copyhint;}}
+$('e-copy').addEventListener('click',function(){var el=this,u=plain();function fb2(){var b=$('e-buf');b.value=u;b.style.display='block';b.style.height='120px';b.style.opacity='1';b.select();try{document.execCommand('copy');el.lastChild.textContent=T.copied;}catch(e){el.lastChild.textContent=T.copyhint;}}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){el.lastChild.textContent=T.copied;},fb2);}else fb2();});
 if(st.mode==='replace')pickPart();
 $('l-txt').value=lyrFor(st.mode);st.tab=MODES[st.mode].tabs[0];upd();

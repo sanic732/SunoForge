@@ -28,3 +28,8 @@ Suno, Google, Gemini, Lyria, Flow Music, ElevenLabs, ElevenMusic, Stability AI,
 Stable Audio, MiniMax, Udio, Spotify, YouTube, Anthropic, Claude, OpenAI,
 ChatGPT and other names belong to their owners. SunoForge is not affiliated
 with, endorsed by or supported by any of them.
+
+Genre, instrument, groove and mix terms marked as coming from Suno's v6.1 Genre Wheel were checked against the public page
+suno.com/labs/genre-wheel on 2026-12-21. The modules 25_WHEEL_ATLAS and 26_WHEEL_WORLD list all 939 genre names of that page with the
+3–4 style tags Suno shows for each, unchanged, as reference data; the grouping into families is SunoForge's. Preview audio,
+colours, coordinates and the visual layout are not reproduced.

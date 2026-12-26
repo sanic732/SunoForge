@@ -2,6 +2,111 @@
 
 ---
 
+## 5.1.0 — 2026-12-26
+
+**Four views in the full Claude plugin.** Where the chat can draw a screen, the first answer is the screen, as before;
+where it cannot, the chat starts in text, and one line under the answer offers the rest. The views are **W** (screens in the chat) · **T** (text) · **B** (questions) · **A** (the SunoForge remote: the page SunoForge). The
+text edition has W as light screens of buttons, T and B, and opens A when you type `a`. A view you saved wins.
+
+**The page SunoForge (beta), view A.** A page of your own with your Suno account on it, beside the chat as a remote. It
+is not built from the plugin: you open a [ready sample](https://claude.ai/artifact/JSLHxxEQCLg5qH9hahstph), press Duplicate and allow your copy to use Suno,
+which costs no model tokens. One page in English, Ukrainian, German, Russian, French and Spanish: songs, playlists, albums, workspaces, voices, Custom
+Models, images, videos, credits and prices, a Create form, an editor of a song on its track, Suno's listener, the genres and the whole menu.
+- It reads Suno through your own connector, the one of your claude.ai account named `Suno`, after you allow it.
+- It makes a song, a cover, an extension, speech or a sound: a card with what is sent and the price first, one send on your
+  second press. It cannot publish, delete or change your library.
+- In both Claude editions, `a` finds your copy and gives you its link; the link also stands under the main screen. Opened from
+  there the page stands beside the chat, and a press on it arrives there as a comment sent to Claude and is answered like a
+  typed code; anything paid keeps its price card and your yes. With no chat beside it the code is copied.
+- In the Claude desktop app your copy can be installed as an app. A copy does not update itself: duplicate the sample again.
+- Checked first-hand on 25 December 2026: Duplicate on a second account, and a press reaching the chat;
+  on 26 December a copy on Free plans of Claude and Suno, in a phone's browser. Creating from the page was not tried.
+
+**The song list and the song card — screens of the full Claude plugin.** A row shows the model, a remaster and a like; a tap
+opens the song's actions and sends nothing; Edit by feel, Extend and Cover are among them. The new card, `song.html`, holds a
+song's style, exclusions, lyrics and actions, in groups as in Suno: Remix, Edit, Publish and download, Manage. The main screen
+has a field to describe the song, opens its sections in place and switches Simple and Extended without a message.
+
+**Sliders that move — a screen of the full Claude plugin.** `2g` opens Weirdness, Style influence and Variety as sliders, with three
+ready postures and one button that takes the values into the next prompt. The same screen comes under a recipe, a preset or a
+Wheel genre you picked, and such a pick now brings one ready blueprint at once.
+
+**A Genre Wheel that spins — a screen of the full Claude plugin.** `9e` opens it: the wheel turns in place and lands on one of
+Suno's 939 genres, and the 26 families are buttons below it.
+
+**Every answer has a way on.** In the screen view an answer without a screen of its own ends with a small screen: the next
+steps and Menu. "← Menu" stands on every other screen too, so there is no need to scroll back to the first message. A switch of the
+mode, Simple or Extended, is answered with one line. With the sliders, the wheel and the one-section screen there are fourteen screens in each
+language.
+
+**A typed section number draws that section only — a screen of the full Claude plugin.** Once the whole menu is in the chat,
+`5` or `menu 5` draws a small screen with that section's entries (about 2,400 characters printed instead of 14,700). The
+whole menu is printed for `menu` and for the first answer, and never twice in a row.
+
+**The screens, looked through picture by picture (checked first-hand, 25 December 2026).** The chosen tab and the main
+button are marked again, every slider shows its track, rows no longer touch each other, folded lyrics end on a whole line,
+and `7l` is drawn so that it cannot be read as `71` (a typed `71` opens it too).
+
+**A tap is confirmed in the app.** On a phone Claude asks you to allow the message; on a computer the tap fills the message box
+and you press Send. The answer comes at the bottom of the chat.
+
+**Corrected in the texts, both editions.**
+- `audio_influence`: only a new song ties it to a voice. In a cover, an extension or a mashup it sets the likeness to the
+  source song.
+- Suno's song menu is described as it was on 24 December 2026, "Open in Studio" and "Open in Editor" included.
+- Spin is listed among the things only the Suno app can do.
+- A bare call, with no words of yours beside it, is answered in the language of your earlier messages, or else in the
+  one the host is set to; English comes last.
+
+**Suno v6.1 and Lyria 4.** SunoForge now writes for `v6.1` and `v6.1-wild` next to `v6`, `v6-wild` and `v6-mini`; `v6`
+stays the default. Google Lyria 4 is covered beside 3.5: songs from 45 seconds to 5 minutes, edits in steps, its API.
+Where a limit is not published — the longest song on v6.1, for one — SunoForge says so and does not guess.
+
+**The whole Genre Wheel — in the full Claude plugin.** All 939 genres of Suno's own Genre Wheel, in 26 families, from regional styles to
+microgenres, each with Suno's own sound words. Name one, spin the wheel, or pick a family and a number, and SunoForge turns it into a
+full prompt (`9e`).
+
+**More of Suno from the chat — `[15] My Suno`.** The codes now run from `S1` to `S22`:
+- **Images, covers, clips and music videos** — Suno's Visuals and Sequences, `S16`–`S19`. The exact price is asked from
+  Suno first, at no cost, and shown on the card.
+- **Albums — `S20`**, to look through. **Custom Models — `S21`**: a song on a model you have trained in Suno.
+- **Current prices — `S22`**, read from Suno.
+- **Your own question to Suno's listener** about a take: `12b`, free.
+- The older codes `15a`–`15y` still work.
+SunoForge knows 63 of the server's tools, as of 21 December 2026. Four more belong to Suno's own player and uploader, and
+it never calls them. As before, nothing is spent without a card and your yes.
+
+**A Suno song for another generator.** Take a finished song of yours and get its prompt for the others: `8b` with the song's
+number for all of them, `7a`, `7b`, `7g`, `7i` or `7l` for one. The lyrics stay word for word.
+
+**Suno Studio, by its chat bar.** `13b` holds requests ready to paste there, for the browser, on the plans that have Studio.
+
+**Small files instead of big ones.** The fourteen reference files became twenty-nine in the full plugin, none over 40 KB, so the
+assistant opens only what your task needs. All commands now live in one of them, `commands.md`.
+
+**Two generators fewer, and no local models.** Stable Audio, MiniMax and models run on your own computer are no longer
+covered; menu entries `7j` and `7k` are gone. SunoForge now keeps to Suno, Google Lyria with Flow Music, and ElevenMusic.
+The entries `[1]`–`[15]` keep their numbers.
+
+**The Laboratory (beta) is removed.** Entry `[16]`, its on-screen piano and its two Python scripts are gone, and the plugin holds no
+scripts to run on your computer. A melody of your own now goes to Suno as a .mid file, `S6` in My Suno, or as a recording, a hummed
+line too, `S7`. The text edition has the same fifteen entries.
+
+**Two editions, both for Claude.** The full plugin — the folder `plugin/`, the marketplace and
+`SunoForge_v5.1.0_Claude_Plugin_Full.zip` — and the shorter text edition below. The Gemini skill, the ChatGPT plugin and the
+prompt archive with RAG markup stay at 5.0.5 for now, on the
+[5.0.5 release page](https://github.com/sanic732/SunoForge/releases/tag/v5.0.5); their 5.1.0 builds come later.
+
+**A shorter edition for Claude's plugin directory** — the folder `catalog/` of the repository: under
+500 KiB of text, in English only, without the ready screens, the song editor, the whole
+Genre Wheel and the "why" file. Where the chat can draw, its menus come as light screens of buttons.
+
+**A tidier menu.** Examples now follow the rules beside them, `[11]` has sub-entries `11a`–`11g`, `9d` has a lullaby and a
+toast, and `[15] My Suno` shows even rows in groups, each with the code to type. The main menu and My Suno no longer repeat
+the same entries.
+
+---
+
 ## 5.0.5 — 2026-11-20
 
 **Lab: humming without a pause.** A recording with no silence anywhere — one long note, a legato line, a clip
