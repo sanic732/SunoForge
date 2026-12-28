@@ -6,7 +6,7 @@ Unbounded: Copyright 2022 The Unbounded Project Authors (https://github.com/goog
 Golos Text: Copyright 2019 The Golos Text Project Authors (https://github.com/googlefonts/golos-text)
 Bitter: Copyright 2011 The Bitter Project Authors (https://github.com/solmatas/BitterPro)
 
-Golos Text and Bitter are subsets: Latin, Cyrillic, punctuation (app-design/tools/make_assets.py).
+Golos Text and Bitter are subsets: Latin, Cyrillic, punctuation.
 
 Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)
 

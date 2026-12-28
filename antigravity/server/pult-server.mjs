@@ -3,8 +3,7 @@
 // src/pult-server.ts
 import crypto from "node:crypto";
 import fs3 from "node:fs";
-import os3 from "node:os";
-import path3 from "node:path";
+import path4 from "node:path";
 import { fileURLToPath } from "node:url";
 
 // src/mcp.ts
@@ -74,6 +73,11 @@ var StdioServer = class {
   stopped = /* @__PURE__ */ new Set();
   // requests the app has taken back: they get no answer
   open = /* @__PURE__ */ new Set();
+  /** Tools this app must not see; asked at every list and every call. */
+  hidden = () => false;
+  /** What the app says of itself in its first message. */
+  greeted = () => {
+  };
   tool(name, tool, run) {
     this.tools.set(name, { ...tool, run });
   }
@@ -83,11 +87,12 @@ var StdioServer = class {
   async answer(method, params) {
     switch (method) {
       case "initialize":
+        this.greeted(params);
         return { protocolVersion: VERSIONS.includes(params?.protocolVersion) ? params.protocolVersion : VERSIONS[0], capabilities: { resources: { listChanged: true }, tools: { listChanged: true } }, serverInfo: this.info };
       case "ping":
         return {};
       case "tools/list":
-        return { tools: [...this.tools].map(([name, t]) => ({ name, title: t.title, description: t.description, inputSchema: { $schema: "http://json-schema.org/draft-07/schema#", ...t.inputSchema }, execution: { taskSupport: "forbidden" }, _meta: t._meta })) };
+        return { tools: [...this.tools].filter(([name]) => !this.hidden(name)).map(([name, t]) => ({ name, title: t.title, description: t.description, inputSchema: { $schema: "http://json-schema.org/draft-07/schema#", ...t.inputSchema }, execution: { taskSupport: "forbidden" }, _meta: t._meta })) };
       case "tools/call":
         return this.call(params);
       case "resources/list":
@@ -108,7 +113,7 @@ var StdioServer = class {
     const failed = (words) => ({ content: [{ type: "text", text: words }], isError: true });
     if (typeof params?.name !== "string") throw new RpcError(-32602, "tools/call needs the name of a tool");
     const t = this.tools.get(params.name);
-    if (!t) return failed(`Tool ${params.name} not found`);
+    if (!t || this.hidden(params.name)) return failed(`Tool ${params.name} not found`);
     const bad = [], args = fit(t.inputSchema, params.arguments ?? {}, "", bad, t.hints);
     if (bad.length) return failed(`Invalid arguments for tool ${params.name}: ${bad.join("; ")}`);
     try {
@@ -316,8 +321,26 @@ var forPage = (store) => ({ os: process.platform, tool: Boolean(findTool()), pri
 
 // src/suno-files.ts
 import fs2 from "node:fs";
+import os3 from "node:os";
+import path3 from "node:path";
+
+// src/data-dir.ts
 import os2 from "node:os";
 import path2 from "node:path";
+var HOST = process.argv.includes("--host=grok") ? "grok" : "antigravity";
+function resolveDataDir() {
+  for (const arg of process.argv.slice(2)) {
+    if (arg.startsWith("--data-dir=")) {
+      const val = arg.slice("--data-dir=".length).trim();
+      if (val && !val.includes("${PLUGIN_DATA}")) return val;
+    }
+  }
+  if (HOST === "grok") return path2.join(os2.homedir(), ".sunoforge", "grok-build");
+  if (process.env.PLUGIN_DATA && !process.env.PLUGIN_DATA.includes("${PLUGIN_DATA}")) return process.env.PLUGIN_DATA;
+  return path2.join(os2.homedir(), ".gemini", "config", "plugin-data", "sunoforge");
+}
+
+// src/suno-files.ts
 var MAX_FILE = 8 * 1024 * 1024;
 var LOG_LAG = 1e4;
 var UUID = /^[0-9a-f]{8}-[0-9a-f-]{27}$/i;
@@ -325,9 +348,14 @@ function keyOf(tool, args = {}) {
   const sort = (v) => Array.isArray(v) ? v.map(sort) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().filter((k) => v[k] !== void 0).map((k) => [k, sort(v[k])])) : v;
   return tool + " " + JSON.stringify(sort(args || {}));
 }
+var KEPT = "answers";
 function brainDirs(dataDir) {
+  if (HOST === "grok") {
+    const kept = path3.join(dataDir, KEPT);
+    return fs2.existsSync(kept) ? [kept] : [];
+  }
   const own = process.env.SUNOFORGE_BRAIN_DIR;
-  const list = own ? [own] : [path2.resolve(dataDir, "..", "..", "brain"), path2.join(os2.homedir(), ".gemini", "antigravity", "brain"), path2.join(os2.homedir(), ".gemini", "antigravity-cli", "brain")];
+  const list = own ? [own] : [path3.resolve(dataDir, "..", "..", "brain"), path3.join(os3.homedir(), ".gemini", "antigravity", "brain"), path3.join(os3.homedir(), ".gemini", "antigravity-cli", "brain")];
   return [...new Set(list)].filter((d) => {
     try {
       return fs2.statSync(d).isDirectory();
@@ -479,21 +507,22 @@ function callsOfLog(text2) {
   return out;
 }
 function recentAnswers(dirs, since) {
+  if (HOST === "grok") return dirs.flatMap((dir) => keptAnswers(dir, since)).sort((a, b) => b.at - a.at);
   const talks = [];
   for (const root of dirs) for (const name of safeList(root)) {
-    const dir = path2.join(root, name, ".system_generated");
+    const dir = path3.join(root, name, ".system_generated");
     try {
-      const at = fs2.statSync(path2.join(dir, "steps")).mtimeMs;
+      const at = fs2.statSync(path3.join(dir, "steps")).mtimeMs;
       if (at >= since - 6e4) talks.push({ dir, at });
     } catch {
     }
   }
   const out = [];
   for (const { dir } of talks.sort((a, b) => b.at - a.at).slice(0, 4)) {
-    const steps = safeList(path2.join(dir, "steps")).map(Number).filter(Number.isFinite).sort((a, b) => b - a).slice(0, 120);
+    const steps = safeList(path3.join(dir, "steps")).map(Number).filter(Number.isFinite).sort((a, b) => b - a).slice(0, 120);
     let log;
     for (const n of steps) {
-      const file = path2.join(dir, "steps", String(n), "output.txt");
+      const file = path3.join(dir, "steps", String(n), "output.txt");
       let st;
       try {
         st = fs2.statSync(file);
@@ -505,7 +534,7 @@ function recentAnswers(dirs, since) {
       if (!data) continue;
       if (log === void 0) {
         try {
-          log = callsOfLog(fs2.readFileSync(path2.join(dir, "logs", "transcript_full.jsonl"), "utf8"));
+          log = callsOfLog(fs2.readFileSync(path3.join(dir, "logs", "transcript_full.jsonl"), "utf8"));
         } catch {
           log = null;
         }
@@ -516,6 +545,21 @@ function recentAnswers(dirs, since) {
     }
   }
   return out.sort((a, b) => b.at - a.at);
+}
+function keptAnswers(dir, since) {
+  const names = safeList(dir).filter((f) => f.endsWith(".json") && Number(f.split("-")[0]) >= since).sort().reverse().slice(0, 200), out = [];
+  for (const name of names) {
+    const file = path3.join(dir, name), at = Number(name.split("-")[0]);
+    let size = 0;
+    try {
+      size = fs2.statSync(file).size;
+    } catch {
+      continue;
+    }
+    const x = readAnswer(file, at, size);
+    if (x?.data && isKnown(x.tool)) out.push({ data: x.data, at, file, step: at, said: { tool: x.tool, args: x.args || {} }, early: false });
+  }
+  return out;
 }
 function safeList(dir) {
   try {
@@ -770,25 +814,13 @@ function collectPassing(store, dirs, since, seen) {
 
 // src/pult-server.ts
 var __filename = fileURLToPath(import.meta.url);
-var __dirname = path3.dirname(__filename);
-function resolveDataDir() {
-  for (const arg of process.argv.slice(2)) {
-    if (arg.startsWith("--data-dir=")) {
-      const val = arg.slice("--data-dir=".length).trim();
-      if (val && !val.includes("${PLUGIN_DATA}")) return val;
-    }
-  }
-  if (process.env.PLUGIN_DATA && !process.env.PLUGIN_DATA.includes("${PLUGIN_DATA}")) {
-    return process.env.PLUGIN_DATA;
-  }
-  return path3.join(os3.homedir(), ".gemini", "config", "plugin-data", "sunoforge");
-}
+var __dirname = path4.dirname(__filename);
 var DATA_DIR = resolveDataDir();
-var NO_PANELS = /[\\/]antigravity-(?:cli|ide|acp)[\\/]/i.test(DATA_DIR + path3.sep);
-var STATE_FILE = path3.join(DATA_DIR, "pult-state.json");
-var STATE_LOCK_FILE = path3.join(DATA_DIR, "pult-state.lock");
-var SNAPSHOT_FILE = path3.join(DATA_DIR, "suno-snapshot.json");
-var REQUESTS_FILE = path3.join(DATA_DIR, "suno-requests.json");
+var noPanels = /[\\/]antigravity-(?:cli|ide|acp)[\\/]/i.test(DATA_DIR + path4.sep);
+var STATE_FILE = path4.join(DATA_DIR, "pult-state.json");
+var STATE_LOCK_FILE = path4.join(DATA_DIR, "pult-state.lock");
+var SNAPSHOT_FILE = path4.join(DATA_DIR, "suno-snapshot.json");
+var REQUESTS_FILE = path4.join(DATA_DIR, "suno-requests.json");
 var PULT_URI = "ui://sunoforge/pult.html";
 var TAKE_CARD_URI = "ui://sunoforge/take-card.html";
 var PRICE_CARD_URI = "ui://sunoforge/price-card.html";
@@ -796,6 +828,7 @@ var SUNO_CSP = {
   resourceDomains: ["https://cdn1.suno.ai", "https://cdn2.suno.ai", "https://*.suno.ai", "https://*.suno.com"],
   frameDomains: ["https://suno.com", "https://*.suno.com"]
 };
+if (HOST === "grok") SUNO_CSP.resourceDomains.push("data:", "blob:");
 var STALE_LOCK_MS = 1e4;
 var LOCK_TIMEOUT_MS = 15e3;
 var LANGS = ["en", "ru", "uk", "de", "es", "fr"];
@@ -1006,7 +1039,7 @@ function readUiHtml(filename, envOverride) {
   if (custom && fs3.existsSync(custom)) {
     return fs3.readFileSync(custom, "utf8");
   }
-  const target = path3.join(__dirname, filename);
+  const target = path4.join(__dirname, filename);
   const cached = uiHtmlCache.get(target);
   if (cached !== void 0) return cached;
   const html = fs3.readFileSync(target, "utf8");
@@ -1111,15 +1144,23 @@ var registerTool = (name, tool, run) => {
   const page = tool._meta?.ui?.resourceUri;
   server.tool(name, page ? { ...tool, _meta: { ...tool._meta, "ui/resourceUri": page } } : tool, run);
 };
+var panelOnly = /* @__PURE__ */ new Set();
 var panelTool = (name, tool, run) => {
-  if (!NO_PANELS) registerTool(name, tool, run);
+  panelOnly.add(name);
+  registerTool(name, tool, run);
+};
+server.hidden = (name) => noPanels && panelOnly.has(name);
+var agentsWindow = false;
+if (HOST === "grok") server.greeted = (hello) => {
+  agentsWindow = hello?.clientInfo?.name === "Cursor";
+  noPanels = agentsWindow || !hello?.capabilities?.extensions?.["io.modelcontextprotocol/ui"];
 };
 var PAGE = "text/html;profile=mcp-app";
 var CARD = { "com.google.antigravity/ui": { scrollable: false } };
 var pages = {
-  [PULT_URI]: { name: "Пульт SunoForge", description: "Interactive SunoForge control panel (My Suno, My Lyria, 939 genres).", mimeType: PAGE, _meta: { ui: { prefersBorder: false, csp: SUNO_CSP } }, read: () => readUiHtml("pult-app.html", "SUNOFORGE_PULT_HTML") },
-  [TAKE_CARD_URI]: { name: "Карточка дубля SunoForge", description: "Compact inline action card for a generated audio take.", mimeType: PAGE, _meta: { ui: { prefersBorder: false, csp: SUNO_CSP }, ...CARD }, read: () => readUiHtml("take-card.html") },
-  [PRICE_CARD_URI]: { name: "Карточка цены SunoForge", description: "Compact inline confirmation card before spending Suno/Lyria credits.", mimeType: PAGE, _meta: { ui: { prefersBorder: false }, ...CARD }, read: () => readUiHtml("price-card.html") }
+  [PULT_URI]: { name: "SunoForge Pult", description: "Interactive SunoForge control panel (My Suno, My Lyria, 939 genres).", mimeType: PAGE, _meta: { ui: { prefersBorder: false, csp: SUNO_CSP } }, read: () => readUiHtml("pult-app.html", "SUNOFORGE_PULT_HTML") },
+  [TAKE_CARD_URI]: { name: "SunoForge take card", description: "Compact inline action card for a generated audio take.", mimeType: PAGE, _meta: { ui: { prefersBorder: false, csp: SUNO_CSP }, ...CARD }, read: () => readUiHtml("take-card.html") },
+  [PRICE_CARD_URI]: { name: "SunoForge price card", description: "Compact inline confirmation card before spending Suno/Lyria credits.", mimeType: PAGE, _meta: { ui: { prefersBorder: false }, ...CARD }, read: () => readUiHtml("price-card.html") }
 };
 for (const [uri, page] of Object.entries(pages)) server.resource(uri, page);
 var SECTIONS = [
@@ -1160,15 +1201,15 @@ panelTool(
 registerTool(
   "open_pult",
   {
-    title: "Пульт SunoForge",
-    description: "Open the SunoForge Pult, the interactive panel beside the chat: menu, 939 genres, song form, editor, mix, My Lyria, My Suno.",
+    title: "SunoForge Pult",
+    description: `Open the SunoForge Pult, the interactive panel ${HOST === "grok" ? "in" : "beside"} the chat: menu, 939 genres, song form, editor, mix, My Lyria, My Suno.`,
     inputSchema: object({ section: oneOf(SECTIONS, "Section to open; menu when absent"), lang: oneOf(LANGS, "Only when the user chose a language in this chat, by their own words or by set lang: the Pult turns to it") }),
     _meta: {
       ui: { resourceUri: PULT_URI },
       "com.google.antigravity/ui": {
         entrypoints: [
-          { type: "aux_pane", title: "Пульт SunoForge", hideFloatingComposer: true },
-          { type: "global", title: "Пульт SunoForge" }
+          { type: "aux_pane", title: "SunoForge Pult", hideFloatingComposer: true },
+          { type: "global", title: "SunoForge Pult" }
         ]
       }
     }
@@ -1176,12 +1217,12 @@ registerTool(
   async (args) => {
     if (args?.lang) await chooseLanguage(args.lang);
     const section = args?.section ?? "menu", store = readStore(), at = Date.parse(store.updatedAt || ""), state = readJsonFile(STATE_FILE, {});
-    if (NO_PANELS) return { content: [{ type: "text", text: "No panel here: this app shows text only. Print the menu, the lists and the links as text; before every spend print the price, the balance and what goes in, and wait for the yes in words." }], structuredContent: { section, panel: false } };
+    if (noPanels) return { content: [{ type: "text", text: "No panel here: this app shows text only. Print the menu, the lists and the links as text; before every spend print the price, the balance and what goes in, and wait for the yes in words." + (agentsWindow ? " If the user asks for the Pult itself: it opens in a chat of the editor window of Grok Build; the Agents Window draws no panels." : "") }], structuredContent: { section, panel: false } };
     const chosen = args?.lang ? LANGUAGE[args.lang] : LANGUAGE[String(state["sf-lang"] || "").replace(/"/g, "")];
     const age = Number.isFinite(at) ? Math.max(0, Math.round((Date.now() - at) / 6e4)) : null, n = countsOf(store);
     return {
       content: [{ type: "text", text: `Pult opened, section ${section}. ` + (age == null ? "It holds no Suno songs yet; the user loads them with a button in the Pult." : `It shows ${n.songs} Suno songs saved ${age} min ago; the user refreshes them in the Pult.`) + ` The language of the Pult: ${chosen ? `${chosen} (chosen by the user)` : "English (nobody has chosen one yet)"}.` }],
-      structuredContent: { section, hasSnapshot: age != null, snapshotUpdatedAt: store.updatedAt ?? null, counts: n }
+      structuredContent: { section, hasSnapshot: age != null, snapshotUpdatedAt: store.updatedAt ?? null, counts: n, ...HOST === "grok" ? { opened: Math.random().toString(36).slice(2, 10) } : {} }
     };
   }
 );
@@ -1255,7 +1296,7 @@ panelTool(
 registerTool(
   "show_take_card",
   {
-    title: "Карточка дубля SunoForge",
+    title: "SunoForge take card",
     description: "Plays a Suno song in the chat: a card with Suno's own player and buttons (like, extend, cover, edit, stems, download). Pass the full id; the title and the rest are filled in from the Pult when it knows the song. Use it for every wish to listen and after every song finished in the chat; not after a request or an order of the Pult, which shows its songs itself.",
     inputSchema: object({
       id: text({ description: "Full id of the Suno song" }),
@@ -1281,7 +1322,7 @@ registerTool(
       content: [
         {
           type: "text",
-          text: formatTakeCardText(a) + (NO_PANELS ? `. No player here: give the link https://suno.com/song/${a.id}` : "")
+          text: formatTakeCardText(a) + (noPanels ? `. No player here: give the link https://suno.com/song/${a.id}` : "")
         }
       ],
       structuredContent: {
@@ -1302,7 +1343,7 @@ registerTool(
 registerTool(
   "show_price_card",
   {
-    title: "Карточка цены SunoForge",
+    title: "SunoForge price card",
     description: `The card the user must press before anything that spends or publishes. kind: spend = song credits, download = download credits, visuals = Visuals credits, publish = a song becomes public, no price. Leave credits out when the price is not known; never guess it. key is the idempotency_key the paid call will carry. The button sends the message "[suno] send <key>", for publish "[suno] publish #<first 8 characters of songId>": that message is the user's yes for exactly this one call. Make the call only after it, once, with that key. A key that was used before returns its takes and makes no call.`,
     inputSchema: object({
       kind: oneOf(PRICE_KINDS, "What is spent; spend when absent"),
@@ -1331,7 +1372,7 @@ registerTool(
       content: [
         {
           type: "text",
-          text: formatPriceCardText({ kind: kind2, action: a.action, title: a.title, credits, remaining, shortBy, lang: a.lang }) + (NO_PANELS ? " No card is drawn here: print this for the user together with what goes in, and wait for their yes in words." : "")
+          text: formatPriceCardText({ kind: kind2, action: a.action, title: a.title, credits, remaining, shortBy, lang: a.lang }) + (noPanels ? " No card is drawn here: print this for the user together with what goes in, and wait for their yes in words." : "")
         }
       ],
       structuredContent: {

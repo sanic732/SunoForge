@@ -63,6 +63,7 @@
         const hello = await this.request("ui/initialize", { appCapabilities: {}, appInfo: this.info, protocolVersion: PROTOCOL });
         this.caps = hello?.hostCapabilities;
         this.ctx = hello?.hostContext;
+        if (this.ctx?.userAgent === "cursor") this.caps = { message: {}, updateModelContext: {}, ...this.caps };
         this.post({ method: "ui/notifications/initialized" });
         if (this.options.autoResize) this.tellSize();
       } catch (e) {

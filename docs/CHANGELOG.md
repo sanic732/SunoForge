@@ -2,6 +2,15 @@
 
 ---
 
+## 5.1.0 for Google Antigravity, a corrected build — 2026-12-28
+
+- **A song can be ordered before your songs were loaded.** Until now the key on the card with the price did nothing if "Load from Suno" had never been pressed; no
+  credits were spent. The key "Look in Songs" on the same card works then too.
+- **An order is followed to its end when the Pult was closed meanwhile.** Opened again, the card waits for the same order and shows both takes; nothing is sent a second time.
+- The titles of the Pult and of the cards are in English, as the plugin starts.
+
+The archive keeps its name, `SunoForge_v5.1.0_Antigravity_Plugin.zip`; replace the folder of the plugin and restart Antigravity.
+
 ## 5.1.0 for Google Antigravity — 2026-12-28
 
 **A plugin for Antigravity, new.** `SunoForge_v5.1.0_Antigravity_Plugin.zip`, also the folder `antigravity/`. The reference of the full Claude
