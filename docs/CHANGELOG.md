@@ -19,8 +19,8 @@ plugin, and in the Antigravity app the **Pult (beta)**, a panel beside the chat,
 In the terminal `agy` there are no panels: menus, lists and prices come as text.
 
 It has a local program of its own: one readable file, `server/pult-server.mjs`, without libraries of other authors. What it reads and keeps is in [PRIVACY.md](../PRIVACY.md#the-plugin-for-google-antigravity).
-A remaster ordered from the Pult was made live, with one payment; the Create form of the Pult, a song ordered in My Lyria, macOS and Linux were not
-tried yet. The editions for Claude are unchanged.
+A remaster ordered from the Pult was made live, with one payment, and so was a song from its Create form; a song ordered in My Lyria, macOS and Linux
+were not tried yet. The editions for Claude are unchanged.
 
 ## 5.1.0 — 2026-12-26
 
@@ -40,7 +40,7 @@ Models, images, videos, credits and prices, a Create form, an editor of a song o
   typed code; anything paid keeps its price card and your yes. With no chat beside it the code is copied.
 - In the Claude desktop app your copy can be installed as an app. A copy does not update itself: duplicate the sample again.
 - Checked first-hand on 25 December 2026: Duplicate on a second account, and a press reaching the chat;
-  on 26 December a copy on Free plans of Claude and Suno, in a phone's browser. Creating from the page was not tried.
+  on 26 December a copy on Free plans of Claude and Suno, in a phone's browser. A song was created from the page too.
 
 **The song list and the song card — screens of the full Claude plugin.** A row shows the model, a remaster and a like; a tap
 opens the song's actions and sends nothing; Edit by feel, Extend and Cover are among them. The new card, `song.html`, holds a

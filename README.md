@@ -196,7 +196,7 @@ View **A**. You do not build it, you copy a ready one, so it costs no model toke
 
 Checked first-hand on 25 December 2026: Duplicate on a second account, the copy showed that account's own Suno; a press
 reached the chat and Suno's player opened there. On 26 December: a copy on Free plans of Claude and Suno, in a phone's
-browser. Not tried: creating from the page. What it reads and keeps: [PRIVACY.md](PRIVACY.md). Steps:
+browser. A song was created from the page too. What it reads and keeps: [PRIVACY.md](PRIVACY.md). Steps:
 [docs/INSTALL.md](docs/INSTALL.md#the-page-sunoforge-beta).
 
 ## Your own melody

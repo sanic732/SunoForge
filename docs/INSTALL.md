@@ -114,7 +114,7 @@ not move to the new one.
 **Checked first-hand on 25 December 2026:** Duplicate on a second account, the copy showed that account's own Suno; a press
 reached the chat and Suno's player opened there. Installing as an app and the shortcut were tried on 24 December 2026 in the
 Claude desktop app on Windows with the earlier page. On 26 December 2026: a copy on Free plans
-of Claude and Suno in a phone's browser. Not tried: creating from the page, macOS, Linux.
+of Claude and Suno in a phone's browser. A song was created from the page too. Not tried: macOS, Linux.
 
 ---
 
@@ -248,7 +248,7 @@ computer and where: [PRIVACY.md](../PRIVACY.md#the-plugin-for-google-antigravity
 
 **Checked first-hand on 27 and 28 December 2026**, on Windows: the menu, loading from Suno and Suno's player in the app, in the
 Pult and in the chat; Suno's listener; a remaster ordered from the Pult: the price card in the chat, one press on it, two takes, ten
-credits; the menu and My Suno in the terminal. Not tried live: the Create form of the Pult, macOS, Linux, a computer without Node.js.
+credits; a song from the Create form of the Pult; the menu and My Suno in the terminal. Not tried live: a song ordered in My Lyria, macOS, Linux, a computer without Node.js.
 
 ---
 
