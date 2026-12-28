@@ -2,6 +2,26 @@
 
 ---
 
+## 5.1.0 for Google Antigravity — 2026-12-28
+
+**A plugin for Antigravity, new.** `SunoForge_v5.1.0_Antigravity_Plugin.zip`, also the folder `antigravity/`. The reference of the full Claude
+plugin, and in the Antigravity app the **Pult (beta)**, a panel beside the chat, instead of the page SunoForge:
+- your songs with their covers, playlists, workspaces, voices, images, balance and prices, loaded through the Suno connector you
+  added to Antigravity and kept on your computer, so that they are there at once the next time;
+- Suno's own player, in the Pult and on a card in the chat: no credits, no second sign-in;
+- a song, a cover, an extension, speech or a sound after a card with the price; the editor, Suno's listener, 939 genres;
+- **My Lyria**, one form for Google Lyria, which is one model in the Gemini app, Flow Music and the Gemini API: copy the prompt
+  for the first two, or make the song from the Pult with Google's tool `gemini-api` and your own key, after a card with Google's
+  price; the song lies in `Music/SunoForge` and plays in the Pult. Under a Suno song, "For another generator" names Lyria once
+  and puts the prompt into this form;
+- six languages. It starts in English; the chat and the Pult follow the last choice together, made in either of them.
+
+In the terminal `agy` there are no panels: menus, lists and prices come as text.
+
+It has a local program of its own: one readable file, `server/pult-server.mjs`, without libraries of other authors. What it reads and keeps is in [PRIVACY.md](../PRIVACY.md#the-plugin-for-google-antigravity).
+A remaster ordered from the Pult was made live, with one payment; the Create form of the Pult, a song ordered in My Lyria, macOS and Linux were not
+tried yet. The editions for Claude are unchanged.
+
 ## 5.1.0 — 2026-12-26
 
 **Four views in the full Claude plugin.** Where the chat can draw a screen, the first answer is the screen, as before;

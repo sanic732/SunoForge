@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "pult": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/server/pult-server.mjs",
+        "--data-dir=${PLUGIN_DATA}"
+      ]
+    }
+  }
+}

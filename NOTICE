@@ -29,9 +29,15 @@ list all 939 genre names of that page with the 3-4 style tags Suno shows for
 each, unchanged, as reference data; the grouping into families is SunoForge's.
 Preview audio, colours, coordinates and the visual layout are not reproduced.
 
+Fonts of other authors
+----------------------
+The plugin for Google Antigravity, the folder antigravity/, holds the fonts
+Unbounded, Golos Text and Bitter under the SIL Open Font License 1.1; its text
+is in antigravity/THIRD_PARTY_LICENSES.txt.
+
 Trademarks
 ----------
 Suno, Google, Gemini, Lyria, Flow Music, ElevenLabs, ElevenMusic, Stability AI,
 Stable Audio, MiniMax, Udio, Spotify, YouTube, Anthropic, Claude, OpenAI,
-ChatGPT and other names belong to their owners. SunoForge is not affiliated
+ChatGPT, Antigravity and other names belong to their owners. SunoForge is not affiliated
 with, endorsed by or supported by any of them.

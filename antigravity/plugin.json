@@ -1,0 +1,18 @@
+{
+  "name": "sunoforge",
+  "displayName": "SunoForge",
+  "version": "5.1.0",
+  "description": "AI music prompt orchestrator and interactive Pult control panel for Suno v6/v6.1 & Speech, Google Lyria 4/3.5 (Flow Music), and ElevenMusic v2.5 — your songs through the official Suno connector, Suno's own player, price cards before every spend, lyrics markup, personas, and prompt repair.",
+  "logo": "assets/icon.png",
+  "author": {
+    "name": "sanic732",
+    "url": "https://github.com/sanic732"
+  },
+  "homepage": "https://github.com/sanic732/SunoForge",
+  "repository": "https://github.com/sanic732/SunoForge",
+  "suggestedPrompts": [
+    "Open SunoForge Pult",
+    "Write a Suno v6.1 prompt for a dark cinematic synthwave track about driving at night",
+    "Fix my Suno prompt: the chorus never lifts and the vocals sound muffled"
+  ]
+}

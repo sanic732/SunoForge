@@ -69,7 +69,7 @@ Some AI apps allow custom connectors only on their own paid plans.
 | Claude Code | `claude mcp add --transport http suno https://api.suno.com/mcp`, then `/mcp` → `suno` → sign in | on Suno's setup page; local to Claude Code, the page SunoForge cannot call it |
 | ChatGPT | **Plugins** → **Add** → **Add custom MCP server**, name "Suno", Server URL `https://api.suno.com/mcp`; create it as a plugin, connect, authorize | on Suno's setup page; tried on 20 November 2026 — as a plugin it works next to SunoForge, as a bare MCP server it did not; plans not confirmed |
 | Gemini | **Gemini** → **Customize** → **Connectors** → **+** → URL → **Create**; mention **@Suno** in the chat | on Suno's setup page; tried on 20 November 2026 — the **+** button was there only with the browser in English and a connection from the US; plans not confirmed |
-| Antigravity | **Plugins** → **Installed** → **MCP Servers** → **Add MCP Server (+)** → **Custom** → `https://api.suno.com/mcp` | not tried by us yet |
+| Antigravity | **Plugins** → **Installed** → **MCP Servers** → **Add MCP Server (+)** → **Custom** → `https://api.suno.com/mcp` → sign in | tried on 27 December 2026, in the app and in the terminal `agy`: the sign-in works, the library loads |
 | Grok CLI | `grok mcp add suno https://api.suno.com/mcp`, then `grok mcp login suno` | not tried by us yet |
 | Grok (grok.com) | **Connectors** → **New Connector** → **Custom**, URL `https://api.suno.com/mcp`, sign in with Suno | plans not confirmed |
 | Cursor and other MCP clients | the same URL, as the client adds remote servers | on Suno's setup page |
@@ -180,8 +180,7 @@ Still unknown:
 - Rate limits in numbers
 - Whether a download through it is an "approved channel" for rights
 - The longest song on v6.1, and whether it works with a Suno Voice or a Custom Model
-- Which plans of ChatGPT, Gemini and Grok allow it; whether Antigravity completes the
-  sign-in
+- Which plans of ChatGPT, Gemini and Grok allow it
 
 SunoForge is built for that: it reads what the session offers and tells you what could
 not be passed.

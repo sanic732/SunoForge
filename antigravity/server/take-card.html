@@ -1,0 +1,550 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:transparent;color:var(--color-text-primary,#f0eeea);font:14px/1.45 var(--font-sans,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);padding:4px 0}
+    .card{background:var(--color-background-secondary,#151b20);border:1px solid var(--color-border-primary,#262f35);border-radius:12px;padding:12px 14px}
+    .head,.top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+    .head-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+    .title{font-size:14.5px;font-weight:650;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .badge{font-size:11.5px;padding:1px 7px;border-radius:6px;background:var(--color-background-tertiary,#1f272d);color:var(--color-text-info,#a9cbff);font-weight:600}
+    .sub,.meta{font-size:12px;color:var(--color-text-secondary,#a5b0b7);display:flex;gap:12px;flex-wrap:wrap;margin-top:2px}
+    .style,.summary{font-size:12.5px;color:var(--color-text-secondary,#a5b0b7);margin-bottom:10px;padding:7px 9px;border-radius:8px;background:var(--color-background-primary,#0b0f12);border:1px solid var(--color-border-primary,#262f35)}
+    .warn-box{font-size:12.5px;color:var(--color-text-danger,#ffa394);background:rgba(255,107,94,.1);border:1px solid rgba(255,107,94,.35);border-radius:8px;padding:7px 9px;margin:8px 0}
+    .player{width:100%;height:132px;display:block;border:0;border-radius:10px;margin-bottom:10px;background:#1b2350}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    .act,.btn{min-height:36px;padding:6px 10px;border-radius:8px;border:1px solid var(--color-border-secondary,#3f4b53);background:var(--color-background-primary,#0b0f12);color:var(--color-text-primary,#f0eeea);font:inherit;font-size:12.5px;font-weight:550;cursor:pointer;text-align:left;transition:background .12s}
+    .act:hover:not(:disabled),.btn:hover:not(:disabled){background:var(--color-background-tertiary,#1f272d)}
+    .act:disabled,.btn:disabled{opacity:.5;cursor:default}
+    .act.full{grid-column:1/-1;text-align:center}
+    .site-btn{padding:4px 9px;border-radius:7px;border:1px solid var(--color-border-secondary,#3f4b53);background:transparent;color:var(--color-text-info,#a9cbff);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+    .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--color-text-secondary,#a5b0b7);margin-bottom:2px}
+    .price{font-size:16px;font-weight:700;color:var(--color-text-info,#a9cbff);white-space:nowrap}
+    .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .btn.pri{background:var(--color-text-primary,#f0eeea);color:var(--color-background-primary,#0b0f12);border-color:transparent;font-weight:650}
+    .status,.st{font-size:12px;color:var(--color-text-success,#86d9a0);margin-top:7px;min-height:16px}
+    .status.err,.st.err{color:var(--color-text-danger,#ffa394)}
+  </style></head><body><div id="app"></div><script>(() => {
+  // src/host-app.ts
+  var PROTOCOL = "2026-01-26";
+  var NO_ANSWER_MS = 6e4;
+  var HostError = class extends Error {
+    constructor(code, message) {
+      super(message);
+      this.code = code;
+    }
+    code;
+  };
+  var HostApp = class {
+    constructor(info, options = {}) {
+      this.info = info;
+      this.options = options;
+    }
+    info;
+    options;
+    onhostcontextchanged = null;
+    ontoolresult = null;
+    caps;
+    ctx;
+    next = 0;
+    waiting = /* @__PURE__ */ new Map();
+    open = false;
+    getHostCapabilities() {
+      return this.caps;
+    }
+    getHostContext() {
+      return this.ctx;
+    }
+    async connect() {
+      if (window.parent === window) throw new HostError("NO_HOST", "No app around this page");
+      if (!this.open) {
+        this.open = true;
+        window.addEventListener("message", this.hear);
+      }
+      try {
+        const hello = await this.request("ui/initialize", { appCapabilities: {}, appInfo: this.info, protocolVersion: PROTOCOL });
+        this.caps = hello?.hostCapabilities;
+        this.ctx = hello?.hostContext;
+        this.post({ method: "ui/notifications/initialized" });
+        if (this.options.autoResize) this.tellSize();
+      } catch (e) {
+        this.open = false;
+        window.removeEventListener("message", this.hear);
+        throw e;
+      }
+    }
+    callServerTool(params) {
+      return this.request("tools/call", params);
+    }
+    sendMessage(params) {
+      return this.request("ui/message", params);
+    }
+    updateModelContext(params) {
+      return this.request("ui/update-model-context", params);
+    }
+    openLink(params) {
+      return this.request("ui/open-link", params);
+    }
+    post(message) {
+      window.parent.postMessage({ jsonrpc: "2.0", ...message }, "*");
+    }
+    request(method, params) {
+      if (!this.open) return Promise.reject(new HostError("NOT_CONNECTED", "Not connected"));
+      const id = this.next++;
+      return new Promise((done, fail) => {
+        const timer = setTimeout(() => {
+          this.waiting.delete(id);
+          this.post({ method: "notifications/cancelled", params: { requestId: id, reason: "Request timed out" } });
+          fail(new HostError("REQUEST_TIMEOUT", "Request timed out"));
+        }, NO_ANSWER_MS);
+        this.waiting.set(id, { done, fail, timer });
+        this.post({ id, method, params });
+      });
+    }
+    hear = (e) => {
+      const m = e.data;
+      if (e.source !== window.parent || !m || typeof m !== "object" || m.jsonrpc !== "2.0") return;
+      if (typeof m.method === "string") {
+        if (m.id !== void 0 && m.id !== null) {
+          this.post(m.method === "ping" || m.method === "ui/resource-teardown" ? { id: m.id, result: {} } : { id: m.id, error: { code: -32601, message: "Method not found" } });
+          return;
+        }
+        if (m.method === "ui/notifications/host-context-changed") {
+          this.ctx = { ...this.ctx, ...m.params };
+          this.onhostcontextchanged?.(m.params || {});
+        } else if (m.method === "ui/notifications/tool-result") this.ontoolresult?.(m.params);
+        return;
+      }
+      const w = this.waiting.get(m.id);
+      if (!w) return;
+      this.waiting.delete(m.id);
+      clearTimeout(w.timer);
+      if (m.error) w.fail(new HostError(typeof m.error.code === "number" ? m.error.code : -32603, String(m.error.message || "The app refused")));
+      else w.done(m.result);
+    };
+    /** A card in the chat is as high as its content: the app is told each time that changes. */
+    tellSize() {
+      let asked = false, width = 0, height = 0;
+      const root = document.documentElement;
+      const look = () => {
+        if (asked) return;
+        asked = true;
+        requestAnimationFrame(() => {
+          asked = false;
+          const before = root.style.height;
+          root.style.height = "max-content";
+          const h = Math.ceil(root.getBoundingClientRect().height);
+          root.style.height = before;
+          const w = Math.ceil(window.innerWidth);
+          if (w !== width || h !== height) {
+            width = w;
+            height = h;
+            this.post({ method: "ui/notifications/size-changed", params: { width, height } });
+          }
+        });
+      };
+      look();
+      const watch = new ResizeObserver(look);
+      watch.observe(root);
+      watch.observe(document.body);
+    }
+  };
+  function applyDocumentTheme(theme) {
+    const root = document.documentElement;
+    root.setAttribute("data-theme", theme);
+    root.style.colorScheme = theme;
+  }
+  function applyHostStyleVariables(variables) {
+    for (const [name, value] of Object.entries(variables)) if (value !== void 0) document.documentElement.style.setProperty(name, value);
+  }
+
+  // src/take-card.ts
+  var LABELS = {
+    en: {
+      like: "Like",
+      playlist: "Add to playlist",
+      analyze: "Analyze: tempo, key, lyrics",
+      extend: "Extend",
+      cover: "Cover",
+      edit: "Edit",
+      download: "Download",
+      stems: "Stems",
+      midi: "MIDI",
+      publish: "Publish",
+      reverse: "Take apart → new prompt",
+      openSite: "Open on suno.com",
+      sent: "Sent to chat",
+      sending: "Sending…",
+      silent: "The app did not answer. Look in the chat before you press again.",
+      sendFailed: "Could not send to chat — please write your request in chat.",
+      untitled: "Untitled"
+    },
+    ru: {
+      like: "Нравится",
+      playlist: "В плейлист",
+      analyze: "Анализ: темп, тональность, слова",
+      extend: "Продлить",
+      cover: "Кавер",
+      edit: "Редактировать",
+      download: "Скачать",
+      stems: "Стемы",
+      midi: "MIDI",
+      publish: "Опубликовать",
+      reverse: "Разобрать → новый промпт",
+      openSite: "Открыть на suno.com",
+      sent: "Отправлено в чат",
+      sending: "Отправляю…",
+      silent: "Приложение не ответило. Посмотри в чате, прежде чем нажимать ещё раз.",
+      sendFailed: "Не удалось отправить в чат — напиши запрос в чате.",
+      untitled: "Без названия"
+    },
+    uk: {
+      like: "Подобається",
+      playlist: "У плейлист",
+      analyze: "Аналіз: темп, тональність, слова",
+      extend: "Продовжити",
+      cover: "Кавер",
+      edit: "Редагувати",
+      download: "Завантажити",
+      stems: "Стеми",
+      midi: "MIDI",
+      publish: "Опублікувати",
+      reverse: "Розібрати → новий промпт",
+      openSite: "Відкрити на suno.com",
+      sent: "Надіслано в чат",
+      sending: "Надсилаю…",
+      silent: "Застосунок не відповів. Подивись у чаті, перш ніж натискати ще раз.",
+      sendFailed: "Не вдалося надіслати в чат — напиши запит у чаті.",
+      untitled: "Без назви"
+    },
+    de: {
+      like: "Gefällt mir",
+      playlist: "Zur Playlist",
+      analyze: "Analyse: Tempo, Tonart, Text",
+      extend: "Verlängern",
+      cover: "Cover",
+      edit: "Bearbeiten",
+      download: "Herunterladen",
+      stems: "Stems",
+      midi: "MIDI",
+      publish: "Veröffentlichen",
+      reverse: "Zerlegen → neuer Prompt",
+      openSite: "Auf suno.com öffnen",
+      sent: "An Chat gesendet",
+      sending: "Wird gesendet…",
+      silent: "Die App hat nicht geantwortet. Sieh im Chat nach, bevor du noch einmal drückst.",
+      sendFailed: "Konnte nicht an den Chat gesendet werden — bitte im Chat schreiben.",
+      untitled: "Ohne Titel"
+    },
+    es: {
+      like: "Me gusta",
+      playlist: "A la playlist",
+      analyze: "Analizar: tempo, tono, letra",
+      extend: "Extender",
+      cover: "Cover",
+      edit: "Editar",
+      download: "Descargar",
+      stems: "Stems",
+      midi: "MIDI",
+      publish: "Publicar",
+      reverse: "Desarmar → nuevo prompt",
+      openSite: "Abrir en suno.com",
+      sent: "Enviado al chat",
+      sending: "Enviando…",
+      silent: "La aplicación no respondió. Mira en el chat antes de pulsar otra vez.",
+      sendFailed: "No se pudo enviar al chat — escribe tu solicitud en el chat.",
+      untitled: "Sin título"
+    },
+    fr: {
+      like: "J'aime",
+      playlist: "Ajouter à la playlist",
+      analyze: "Analyser : tempo, tonalité, paroles",
+      extend: "Prolonger",
+      cover: "Cover",
+      edit: "Éditer",
+      download: "Télécharger",
+      stems: "Stems",
+      midi: "MIDI",
+      publish: "Publier",
+      reverse: "Analyser → nouveau prompt",
+      openSite: "Ouvrir sur suno.com",
+      sent: "Envoyé dans le chat",
+      sending: "Envoi…",
+      silent: "L’application n’a pas répondu. Regarde dans le chat avant d’appuyer à nouveau.",
+      sendFailed: "Impossible d'envoyer dans le chat — écrivez la demande dans le chat.",
+      untitled: "Sans titre"
+    }
+  };
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  }
+  function normalizeLang(raw) {
+    if (typeof raw !== "string") return null;
+    const code = raw.trim().toLowerCase().split(/[-_]/)[0];
+    return code && LABELS[code] ? code : null;
+  }
+  function resolveLang(dataLang, hostLocale) {
+    return normalizeLang(dataLang) || normalizeLang(hostLocale) || "en";
+  }
+  function titleForChat(title) {
+    let s = String(title ?? "").replace(/\p{Cf}/gu, "").replace(/\p{Cc}/gu, " ").replace(/[[\]#«»"“”„<>`]/g, " ").replace(/\s+/g, " ").trim();
+    for (let was = ""; was !== s; ) {
+      was = s;
+      s = s.replace(/sunoforge[\s\p{P}\p{S}]*pult/giu, " ").replace(/\s+/g, " ").trim();
+    }
+    return s.slice(0, 60).replace(/[\uD800-\uDBFF]$/, "").trim();
+  }
+  function buildNaturalPrompts(lang, title, shortId, id) {
+    const ref = `"${title}" (#${shortId}, id: ${id})`;
+    switch (lang) {
+      case "ru":
+        return {
+          like: `Поставь лайк треку Suno ${ref}.`,
+          playlist: `Добавь трек Suno ${ref} в плейлист.`,
+          analyze: `Проанализируй трек Suno ${ref}: темп, тональность, структуру и тайминг слов.`,
+          extend: `Продли трек Suno ${ref}.`,
+          cover: `Сделай кавер на трек Suno ${ref}.`,
+          edit: `Отредактируй трек Suno ${ref}.`,
+          download: `Скачай трек Suno ${ref}.`,
+          stems: `Раздели трек Suno ${ref} на стемы.`,
+          midi: `Сделай MIDI из трека Suno ${ref}.`,
+          publish: `Опубликуй трек Suno ${ref}.`,
+          reverse: `Разбери звук трека Suno ${ref} и собери по нему новый промпт.`
+        };
+      case "uk":
+        return {
+          like: `Постав лайк треку Suno ${ref}.`,
+          playlist: `Додай трек Suno ${ref} у плейлист.`,
+          analyze: `Проаналізуй трек Suno ${ref}: темп, тональність, структуру та таймінг слів.`,
+          extend: `Продовж трек Suno ${ref}.`,
+          cover: `Зроби кавер на трек Suno ${ref}.`,
+          edit: `Відредагуй трек Suno ${ref}.`,
+          download: `Завантаж трек Suno ${ref}.`,
+          stems: `Розділи трек Suno ${ref} на стеми.`,
+          midi: `Отримай MIDI для треку Suno ${ref}.`,
+          publish: `Опублікуй трек Suno ${ref}.`,
+          reverse: `Розбери звук треку Suno ${ref} і склади за ним новий промпт.`
+        };
+      case "de":
+        return {
+          like: `Gib dem Suno-Track ${ref} ein Like.`,
+          playlist: `Füge den Suno-Track ${ref} zu einer Playlist hinzu.`,
+          analyze: `Analysiere den Suno-Track ${ref}: Tempo, Tonart, Struktur und Text.`,
+          extend: `Verlängere den Suno-Track ${ref}.`,
+          cover: `Erstelle ein Cover vom Suno-Track ${ref}.`,
+          edit: `Bearbeite den Suno-Track ${ref}.`,
+          download: `Lade den Suno-Track ${ref} herunter.`,
+          stems: `Teile den Suno-Track ${ref} in Stems auf.`,
+          midi: `Erstelle MIDI für den Suno-Track ${ref}.`,
+          publish: `Veröffentliche den Suno-Track ${ref}.`,
+          reverse: `Analysiere den Sound von Suno-Track ${ref} und erstelle einen neuen Prompt.`
+        };
+      case "es":
+        return {
+          like: `Dale me gusta a la pista de Suno ${ref}.`,
+          playlist: `Añade la pista de Suno ${ref} a una playlist.`,
+          analyze: `Analiza la pista de Suno ${ref}: tempo, tonalidad, estructura y letra.`,
+          extend: `Extiende la pista de Suno ${ref}.`,
+          cover: `Haz un cover de la pista de Suno ${ref}.`,
+          edit: `Edita la pista de Suno ${ref}.`,
+          download: `Descarga la pista de Suno ${ref}.`,
+          stems: `Separa la pista de Suno ${ref} en stems.`,
+          midi: `Obtén el MIDI de la pista de Suno ${ref}.`,
+          publish: `Publica la pista de Suno ${ref}.`,
+          reverse: `Analiza el sonido de la pista de Suno ${ref} y crea un nuevo prompt.`
+        };
+      case "fr":
+        return {
+          like: `Aime le morceau Suno ${ref}.`,
+          playlist: `Ajoute le morceau Suno ${ref} à une playlist.`,
+          analyze: `Analyse le morceau Suno ${ref} : tempo, tonalité, structure et paroles.`,
+          extend: `Prolonge le morceau Suno ${ref}.`,
+          cover: `Fais un cover du morceau Suno ${ref}.`,
+          edit: `Édite le morceau Suno ${ref}.`,
+          download: `Télécharge le morceau Suno ${ref}.`,
+          stems: `Sépare le morceau Suno ${ref} en stems.`,
+          midi: `Génère le MIDI du morceau Suno ${ref}.`,
+          publish: `Publie le morceau Suno ${ref}.`,
+          reverse: `Décortique le son du morceau Suno ${ref} pour créer un nouveau prompt.`
+        };
+      default:
+        return {
+          like: `Like Suno track ${ref}.`,
+          playlist: `Add Suno track ${ref} to a playlist.`,
+          analyze: `Analyze Suno track ${ref}: tempo, key, structure, and lyrics.`,
+          extend: `Extend Suno track ${ref}.`,
+          cover: `Make a cover of Suno track ${ref}.`,
+          edit: `Edit Suno track ${ref}.`,
+          download: `Download Suno track ${ref}.`,
+          stems: `Split Suno track ${ref} into stems.`,
+          midi: `Get MIDI for Suno track ${ref}.`,
+          publish: `Publish Suno track ${ref}.`,
+          reverse: `Reverse-engineer Suno track ${ref} into a new prompt.`
+        };
+    }
+  }
+  var SILENCE_MS = 1e4;
+  function initTakeCard(customApp) {
+    const app = customApp || new HostApp({ name: "SunoForge Take Card", version: "5.1.0" }, { autoResize: true });
+    let connected = false;
+    app.onhostcontextchanged = (ctx) => {
+      if (ctx?.theme) {
+        try {
+          applyDocumentTheme(ctx.theme);
+        } catch {
+        }
+      }
+      if (ctx?.styles?.variables) {
+        try {
+          applyHostStyleVariables(ctx.styles.variables);
+        } catch {
+        }
+      }
+    };
+    const connectPromise = Promise.resolve().then(() => app.connect()).then(
+      () => {
+        connected = true;
+        const ctx = app.getHostContext?.();
+        if (ctx?.theme) {
+          try {
+            applyDocumentTheme(ctx.theme);
+          } catch {
+          }
+        }
+        if (ctx?.styles?.variables) {
+          try {
+            applyHostStyleVariables(ctx.styles.variables);
+          } catch {
+          }
+        }
+      },
+      () => {
+        connected = false;
+      }
+    );
+    function render(data) {
+      const root = document.getElementById("app");
+      const hostLocale = app.getHostContext?.()?.locale;
+      const lang = resolveLang(data?.lang, hostLocale);
+      document.documentElement.lang = lang;
+      const t = LABELS[lang] || LABELS.en;
+      const shortId = data.shortId || String(data.id || "").slice(0, 8);
+      const id = data.id || shortId;
+      const title = data.title || t.untitled;
+      const prompts = buildNaturalPrompts(lang, titleForChat(title) || t.untitled, shortId, id);
+      const actions = [
+        [t.like, prompts.like],
+        [t.playlist, prompts.playlist],
+        [t.analyze, prompts.analyze],
+        [t.extend, prompts.extend],
+        [t.cover, prompts.cover],
+        [t.edit, prompts.edit],
+        [t.download, prompts.download],
+        [t.stems, prompts.stems],
+        [t.midi, prompts.midi],
+        [t.publish, prompts.publish],
+        [t.reverse, prompts.reverse, true]
+      ];
+      root.innerHTML = "";
+      const card = document.createElement("div");
+      card.className = "card";
+      const head = document.createElement("div");
+      head.className = "head";
+      const leftWrap = document.createElement("div");
+      leftWrap.className = "head-left";
+      const left = document.createElement("div");
+      left.className = "meta";
+      left.innerHTML = `<div class="title">${data.takeLabel ? `<span class="badge">${esc(data.takeLabel)}</span>` : ""}<strong>${esc(title)}</strong></div>
+      <div class="sub">${[data.duration, data.model, shortId ? "#" + shortId : ""].filter(Boolean).map(esc).join(" · ")}</div>`;
+      leftWrap.appendChild(left);
+      head.appendChild(leftWrap);
+      if (data.songUrl) {
+        const link = document.createElement("button");
+        link.type = "button";
+        link.className = "site-btn";
+        link.textContent = t.openSite;
+        link.onclick = async () => {
+          await connectPromise;
+          if (connected) {
+            app.openLink({ url: data.songUrl }).catch(() => {
+            });
+          } else if (typeof window !== "undefined" && window.open) {
+            window.open(data.songUrl, "_blank", "noopener");
+          }
+        };
+        head.appendChild(link);
+      }
+      card.appendChild(head);
+      if (data.style) {
+        const st = document.createElement("div");
+        st.className = "style";
+        st.textContent = data.style;
+        card.appendChild(st);
+      }
+      const status = document.createElement("div");
+      status.className = "status";
+      const player = data.playerUrl || (/^[0-9a-f-]{36}$/i.test(id) ? "https://suno.com/embed/" + id : "");
+      if (/^https:\/\/suno\.com\/embed\/[0-9a-f-]{36}$/i.test(player)) {
+        const frame = document.createElement("iframe");
+        frame.className = "player";
+        frame.title = "Suno: " + title;
+        frame.setAttribute("allow", "autoplay; encrypted-media");
+        frame.src = player;
+        card.appendChild(frame);
+      }
+      const grid = document.createElement("div");
+      grid.className = "grid";
+      actions.forEach(([label, msg, full]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = full ? "act full" : "act";
+        b.textContent = label;
+        b.onclick = async () => {
+          const say = (text, tone = "") => {
+            status.className = `status ${tone}`.trim();
+            status.textContent = text;
+          };
+          b.disabled = true;
+          say(t.sending);
+          const silent = () => {
+            say(t.silent, "err");
+            b.disabled = false;
+          };
+          let slow;
+          try {
+            await connectPromise;
+            if (!connected || !app.getHostCapabilities?.()?.message) {
+              throw Object.assign(new Error("Messaging unavailable"), { code: -32601 });
+            }
+            slow = setTimeout(silent, SILENCE_MS);
+            const res = await app.sendMessage({
+              role: "user",
+              content: [{ type: "text", text: msg }]
+            });
+            if (res?.isError) {
+              throw Object.assign(new Error("Host rejected message"), { code: -32600 });
+            }
+            say(`${t.sent}: ${label}`, "ok");
+          } catch (err) {
+            if ([-32600, -32601, -32602].includes(Number(err?.code))) say(t.sendFailed, "err");
+            else silent();
+          } finally {
+            clearTimeout(slow);
+            b.disabled = false;
+          }
+        };
+        grid.appendChild(b);
+      });
+      card.appendChild(grid);
+      card.appendChild(status);
+      root.appendChild(card);
+    }
+    app.ontoolresult = (res) => {
+      if (res?.structuredContent) render(res.structuredContent);
+    };
+    return { app, connectPromise, render };
+  }
+  if (typeof window !== "undefined" && !window.__AGY_NO_AUTO_INIT__) {
+    const card = initTakeCard();
+    window.__SF_TAKE_CARD__ = card;
+  }
+})();
+</script></body></html>

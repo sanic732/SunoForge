@@ -2,7 +2,8 @@
 
 > **Packages.** Version 5.1.0 is out for Claude: the full plugin on the
 > [5.1.0 release page](https://github.com/sanic732/SunoForge/releases/tag/v5.1.0)
-> (`SunoForge_v5.1.0_Claude_Plugin_Full.zip`) and its shorter text edition in the folder `catalog/` of this repository. The Gemini skill
+> (`SunoForge_v5.1.0_Claude_Plugin_Full.zip`) and its shorter text edition in the folder `catalog/` of this repository; and for
+> Google Antigravity (`SunoForge_v5.1.0_Antigravity_Plugin.zip`, the same release page). The Gemini skill
 > (`SunoForge_v5.0.5_Skill_for_Gemini.zip`), the ChatGPT plugin (`SunoForge_v5.0.5_Plugin_for_ChatGPT.zip`) and the prompt archive
 > with RAG markup (`SunoForge_v5.0.5_Prompt_RAG.zip`: Markdown files for a notebook, a Project or any chat that takes attachments)
 > are at 5.0.5 for now, on the [5.0.5 release page](https://github.com/sanic732/SunoForge/releases/tag/v5.0.5), and
@@ -26,6 +27,7 @@ Files named `v5.1.0` are on the [5.1.0 release page](https://github.com/sanic732
 | Claude Code | the marketplace `sanic732/SunoForge` | plugin |
 | Claude Code, optional: your own music MCP server | added like any MCP server; the plugin starts none | `claude mcp add` |
 | Claude, optional Suno link | nothing extra: Suno's MCP server is added like any other — [SUNO_MCP.md](SUNO_MCP.md) | connector · `claude mcp add` (Claude Code only; the page SunoForge needs the connector) |
+| Google Antigravity, app and terminal | `SunoForge_v5.1.0_Antigravity_Plugin.zip` | plugin copied from the archive |
 | Gemini | `SunoForge_v5.0.5_Skill_for_Gemini.zip` · `SunoForge_v5.0.5_Prompt_RAG.zip` | skill · files in a chat or a notebook |
 | ChatGPT | `SunoForge_v5.0.5_Plugin_for_ChatGPT.zip` · `SunoForge_v5.0.5_Prompt_RAG.zip` | plugin from an archive · Project or custom GPT |
 | grok.com | `SunoForge_v5.0.5_Prompt_RAG.zip` | Project |
@@ -34,7 +36,7 @@ Files named `v5.1.0` are on the [5.1.0 release page](https://github.com/sanic732
 
 The ready screens and the song editor are only in the full Claude plugin; the text edition draws its
 menus as light screens of buttons where the chat can show them. The page SunoForge is not in any archive: you copy it from
-a ready sample ([below](#the-page-sunoforge-beta)). Plugins for Grok and Antigravity are not out yet.
+a ready sample ([below](#the-page-sunoforge-beta)). A plugin for Grok is not out yet.
 Take one way per host: two copies of the `sunoforge` skill in one place compete.
 
 **Check, on any host.** Type `SunoForge`: the menu shows entries
@@ -201,11 +203,52 @@ on 20 November 2026; the skill shows there as `$sunoforge`.
 
 ---
 
-## Antigravity
+## Google Antigravity
 
-Its plugin is not out yet. Until it is, Antigravity runs SunoForge from the Markdown files: take
-`SunoForge_v5.0.5_Prompt_RAG.zip` from the [5.0.5 release page](https://github.com/sanic732/SunoForge/releases/tag/v5.0.5) and use its
-`.md` files as files in the project, `_preloader.md` first. Suno's MCP server is added by hand: [SUNO_MCP.md](SUNO_MCP.md).
+`SunoForge_v5.1.0_Antigravity_Plugin.zip` from the [5.1.0 release page](https://github.com/sanic732/SunoForge/releases/tag/v5.1.0), or the folder `antigravity/` of this repository: the
+same files.
+
+1. **Install.** Unpack the archive and copy its folder `sunoforge` into the plugins folder:
+   - Windows: `%USERPROFILE%\.gemini\config\plugins\sunoforge\`
+   - macOS, Linux: `~/.gemini/config/plugins/sunoforge/`
+
+   or run `agy plugin install ./sunoforge` in the folder where you unpacked it. Then restart Antigravity. From the repository, copy
+   the folder `antigravity/` and name the copy `sunoforge`.
+2. **Suno, optional.** **Plugins** → **Installed** → **MCP Servers** → **Add MCP Server (+)** → **Custom** → `https://api.suno.com/mcp`
+   → sign in to Suno. The Pult uses this connector; it has no sign-in of its own.
+3. **The Pult.** Type `SunoForge`: the menu comes in the chat and the panel opens beside it; it also stands under the **+** of the
+   side pane. **Load from Suno** sends one message to the chat, and your songs, playlists, workspaces, voices and balance appear in
+   the panel and stay there. Antigravity may ask once to allow the plugin's tools.
+
+**What a press does.** ▶ opens Suno's own player in the panel, the second press on its key starts the sound; this needs neither
+the chat nor credits. A new song, a cover, an extension, speech or a sound first shows a card with the price; the press on the
+card is your yes, and the chat places the order once.
+
+**My Lyria.** One form for Google Lyria, the same model in the Gemini app, Flow Music and the Gemini API. **Copy the prompt** needs
+nothing: paste it into Gemini or Flow Music, where a Google plan works as it is. **Create in Lyria** needs two things, and the Pult
+shows the lines to run: Google's tool [`gemini-api`](https://github.com/google-gemini/gemini-api-cli) and a Gemini API key with
+billing switched on, typed only in your own terminal (`gemini-api auth login`). A card names Google's price first; after your
+press the chat runs Google's tool once, Antigravity may ask to allow the command, and the song lies in `Music/SunoForge` and plays
+in the Pult. A Google AI Pro or Ultra plan gives monthly credits for the Gemini API:
+[claim them in Google AI Studio](https://ai.google.dev/gemini-api/docs/google-ai-plans).
+
+**Language.** It starts in English. Write in your language, say `set lang …`, or pick one of six in the Pult: the chat and the Pult
+follow the last choice together.
+
+**The terminal, `agy`.** It draws no panels and no cards. The menu, the lists and the prices come as text, and the yes before a spend
+is a word of yours. It needs Node.js 20 or later on the computer; the app falls back to its own when there is none.
+
+**Check.** `SunoForge` → the menu `[1]`–`[15]`; `agy plugin list` shows `sunoforge`.
+
+**Update.** Replace the folder with the new one and restart; the plugin does not update itself. Your songs and drafts lie in the
+plugin's data folder and stay.
+
+**Remove.** **Plugins** → **Installed** → **⋮** → uninstall, or `agy plugin uninstall sunoforge`. What the plugin kept on your
+computer and where: [PRIVACY.md](../PRIVACY.md#the-plugin-for-google-antigravity).
+
+**Checked first-hand on 27 and 28 December 2026**, on Windows: the menu, loading from Suno and Suno's player in the app, in the
+Pult and in the chat; Suno's listener; a remaster ordered from the Pult: the price card in the chat, one press on it, two takes, ten
+credits; the menu and My Suno in the terminal. Not tried live: the Create form of the Pult, macOS, Linux, a computer without Node.js.
 
 ---
 

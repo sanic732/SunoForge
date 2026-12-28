@@ -26,7 +26,8 @@ too, through Suno's uploader (audio, MP4, MOV, WebM, up to 100 MB), and Suno lis
 
 Thirty-one small files in the full plugin, one principle: **never present a guess as a fact**.
 
-Version 5.1.0 is out for **Claude**, in two editions: the full plugin and a shorter text edition. The editions for **Gemini**
+Version 5.1.0 is out for **Claude**, in two editions, the full plugin and a shorter text edition, and for **Google
+Antigravity**. The editions for **Gemini**
 and **ChatGPT** and the prompt archive for **NotebookLM** and other chats are at
 [5.0.5](https://github.com/sanic732/SunoForge/releases/tag/v5.0.5) for now and differ from what this page describes; their
 5.1.0 builds come later.
@@ -109,13 +110,14 @@ Udio is not a target: downloads stayed disabled after its settlement.
 |---|---|---|
 | Claude — chat on the web, Claude Desktop, Cowork | the marketplace `sanic732/SunoForge`, or `SunoForge_v5.1.0_Claude_Plugin_Full.zip` | plugin (any plan; in Cowork a paid one) |
 | Claude Code | the marketplace `sanic732/SunoForge` | plugin |
+| Google Antigravity | `SunoForge_v5.1.0_Antigravity_Plugin.zip` | plugin, copied from the archive; the Pult, a panel beside the chat, in the app; text in the terminal `agy` |
 | Gemini | `SunoForge_v5.0.5_Skill_for_Gemini.zip` | skill, uploaded from the archive; call it with `@Suno @sunoforge` |
 | ChatGPT | `SunoForge_v5.0.5_Plugin_for_ChatGPT.zip` | plugin from an archive; Suno as a plugin of its own; call it with `@SunoForge` |
 | Gemini notebooks, NotebookLM, grok.com, any chat that takes files | `SunoForge_v5.0.5_Prompt_RAG.zip` | Prompt with RAG markup (file edition): Markdown files as a notebook's sources, in a Project or attached |
 
 The files named `v5.1.0` are on the [5.1.0 release page](https://github.com/sanic732/SunoForge/releases/tag/v5.1.0), those named
-`v5.0.5` on the [5.0.5 release page](https://github.com/sanic732/SunoForge/releases/tag/v5.0.5). Plugins for Grok and Antigravity
-are not out yet.
+`v5.0.5` on the [5.0.5 release page](https://github.com/sanic732/SunoForge/releases/tag/v5.0.5). A plugin for Grok
+is not out yet.
 
 ---
 
@@ -239,6 +241,21 @@ Update: `claude plugin update sunoforge@sunoforge`.
 
 Check: in a new chat, type `SunoForge`.
 
+### Google Antigravity
+
+1. Unpack `SunoForge_v5.1.0_Antigravity_Plugin.zip` from the 5.1.0 release page and copy the folder `sunoforge` into
+   `%USERPROFILE%\.gemini\config\plugins\` (macOS, Linux: `~/.gemini/config/plugins/`). Or, from the folder where you unpacked it:
+   `agy plugin install ./sunoforge`. Restart Antigravity.
+2. Suno, optional: **Plugins → Installed → MCP Servers → Add MCP Server (+) → Custom** → `https://api.suno.com/mcp` → sign in to
+   Suno. The Pult uses this connector and has no sign-in of its own.
+
+Check: `SunoForge` in a new chat opens the menu and, in the app, the **Pult** beside it: your songs with their covers, Suno's own
+player, the song form with a price card before every spend, the editor, 939 genres. **My Lyria** is one form for Google Lyria: copy
+the prompt for Gemini or Flow Music, or make the song from the Pult with Google's tool `gemini-api` and your own Gemini API key,
+after a card with Google's price. It starts in English; the chat and the Pult
+follow the language you write in or pick. The terminal `agy` draws no panels: there everything works as text and needs Node.js.
+The plugin runs a small local program that reads Suno's answers from Antigravity's own files: [PRIVACY.md](PRIVACY.md#the-plugin-for-google-antigravity).
+
 ### Gemini
 
 The 5.0.5 skill: unpack `SunoForge_v5.0.5_Skill_for_Gemini.zip` from the [5.0.5 release page](https://github.com/sanic732/SunoForge/releases/tag/v5.0.5), then **Skills → Upload** →
@@ -288,7 +305,7 @@ on 21 November 2026; in NotebookLM and in a Project it has not been run yet.
 - Claude chat, Desktop, Cowork: **Customize** (or **Plugins**, if your sidebar has that) **→ Connectors → Add → Add custom
   connector** → `https://api.suno.com/mcp` → sign in to Suno. On Team and Enterprise plans an Owner adds the connector.
 - The page SunoForge needs this connector; the `claude mcp add` line alone does not give it your data.
-- Gemini, ChatGPT: above, under each.
+- Antigravity, Gemini, ChatGPT: above, under each.
 
 A music MCP server of your own is added like any MCP server: `claude mcp add` in Claude
 Code, a connector in Claude chat and Cowork. `mcp-info` shows what the session sees.
@@ -333,7 +350,8 @@ On the [5.1.0 release page](https://github.com/sanic732/SunoForge/releases/tag/v
 | File | What it is |
 |---|---|
 | `SunoForge_v5.1.0_Claude_Plugin_Full.zip` | the full Claude plugin; screens in English, Russian and Ukrainian |
-| `SHA256.txt` | the checksum of the archive |
+| `SunoForge_v5.1.0_Antigravity_Plugin.zip` | the plugin for Google Antigravity, with the Pult; in English, Ukrainian, German, Russian, French and Spanish |
+| `SHA256.txt` | the checksums of the archives |
 
 On the [5.0.5 release page](https://github.com/sanic732/SunoForge/releases/tag/v5.0.5), the editions that stay at 5.0.5 for now:
 
@@ -346,7 +364,7 @@ On the [5.0.5 release page](https://github.com/sanic732/SunoForge/releases/tag/v
 This repository is also the Claude plugin marketplace: `.claude-plugin/marketplace.json`
 and the plugin in `plugin/`. The folder `catalog/` is the text edition of the same plugin for Claude's plugin
 directory: Markdown files only, under 500 KiB of text; its menus are light screens of buttons where the chat can draw them and text
-elsewhere. It has no ready screens, no song editor, not the whole Genre Wheel and no "why" file; the page SunoForge works with it too. Privacy: [PRIVACY.md](PRIVACY.md).
+elsewhere. The folder `antigravity/` is the plugin for Google Antigravity, the same files as in its archive. The text edition has no ready screens, no song editor, not the whole Genre Wheel and no "why" file; the page SunoForge works with it too. Privacy: [PRIVACY.md](PRIVACY.md).
 
 ---
 

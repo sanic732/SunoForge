@@ -1,0 +1,592 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:transparent;color:var(--color-text-primary,#f0eeea);font:14px/1.45 var(--font-sans,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);padding:4px 0}
+    .card{background:var(--color-background-secondary,#151b20);border:1px solid var(--color-border-primary,#262f35);border-radius:12px;padding:12px 14px}
+    .head,.top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+    .head-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+    .title{font-size:14.5px;font-weight:650;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .badge{font-size:11.5px;padding:1px 7px;border-radius:6px;background:var(--color-background-tertiary,#1f272d);color:var(--color-text-info,#a9cbff);font-weight:600}
+    .sub,.meta{font-size:12px;color:var(--color-text-secondary,#a5b0b7);display:flex;gap:12px;flex-wrap:wrap;margin-top:2px}
+    .style,.summary{font-size:12.5px;color:var(--color-text-secondary,#a5b0b7);margin-bottom:10px;padding:7px 9px;border-radius:8px;background:var(--color-background-primary,#0b0f12);border:1px solid var(--color-border-primary,#262f35)}
+    .warn-box{font-size:12.5px;color:var(--color-text-danger,#ffa394);background:rgba(255,107,94,.1);border:1px solid rgba(255,107,94,.35);border-radius:8px;padding:7px 9px;margin:8px 0}
+    .player{width:100%;height:132px;display:block;border:0;border-radius:10px;margin-bottom:10px;background:#1b2350}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    .act,.btn{min-height:36px;padding:6px 10px;border-radius:8px;border:1px solid var(--color-border-secondary,#3f4b53);background:var(--color-background-primary,#0b0f12);color:var(--color-text-primary,#f0eeea);font:inherit;font-size:12.5px;font-weight:550;cursor:pointer;text-align:left;transition:background .12s}
+    .act:hover:not(:disabled),.btn:hover:not(:disabled){background:var(--color-background-tertiary,#1f272d)}
+    .act:disabled,.btn:disabled{opacity:.5;cursor:default}
+    .act.full{grid-column:1/-1;text-align:center}
+    .site-btn{padding:4px 9px;border-radius:7px;border:1px solid var(--color-border-secondary,#3f4b53);background:transparent;color:var(--color-text-info,#a9cbff);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+    .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--color-text-secondary,#a5b0b7);margin-bottom:2px}
+    .price{font-size:16px;font-weight:700;color:var(--color-text-info,#a9cbff);white-space:nowrap}
+    .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .btn.pri{background:var(--color-text-primary,#f0eeea);color:var(--color-background-primary,#0b0f12);border-color:transparent;font-weight:650}
+    .status,.st{font-size:12px;color:var(--color-text-success,#86d9a0);margin-top:7px;min-height:16px}
+    .status.err,.st.err{color:var(--color-text-danger,#ffa394)}
+  </style></head><body><div id="app"></div><script>(() => {
+  // src/host-app.ts
+  var PROTOCOL = "2026-01-26";
+  var NO_ANSWER_MS = 6e4;
+  var HostError = class extends Error {
+    constructor(code, message) {
+      super(message);
+      this.code = code;
+    }
+    code;
+  };
+  var HostApp = class {
+    constructor(info, options = {}) {
+      this.info = info;
+      this.options = options;
+    }
+    info;
+    options;
+    onhostcontextchanged = null;
+    ontoolresult = null;
+    caps;
+    ctx;
+    next = 0;
+    waiting = /* @__PURE__ */ new Map();
+    open = false;
+    getHostCapabilities() {
+      return this.caps;
+    }
+    getHostContext() {
+      return this.ctx;
+    }
+    async connect() {
+      if (window.parent === window) throw new HostError("NO_HOST", "No app around this page");
+      if (!this.open) {
+        this.open = true;
+        window.addEventListener("message", this.hear);
+      }
+      try {
+        const hello = await this.request("ui/initialize", { appCapabilities: {}, appInfo: this.info, protocolVersion: PROTOCOL });
+        this.caps = hello?.hostCapabilities;
+        this.ctx = hello?.hostContext;
+        this.post({ method: "ui/notifications/initialized" });
+        if (this.options.autoResize) this.tellSize();
+      } catch (e) {
+        this.open = false;
+        window.removeEventListener("message", this.hear);
+        throw e;
+      }
+    }
+    callServerTool(params) {
+      return this.request("tools/call", params);
+    }
+    sendMessage(params) {
+      return this.request("ui/message", params);
+    }
+    updateModelContext(params) {
+      return this.request("ui/update-model-context", params);
+    }
+    openLink(params) {
+      return this.request("ui/open-link", params);
+    }
+    post(message) {
+      window.parent.postMessage({ jsonrpc: "2.0", ...message }, "*");
+    }
+    request(method, params) {
+      if (!this.open) return Promise.reject(new HostError("NOT_CONNECTED", "Not connected"));
+      const id = this.next++;
+      return new Promise((done, fail) => {
+        const timer = setTimeout(() => {
+          this.waiting.delete(id);
+          this.post({ method: "notifications/cancelled", params: { requestId: id, reason: "Request timed out" } });
+          fail(new HostError("REQUEST_TIMEOUT", "Request timed out"));
+        }, NO_ANSWER_MS);
+        this.waiting.set(id, { done, fail, timer });
+        this.post({ id, method, params });
+      });
+    }
+    hear = (e) => {
+      const m = e.data;
+      if (e.source !== window.parent || !m || typeof m !== "object" || m.jsonrpc !== "2.0") return;
+      if (typeof m.method === "string") {
+        if (m.id !== void 0 && m.id !== null) {
+          this.post(m.method === "ping" || m.method === "ui/resource-teardown" ? { id: m.id, result: {} } : { id: m.id, error: { code: -32601, message: "Method not found" } });
+          return;
+        }
+        if (m.method === "ui/notifications/host-context-changed") {
+          this.ctx = { ...this.ctx, ...m.params };
+          this.onhostcontextchanged?.(m.params || {});
+        } else if (m.method === "ui/notifications/tool-result") this.ontoolresult?.(m.params);
+        return;
+      }
+      const w = this.waiting.get(m.id);
+      if (!w) return;
+      this.waiting.delete(m.id);
+      clearTimeout(w.timer);
+      if (m.error) w.fail(new HostError(typeof m.error.code === "number" ? m.error.code : -32603, String(m.error.message || "The app refused")));
+      else w.done(m.result);
+    };
+    /** A card in the chat is as high as its content: the app is told each time that changes. */
+    tellSize() {
+      let asked = false, width = 0, height = 0;
+      const root = document.documentElement;
+      const look = () => {
+        if (asked) return;
+        asked = true;
+        requestAnimationFrame(() => {
+          asked = false;
+          const before = root.style.height;
+          root.style.height = "max-content";
+          const h = Math.ceil(root.getBoundingClientRect().height);
+          root.style.height = before;
+          const w = Math.ceil(window.innerWidth);
+          if (w !== width || h !== height) {
+            width = w;
+            height = h;
+            this.post({ method: "ui/notifications/size-changed", params: { width, height } });
+          }
+        });
+      };
+      look();
+      const watch = new ResizeObserver(look);
+      watch.observe(root);
+      watch.observe(document.body);
+    }
+  };
+  function applyDocumentTheme(theme) {
+    const root = document.documentElement;
+    root.setAttribute("data-theme", theme);
+    root.style.colorScheme = theme;
+  }
+  function applyHostStyleVariables(variables) {
+    for (const [name, value] of Object.entries(variables)) if (value !== void 0) document.documentElement.style.setProperty(name, value);
+  }
+
+  // src/price-card.ts
+  var UNITS = {
+    en: {
+      spend: { one: "credit", other: "credits" },
+      download: { one: "download credit", other: "download credits" },
+      visuals: { one: "Visuals credit", other: "Visuals credits" }
+    },
+    ru: {
+      spend: { one: "кредит", few: "кредита", many: "кредитов", other: "кредита" },
+      download: { one: "кредит на скачивание", few: "кредита на скачивание", many: "кредитов на скачивание", other: "кредита на скачивание" },
+      visuals: { one: "кредит Visuals", few: "кредита Visuals", many: "кредитов Visuals", other: "кредита Visuals" }
+    },
+    uk: {
+      spend: { one: "кредит", few: "кредити", many: "кредитів", other: "кредиту" },
+      download: { one: "кредит на завантаження", few: "кредити на завантаження", many: "кредитів на завантаження", other: "кредиту на завантаження" },
+      visuals: { one: "кредит Visuals", few: "кредити Visuals", many: "кредитів Visuals", other: "кредиту Visuals" }
+    },
+    de: {
+      spend: { one: "Credit", other: "Credits" },
+      download: { one: "Download-Credit", other: "Download-Credits" },
+      visuals: { one: "Visuals-Credit", other: "Visuals-Credits" }
+    },
+    es: {
+      spend: { one: "crédito", other: "créditos" },
+      download: { one: "crédito de descarga", other: "créditos de descarga" },
+      visuals: { one: "crédito de Visuals", other: "créditos de Visuals" }
+    },
+    fr: {
+      spend: { one: "crédit", other: "crédits" },
+      download: { one: "crédit de téléchargement", other: "crédits de téléchargement" },
+      visuals: { one: "crédit Visuals", other: "crédits Visuals" }
+    }
+  };
+  var LABELS = {
+    en: {
+      spend: "Credit spend confirmation",
+      download: "Download credit confirmation",
+      visuals: "Visuals credit confirmation",
+      publish: "Publishing confirmation",
+      defaultAction: "Generation",
+      defaultPublish: "Publish the song",
+      model: "Model",
+      balance: "Balance",
+      remainingPrefix: "remaining",
+      unknown: "price unknown",
+      unknownNote: "The price of this action is not known beforehand: the balance will show what it cost.",
+      everybody: "The song becomes visible to everybody: on your Suno profile and in search.",
+      insufficient: "Insufficient credits: need {need}, available {have} (short by {short}).",
+      confirm: "Confirm & spend {price}",
+      confirmUnknown: "Confirm, price unknown",
+      confirmPublish: "Publish for everybody",
+      cancel: "Cancel",
+      getCredits: "Get credits on suno.com",
+      sent: "Confirmation sent to chat.",
+      used: "This card was already used. Ask for a new one in the chat.",
+      sending: "Sending…",
+      silent: "The app did not answer. Look in the chat; if the message is not there, type “yes”.",
+      cancelSilent: "The app did not answer. Look in the chat; if the message is not there, type “cancel”.",
+      sendFailed: "Could not send confirmation — please confirm in chat manually.",
+      cancelled: "Cancelled.",
+      cancelledUsed: "Passed to the chat. What is already made stays.",
+      cancelFailed: "Could not notify chat of cancellation — try again or cancel in chat.",
+      cancelMsg: "Cancel: do not spend credits.",
+      cancelPublishMsg: "Cancel: do not publish the song."
+    },
+    ru: {
+      spend: "Подтверждение списания",
+      download: "Списание кредита на скачивание",
+      visuals: "Списание кредитов Visuals",
+      publish: "Публикация песни",
+      defaultAction: "Генерация",
+      defaultPublish: "Опубликовать песню",
+      model: "Модель",
+      balance: "Баланс",
+      remainingPrefix: "останется",
+      unknown: "цена неизвестна",
+      unknownNote: "Цена этого действия заранее неизвестна: сколько списалось, покажет баланс.",
+      everybody: "Песню увидят все: она появится в твоём профиле Suno и в поиске.",
+      insufficient: "Недостаточно кредитов: нужно {need}, доступно {have} (не хватает {short}).",
+      confirm: "Подтвердить и потратить {price}",
+      confirmUnknown: "Подтвердить, цена неизвестна",
+      confirmPublish: "Опубликовать для всех",
+      cancel: "Отмена",
+      getCredits: "Пополнить на suno.com",
+      sent: "Подтверждение отправлено в чат.",
+      used: "Эта карточка уже использована. Попроси в чате новую.",
+      sending: "Отправляю…",
+      silent: "Приложение не ответило. Посмотри в чате: если сообщения там нет, напиши «да».",
+      cancelSilent: "Приложение не ответило. Посмотри в чате: если сообщения там нет, напиши «отмена».",
+      sendFailed: "Не удалось отправить подтверждение — подтверди текстом в чате.",
+      cancelled: "Отменено.",
+      cancelledUsed: "Передано в чат. Что уже сделано, останется.",
+      cancelFailed: "Не удалось сообщить об отмене в чат — повтори или напиши в чате.",
+      cancelMsg: "Отмена: кредиты не списываем.",
+      cancelPublishMsg: "Отмена: песню не публикуем."
+    },
+    uk: {
+      spend: "Підтвердження списання",
+      download: "Списання кредиту на завантаження",
+      visuals: "Списання кредитів Visuals",
+      publish: "Публікація пісні",
+      defaultAction: "Генерація",
+      defaultPublish: "Опублікувати пісню",
+      model: "Модель",
+      balance: "Баланс",
+      remainingPrefix: "залишиться",
+      unknown: "ціна невідома",
+      unknownNote: "Ціна цієї дії заздалегідь невідома: скільки списалося, покаже баланс.",
+      everybody: "Пісню побачать усі: вона з’явиться у твоєму профілі Suno і в пошуку.",
+      insufficient: "Недостатньо кредитів: потрібно {need}, доступно {have} (бракує {short}).",
+      confirm: "Підтвердити і витратити {price}",
+      confirmUnknown: "Підтвердити, ціна невідома",
+      confirmPublish: "Опублікувати для всіх",
+      cancel: "Скасувати",
+      getCredits: "Поповнити на suno.com",
+      sent: "Підтвердження надіслано в чат.",
+      used: "Цю картку вже використано. Попроси в чаті нову.",
+      sending: "Надсилаю…",
+      silent: "Застосунок не відповів. Подивись у чаті: якщо повідомлення там немає, напиши «так».",
+      cancelSilent: "Застосунок не відповів. Подивись у чаті: якщо повідомлення там немає, напиши «скасувати».",
+      sendFailed: "Не вдалося надіслати підтвердження — підтвердь текстом у чаті.",
+      cancelled: "Скасовано.",
+      cancelledUsed: "Передано в чат. Що вже зроблено, залишиться.",
+      cancelFailed: "Не вдалося повідомити про скасування в чат — спробуй ще раз або напиши в чаті.",
+      cancelMsg: "Скасування: кредити не списуємо.",
+      cancelPublishMsg: "Скасування: пісню не публікуємо."
+    },
+    de: {
+      spend: "Guthaben-Bestätigung",
+      download: "Download-Credit einsetzen",
+      visuals: "Visuals-Credits einsetzen",
+      publish: "Song veröffentlichen",
+      defaultAction: "Erstellung",
+      defaultPublish: "Den Song veröffentlichen",
+      model: "Modell",
+      balance: "Guthaben",
+      remainingPrefix: "verbleibend",
+      unknown: "Preis unbekannt",
+      unknownNote: "Der Preis dieser Aktion ist vorher nicht bekannt: Das Guthaben zeigt danach, was sie gekostet hat.",
+      everybody: "Der Song wird für alle sichtbar: in deinem Suno-Profil und in der Suche.",
+      insufficient: "Nicht genügend Credits: benötigt {need}, verfügbar {have} (es fehlen {short}).",
+      confirm: "Bestätigen & {price} ausgeben",
+      confirmUnknown: "Bestätigen, Preis unbekannt",
+      confirmPublish: "Für alle veröffentlichen",
+      cancel: "Abbrechen",
+      getCredits: "Credits auf suno.com holen",
+      sent: "Bestätigung an den Chat gesendet.",
+      used: "Diese Karte wurde schon benutzt. Bitte im Chat um eine neue.",
+      sending: "Wird gesendet…",
+      silent: "Die App hat nicht geantwortet. Sieh im Chat nach; steht die Nachricht dort nicht, schreib „ja“.",
+      cancelSilent: "Die App hat nicht geantwortet. Sieh im Chat nach; steht die Nachricht dort nicht, schreib „abbrechen“.",
+      sendFailed: "Bestätigung konnte nicht gesendet werden — bitte im Chat bestätigen.",
+      cancelled: "Abgebrochen.",
+      cancelledUsed: "An den Chat weitergegeben. Was schon erstellt ist, bleibt.",
+      cancelFailed: "Abbruch konnte nicht an den Chat gesendet werden — bitte erneut versuchen.",
+      cancelMsg: "Abbrechen: keine Credits ausgeben.",
+      cancelPublishMsg: "Abbrechen: den Song nicht veröffentlichen."
+    },
+    es: {
+      spend: "Confirmación de gasto",
+      download: "Gasto de un crédito de descarga",
+      visuals: "Gasto de créditos de Visuals",
+      publish: "Publicación de la canción",
+      defaultAction: "Generación",
+      defaultPublish: "Publicar la canción",
+      model: "Modelo",
+      balance: "Saldo",
+      remainingPrefix: "quedará",
+      unknown: "precio desconocido",
+      unknownNote: "El precio de esta acción no se conoce de antemano: el saldo mostrará cuánto costó.",
+      everybody: "La canción será visible para todos: en tu perfil de Suno y en la búsqueda.",
+      insufficient: "Créditos insuficientes: se necesitan {need}, disponibles {have} (faltan {short}).",
+      confirm: "Confirmar y gastar {price}",
+      confirmUnknown: "Confirmar, precio desconocido",
+      confirmPublish: "Publicar para todos",
+      cancel: "Cancelar",
+      getCredits: "Conseguir créditos en suno.com",
+      sent: "Confirmación enviada al chat.",
+      used: "Esta tarjeta ya se usó. Pide una nueva en el chat.",
+      sending: "Enviando…",
+      silent: "La aplicación no respondió. Mira en el chat; si el mensaje no está, escribe «sí».",
+      cancelSilent: "La aplicación no respondió. Mira en el chat; si el mensaje no está, escribe «cancelar».",
+      sendFailed: "No se pudo enviar la confirmación — confirma manualmente en el chat.",
+      cancelled: "Cancelado.",
+      cancelledUsed: "Enviado al chat. Lo que ya está hecho se queda.",
+      cancelFailed: "No se pudo notificar la cancelación al chat — inténtalo de nuevo.",
+      cancelMsg: "Cancelar: no gastar créditos.",
+      cancelPublishMsg: "Cancelar: no publicar la canción."
+    },
+    fr: {
+      spend: "Confirmation de dépense",
+      download: "Dépense d'un crédit de téléchargement",
+      visuals: "Dépense de crédits Visuals",
+      publish: "Publication du morceau",
+      defaultAction: "Génération",
+      defaultPublish: "Publier le morceau",
+      model: "Modèle",
+      balance: "Solde",
+      remainingPrefix: "restant",
+      unknown: "prix inconnu",
+      unknownNote: "Le prix de cette action n'est pas connu d'avance : le solde montrera ce qu'elle a coûté.",
+      everybody: "Le morceau devient visible par tous : sur ton profil Suno et dans la recherche.",
+      insufficient: "Crédits insuffisants : besoin de {need}, disponible {have} (il manque {short}).",
+      confirm: "Confirmer et dépenser {price}",
+      confirmUnknown: "Confirmer, prix inconnu",
+      confirmPublish: "Publier pour tous",
+      cancel: "Annuler",
+      getCredits: "Obtenir des crédits sur suno.com",
+      sent: "Confirmation envoyée dans le chat.",
+      used: "Cette carte a déjà servi. Demande-en une nouvelle dans le chat.",
+      sending: "Envoi…",
+      silent: "L’application n’a pas répondu. Regarde dans le chat ; si le message n’y est pas, écris « oui ».",
+      cancelSilent: "L’application n’a pas répondu. Regarde dans le chat ; si le message n’y est pas, écris « annuler ».",
+      sendFailed: "Impossible d'envoyer la confirmation — confirmez manuellement dans le chat.",
+      cancelled: "Annulé.",
+      cancelledUsed: "Transmis au chat. Ce qui est déjà fait reste.",
+      cancelFailed: "Impossible de notifier l'annulation dans le chat — réessayez.",
+      cancelMsg: "Annuler : ne pas dépenser de crédits.",
+      cancelPublishMsg: "Annuler : ne pas publier le morceau."
+    }
+  };
+  function fmt(tpl, vars) {
+    return tpl.replace(/\{(\w+)\}/g, (_, k) => k in vars ? String(vars[k]) : "");
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  }
+  function normalizeLang(raw) {
+    if (typeof raw !== "string") return null;
+    const code = raw.trim().toLowerCase().split(/[-_]/)[0];
+    return code && LABELS[code] ? code : null;
+  }
+  function resolveLang(dataLang, hostLocale) {
+    return normalizeLang(dataLang) || normalizeLang(hostLocale) || "en";
+  }
+  function priceText(lang, kind, n) {
+    const forms = UNITS[lang][kind] || UNITS[lang].spend;
+    return `${kind === "spend" ? "~" : ""}${n} ${forms[new Intl.PluralRules(lang).select(n)] || forms.other}`;
+  }
+  var SILENCE_MS = 1e4;
+  var isNumber = (v) => v != null && v !== "" && Number.isFinite(Number(v));
+  function initPriceCard(customApp) {
+    const app = customApp || new HostApp({ name: "SunoForge Price Card", version: "5.1.0" }, { autoResize: true });
+    let connected = false;
+    const USED = "sf-cards-used";
+    const used = /* @__PURE__ */ new Set();
+    const hasKey = (yes) => yes.startsWith("[suno] send ");
+    async function recall() {
+      await connectPromise;
+      try {
+        const res = await app.callServerTool({ name: "pult_state_get", arguments: {} });
+        for (const x of JSON.parse(res?.structuredContent?.state?.[USED] || "[]")) used.add(String(x));
+      } catch {
+      }
+    }
+    async function remember(yes, given = true) {
+      const put = () => {
+        if (given) used.add(yes);
+        else used.delete(yes);
+      };
+      put();
+      if (!hasKey(yes)) return;
+      await recall();
+      put();
+      try {
+        await app.callServerTool({ name: "pult_state_set", arguments: { key: USED, value: JSON.stringify([...used].filter(hasKey).slice(-200)) } });
+      } catch {
+      }
+    }
+    app.onhostcontextchanged = (ctx) => {
+      if (ctx?.theme) {
+        try {
+          applyDocumentTheme(ctx.theme);
+        } catch {
+        }
+      }
+      if (ctx?.styles?.variables) {
+        try {
+          applyHostStyleVariables(ctx.styles.variables);
+        } catch {
+        }
+      }
+    };
+    const connectPromise = Promise.resolve().then(() => app.connect()).then(
+      () => {
+        connected = true;
+        const ctx = app.getHostContext?.();
+        if (ctx?.theme) {
+          try {
+            applyDocumentTheme(ctx.theme);
+          } catch {
+          }
+        }
+        if (ctx?.styles?.variables) {
+          try {
+            applyHostStyleVariables(ctx.styles.variables);
+          } catch {
+          }
+        }
+      },
+      () => {
+        connected = false;
+      }
+    );
+    async function say(text, tell) {
+      await connectPromise;
+      if (!text || !connected || !app.getHostCapabilities?.()?.message) return tell("refused");
+      const slow = setTimeout(() => tell("silent"), SILENCE_MS);
+      let fate = "silent";
+      try {
+        const res = await app.sendMessage({ role: "user", content: [{ type: "text", text }] });
+        fate = res?.isError ? "refused" : "sent";
+      } catch (err) {
+        if ([-32600, -32601, -32602].includes(Number(err?.code))) fate = "refused";
+      }
+      clearTimeout(slow);
+      tell(fate);
+    }
+    function render(d) {
+      const root = document.getElementById("app");
+      const hostLocale = app.getHostContext?.()?.locale;
+      const lang = resolveLang(d?.lang, hostLocale);
+      document.documentElement.lang = lang;
+      const t = LABELS[lang] || LABELS.en;
+      const kind = d?.kind && ["download", "visuals", "publish"].includes(d.kind) ? d.kind : "spend";
+      const isPublish = kind === "publish";
+      const credNum = !isPublish && isNumber(d?.credits) ? Number(d.credits) : null;
+      const remNum = !isPublish && isNumber(d?.remaining) ? Number(d.remaining) : null;
+      const insufficient = credNum !== null && remNum !== null && remNum < credNum;
+      const after = credNum !== null && remNum !== null && !insufficient ? remNum - credNum : null;
+      const yes = String(d?.confirmCommand || "");
+      const priceHtml = isPublish ? "" : `<div class="price">${esc(credNum === null ? t.unknown : priceText(lang, kind, credNum))}</div>`;
+      const balanceHtml = remNum !== null ? `<span>${esc(t.balance)}: <b>${esc(priceText(lang, kind, remNum).replace("~", ""))}</b>${after !== null ? ` → ${esc(t.remainingPrefix)} <b>${kind === "spend" ? "~" : ""}${esc(String(after))}</b>` : ""}</span>` : "";
+      const note = isPublish ? t.everybody : credNum === null ? t.unknownNote : insufficient ? fmt(t.insufficient, { need: priceText(lang, kind, credNum), have: remNum, short: credNum - remNum }) : "";
+      const warnHtml = note ? `<div class="warn-box">${esc(note)}</div>` : "";
+      const buyHtml = kind === "visuals" ? "" : `<button id="buy" class="btn pri" type="button">${esc(t.getCredits)}</button>`;
+      const goText = isPublish ? t.confirmPublish : credNum === null ? t.confirmUnknown : fmt(t.confirm, { price: priceText(lang, kind, credNum) });
+      const buttonsHtml = `${insufficient ? buyHtml : `<button id="go" class="btn pri" type="button">${esc(goText)}</button>`}
+         <button id="no" class="btn" type="button">${esc(t.cancel)}</button>`;
+      root.innerHTML = `
+      <div class="card">
+        <div class="top">
+          <div>
+            <div class="eyebrow">${esc(t[kind])}</div>
+            <div class="title">${esc(d.action || (isPublish ? t.defaultPublish : t.defaultAction))}${d.title ? ` — ${esc(d.title)}` : ""}</div>
+          </div>
+          ${priceHtml}
+        </div>
+        <div class="meta">
+          ${d.model ? `<span>${esc(t.model)}: <b>${esc(d.model)}</b></span>` : ""}
+          ${balanceHtml}
+        </div>
+        ${warnHtml}
+        ${d.summary ? `<div class="summary">${esc(d.summary)}</div>` : ""}
+        <div class="row">
+          ${buttonsHtml}
+        </div>
+        <div id="st" class="st"></div>
+      </div>
+    `;
+      const go = document.getElementById("go");
+      const buy = document.getElementById("buy");
+      const no = document.getElementById("no");
+      const st = document.getElementById("st");
+      if (buy) {
+        buy.onclick = async () => {
+          await connectPromise;
+          if (connected) {
+            app.openLink({ url: "https://suno.com/pricing" }).catch(() => {
+            });
+          } else if (typeof window !== "undefined" && window.open) {
+            window.open("https://suno.com/pricing", "_blank", "noopener");
+          }
+        };
+      }
+      const status = (text, tone = "") => {
+        st.className = `st ${tone}`.trim();
+        st.textContent = text;
+      };
+      const spent = () => {
+        if (go) go.disabled = true;
+        no.disabled = false;
+        status(t.used);
+      };
+      if (go) {
+        let pressed = false;
+        const recalled = recall();
+        if (used.has(yes)) spent();
+        else recalled.then(() => {
+          if (!pressed && used.has(yes)) spent();
+        });
+        go.onclick = async () => {
+          pressed = true;
+          go.disabled = true;
+          no.disabled = true;
+          status(t.sending);
+          await Promise.race([recalled, new Promise((r) => setTimeout(r, 1500))]);
+          if (used.has(yes)) return spent();
+          await say(yes, (fate) => {
+            if (fate !== "refused") {
+              void remember(yes);
+              return status(fate === "sent" ? t.sent : t.silent, fate === "sent" ? "ok" : "err");
+            }
+            if (used.has(yes)) void remember(yes, false);
+            status(t.sendFailed, "err");
+            go.disabled = false;
+            no.disabled = false;
+          });
+        };
+      }
+      no.onclick = async () => {
+        const wasSpent = used.has(yes);
+        if (go) go.disabled = true;
+        no.disabled = true;
+        status(t.sending);
+        await say(isPublish ? t.cancelPublishMsg : t.cancelMsg, (fate) => {
+          if (fate !== "refused") return status(fate !== "sent" ? t.cancelSilent : wasSpent ? t.cancelledUsed : t.cancelled, fate === "sent" ? "ok" : "err");
+          status(t.cancelFailed, "err");
+          if (go) go.disabled = wasSpent;
+          no.disabled = false;
+        });
+      };
+    }
+    app.ontoolresult = (res) => {
+      if (res?.structuredContent) render(res.structuredContent);
+    };
+    return { app, connectPromise, render };
+  }
+  if (typeof window !== "undefined" && !window.__AGY_NO_AUTO_INIT__) {
+    const card = initPriceCard();
+    window.__SF_PRICE_CARD__ = card;
+  }
+})();
+</script></body></html>
